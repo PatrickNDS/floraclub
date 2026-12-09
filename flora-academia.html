@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="./logo-floractive-academy-white.png" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./variables.css" />
   <link rel="stylesheet" href="./flora-academia.css" />
 </head>
 
@@ -232,7 +233,7 @@
         <div class="fa-course-hero__right">
           <div class="fa-course-hero__media-card">
             <img src="./EnsaioRitualDosAnjos-38.jpg.jpeg" alt="Formação Oficial Floractive Academy em Salão"
-              class="fa-course-hero__photo" />
+              loading="lazy" decoding="async" class="fa-course-hero__photo" />
             <div class="fa-course-hero__media-badge">
               <img src="./logo-floractive-academy-white.png" alt="Floractive Academy" />
               <span>Protocolos Oficiais &amp; Prática de Salão</span>
@@ -294,13 +295,13 @@
           <!-- Module 1 -->
           <article class="fa-module-card" data-open-module="1">
             <div class="fa-module-card__thumb">
-              <img src="./hero-poster.jpg" alt="" class="fa-module-card__thumb-bg" />
+              <img src="./hero-poster.jpg" alt="" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" />
               <div class="fa-module-card__thumb-veil"></div>
               <div class="fa-module-card__overlay-text">
                 <span class="fa-module-card__pill">Floractive Academy - Introdução</span>
                 <div class="fa-module-card__banner-title">Comece<br />Aqui</div>
               </div>
-              <img src="./18.png" alt="Derik" class="fa-module-card__person" />
+              <img src="./18.png" alt="Derik" loading="lazy" decoding="async" class="fa-module-card__person" />
             </div>
 
             <div class="fa-module-card__status-row" id="faModCardStatus1">
@@ -318,7 +319,7 @@
           <!-- Module 2 -->
           <article class="fa-module-card" data-open-module="2">
             <div class="fa-module-card__thumb">
-              <img src="./derik.jpg" alt="Educador Derik Cirilco" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
+              <img src="./derik.jpg" alt="Educador Derik Cirilco" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
               <div class="fa-module-card__thumb-veil"></div>
               <div class="fa-module-card__overlay-text">
                 <span class="fa-module-card__pill">Educador Derik</span>
@@ -339,7 +340,7 @@
           <!-- Module 3 -->
           <article class="fa-module-card" data-open-module="3">
             <div class="fa-module-card__thumb">
-              <img src="./severo.jpg" alt="Embaixador Severo Muniz" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
+              <img src="./severo.jpg" alt="Embaixador Severo Muniz" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
               <div class="fa-module-card__thumb-veil"></div>
               <div class="fa-module-card__overlay-text">
                 <span class="fa-module-card__pill">Educador Severo</span>
@@ -360,7 +361,7 @@
           <!-- Module 4 -->
           <article class="fa-module-card" data-open-module="4">
             <div class="fa-module-card__thumb">
-              <img src="./EnsaioRitualDosAnjos-258.jpg.jpeg" alt="" class="fa-module-card__thumb-bg" />
+              <img src="./EnsaioRitualDosAnjos-258.jpg.jpeg" alt="" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" />
               <div class="fa-module-card__thumb-veil"></div>
               <div class="fa-module-card__overlay-text">
                 <span class="fa-module-card__pill">Gestão &amp; Posicionamento</span>
@@ -610,7 +611,7 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-          <video id="faLessonVideo" controls playsinline preload="metadata" poster="./hero-poster.jpg">
+          <video id="faLessonVideo" controls playsinline preload="none" poster="./hero-poster.jpg">
             <source src="./hero-video.mp4" type="video/mp4" />
           </video>
 

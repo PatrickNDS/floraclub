@@ -8,6 +8,7 @@ const https = require("https");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 
 const ROOT_DIR = __dirname;
 const TOKENS_FILE = path.join(ROOT_DIR, "tray-tokens.json");
@@ -81,6 +82,42 @@ const MIME_TYPES = {
   ".mp4": "video/mp4",
   ".webp": "image/webp"
 };
+
+const COMPRESSIBLE_EXTS = new Set([".html", ".css", ".js", ".json", ".svg"]);
+
+function pickEncoding(req) {
+  const accept = String(req.headers["accept-encoding"] || "").toLowerCase();
+  if (/\bbr\b/.test(accept)) return "br";
+  if (/\bgzip\b/.test(accept)) return "gzip";
+  return null;
+}
+
+function sendCompressed(req, res, status, headers, buffer) {
+  const outHeaders = { ...headers, Vary: "Accept-Encoding" };
+  const encoding = buffer.length >= 1024 ? pickEncoding(req) : null;
+
+  const finish = (body, enc) => {
+    if (enc) outHeaders["Content-Encoding"] = enc;
+    outHeaders["Content-Length"] = body.length;
+    res.writeHead(status, outHeaders);
+    if (req.method === "HEAD") return res.end();
+    res.end(body);
+  };
+
+  if (encoding === "br") {
+    return zlib.brotliCompress(
+      buffer,
+      { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } },
+      (err, compressed) => finish(err ? buffer : compressed, err ? null : "br")
+    );
+  }
+  if (encoding === "gzip") {
+    return zlib.gzip(buffer, (err, compressed) =>
+      finish(err ? buffer : compressed, err ? null : "gzip")
+    );
+  }
+  return finish(buffer, null);
+}
 
 function sendJson(res, status, data) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
@@ -335,11 +372,15 @@ async function handleApi(req, res, urlPath, searchParams) {
         catalogCache.updatedAt = 0;
       }
       const products = await fetchPublicFloractiveCatalog();
-      return sendJson(res, 200, {
-        source: "floractiveshop.com.br",
-        total: products.length,
-        products
-      });
+      const payload = Buffer.from(
+        JSON.stringify({
+          source: "floractiveshop.com.br",
+          total: products.length,
+          products
+        }),
+        "utf8"
+      );
+      return sendCompressed(req, res, 200, { "Content-Type": "application/json; charset=utf-8" }, payload);
     } catch (err) {
       return sendJson(res, 503, { error: err.message });
     }
@@ -476,6 +517,11 @@ const server = http.createServer((req, res) => {
     return handleApi(req, res, urlPath, reqUrl.searchParams);
   }
 
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    return res.end("Método não permitido");
+  }
+
   const targetPath = urlPath === "/" ? "/index.html" : urlPath;
   const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, "");
   const filePath = path.join(ROOT_DIR, safePath);
@@ -485,14 +531,77 @@ const server = http.createServer((req, res) => {
     return res.end("Acesso negado");
   }
 
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
+  fs.stat(filePath, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      return res.end("Arquivo não encontrado");
+      return res.end(req.method === "HEAD" ? undefined : "Arquivo não encontrado");
     }
+
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
-    res.end(content);
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+    const lastModified = stats.mtime.toUTCString();
+    const cacheControl =
+      ext === ".html"
+        ? "public, max-age=0, must-revalidate"
+        : "public, max-age=86400, stale-while-revalidate=604800";
+
+    const ifNoneMatch = req.headers["if-none-match"];
+    if (ifNoneMatch && ifNoneMatch.split(",").map((s) => s.trim()).includes(etag)) {
+      res.writeHead(304, { ETag: etag, "Last-Modified": lastModified, "Cache-Control": cacheControl });
+      return res.end();
+    }
+
+    const baseHeaders = {
+      "Content-Type": contentType,
+      ETag: etag,
+      "Last-Modified": lastModified,
+      "Cache-Control": cacheControl
+    };
+
+    if (COMPRESSIBLE_EXTS.has(ext)) {
+      return fs.readFile(filePath, (readErr, content) => {
+        if (readErr) {
+          res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+          return res.end("Erro interno ao ler arquivo");
+        }
+        return sendCompressed(req, res, 200, baseHeaders, content);
+      });
+    }
+
+    const total = stats.size;
+    baseHeaders["Accept-Ranges"] = "bytes";
+    const rangeHeader = req.headers.range;
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(String(rangeHeader).trim());
+      if (!match) {
+        res.writeHead(416, { "Content-Range": `bytes */${total}` });
+        return res.end();
+      }
+      let start = match[1] ? parseInt(match[1], 10) : 0;
+      let end = match[2] ? parseInt(match[2], 10) : total - 1;
+      if (!match[1] && match[2]) {
+        start = Math.max(0, total - parseInt(match[2], 10));
+        end = total - 1;
+      }
+      if (isNaN(start) || isNaN(end) || start > end || start >= total) {
+        res.writeHead(416, { "Content-Range": `bytes */${total}` });
+        return res.end();
+      }
+      end = Math.min(end, total - 1);
+      res.writeHead(206, {
+        ...baseHeaders,
+        "Content-Range": `bytes ${start}-${end}/${total}`,
+        "Content-Length": end - start + 1
+      });
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(filePath, { start, end }).pipe(res);
+    }
+
+    res.writeHead(200, { ...baseHeaders, "Content-Length": total });
+    if (req.method === "HEAD") return res.end();
+    return fs.createReadStream(filePath).pipe(res);
   });
 });
 

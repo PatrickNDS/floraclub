@@ -240,12 +240,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const yOffset = 140;
     let currentTarget = null;
     let lastText = "";
+    let lastXPercent = xOffset;
+    let lastYPercent = yOffset;
+    let cursorEdgeThreshold = cursorItem.offsetWidth + 16;
+
+    const updateCursorThreshold = () => {
+      cursorEdgeThreshold = cursorItem.offsetWidth + 16;
+    };
 
     gsap.set(cursorItem, { xPercent: xOffset, yPercent: yOffset });
     const xTo = gsap.quickTo(cursorItem, "x", { ease: "power3" });
     const yTo = gsap.quickTo(cursorItem, "y", { ease: "power3" });
-
-    const getCursorEdgeThreshold = () => cursorItem.offsetWidth + 16;
 
     const handleMouseMove = (e) => {
       const windowWidth = window.innerWidth;
@@ -257,7 +262,6 @@ document.addEventListener("DOMContentLoaded", () => {
       let xPercent = xOffset;
       let yPercent = yOffset;
 
-      let cursorEdgeThreshold = getCursorEdgeThreshold();
       if (cursorX > windowWidth - cursorEdgeThreshold) {
         xPercent = -100;
       }
@@ -270,15 +274,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (newText !== lastText) {
           cursorParagraph.innerHTML = newText;
           lastText = newText;
+          updateCursorThreshold();
         }
       }
 
-      gsap.to(cursorItem, { xPercent, yPercent, duration: 0.9, ease: "power3" });
+      if (xPercent !== lastXPercent || yPercent !== lastYPercent) {
+        lastXPercent = xPercent;
+        lastYPercent = yPercent;
+        gsap.to(cursorItem, { xPercent, yPercent, duration: 0.45, ease: "power3", overwrite: "auto" });
+      }
       xTo(cursorX);
       yTo(cursorY - scrollY);
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", updateCursorThreshold, { passive: true });
 
     targets.forEach((target) => {
       target.addEventListener("mouseenter", () => {
@@ -287,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (newText !== lastText) {
           cursorParagraph.innerHTML = newText;
           lastText = newText;
+          updateCursorThreshold();
         }
       });
       target.addEventListener("mouseleave", () => {
@@ -296,6 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", updateCursorThreshold);
     };
   });
 
@@ -716,17 +728,61 @@ document.addEventListener("DOMContentLoaded", () => {
      11. Native Hero Background Video Autoplay Assurance (./hero-video.mp4)
      ========================================================================== */
   const heroVideo = document.getElementById("floraclub-hero-video");
+  const explainerWrap = document.getElementById("floraclub-explainer-wrap");
+  const explainerVideo = document.getElementById("floraclub-explainer-video");
+  const videoOverlay = document.getElementById("videoOverlay");
+  let heroInView = true;
+  let explainerPlaying = false;
+
+  const syncHeroPlayback = () => {
+    if (!heroVideo || typeof heroVideo.play !== "function") return;
+    const html5Playing = Boolean(explainerVideo && !explainerVideo.paused && !explainerVideo.ended);
+    if (heroInView && !explainerPlaying && !html5Playing) {
+      heroVideo.muted = true;
+      heroVideo.play().catch(() => {});
+    } else if (!heroVideo.paused) {
+      heroVideo.pause();
+    }
+  };
+
   if (heroVideo && typeof heroVideo.play === "function") {
-    heroVideo.muted = true;
-    heroVideo.play().catch(() => {});
+    syncHeroPlayback();
+    const heroSection = document.querySelector(".section_home-hero");
+    if (heroSection && "IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          heroInView = entries.some((entry) => entry.isIntersecting);
+          syncHeroPlayback();
+        },
+        { threshold: 0.05 }
+      );
+      heroObserver.observe(heroSection);
+    }
   }
 
   /* ==========================================================================
      12. Explainer Video Interaction & Overlay Handling
      ========================================================================== */
-  const explainerVideo = document.getElementById("floraclub-explainer-video");
-  const videoOverlay = document.getElementById("videoOverlay");
-  if (explainerVideo && videoOverlay) {
+  if (explainerWrap && videoOverlay && explainerWrap.dataset.youtubeId) {
+    videoOverlay.addEventListener("click", () => {
+      if (explainerWrap.querySelector("iframe")) return;
+      const ytId = explainerWrap.dataset.youtubeId;
+      const iframe = document.createElement("iframe");
+      iframe.className = "video-player_element";
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = "Apresentação Floractive Club";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+      const poster = document.getElementById("floraclub-explainer-poster");
+      if (poster) poster.remove();
+      explainerWrap.insertBefore(iframe, videoOverlay);
+      videoOverlay.classList.add("is-playing");
+      explainerPlaying = true;
+      syncHeroPlayback();
+    });
+  } else if (explainerVideo && videoOverlay) {
     videoOverlay.addEventListener("click", () => {
       explainerVideo.play().then(() => {
         videoOverlay.classList.add("is-playing");
@@ -735,16 +791,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     explainerVideo.addEventListener("play", () => {
       videoOverlay.classList.add("is-playing");
+      explainerPlaying = true;
+      syncHeroPlayback();
     });
 
     explainerVideo.addEventListener("pause", () => {
       if (explainerVideo.currentTime === 0 || explainerVideo.ended) {
         videoOverlay.classList.remove("is-playing");
       }
+      explainerPlaying = false;
+      syncHeroPlayback();
     });
 
     explainerVideo.addEventListener("ended", () => {
       videoOverlay.classList.remove("is-playing");
+      explainerPlaying = false;
+      syncHeroPlayback();
     });
   }
 
