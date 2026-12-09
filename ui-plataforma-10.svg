@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#111110"/>
+  <rect x="48" y="42" width="804" height="516" rx="16" fill="#1a1a18" stroke="#343332" stroke-width="1.5"/>
+  <rect x="48" y="42" width="804" height="48" rx="16" fill="#222220"/>
+  <circle cx="76" cy="66" r="6" fill="#ff5f56"/>
+  <circle cx="96" cy="66" r="6" fill="#ffbd2e"/>
+  <circle cx="116" cy="66" r="6" fill="#27c93f"/>
+  <text x="148" y="71" fill="#a8a6a1" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">ADMIN.FLORACLUB.COM.BR // 10. GESTÃO MARKETING, COMERCIAL &amp; TÉCNICA</text>
+
+  <!-- Admin Committee Pills -->
+  <rect x="76" y="112" width="236" height="90" rx="10" fill="#232320" stroke="#EAD8CA"/>
+  <text x="98" y="142" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="10" font-weight="bold">EQUIPE MARKETING</text>
+  <text x="98" y="176" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Reels &amp; Engajamento</text>
+
+  <rect x="332" y="112" width="236" height="90" rx="10" fill="#232320" stroke="#DEC7B5"/>
+  <text x="354" y="142" fill="#DEC7B5" font-family="Arial, sans-serif" font-size="10" font-weight="bold">EQUIPE COMERCIAL</text>
+  <text x="354" y="176" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Volume &amp; Fidelização</text>
+
+  <rect x="588" y="112" width="236" height="90" rx="10" fill="#232320" stroke="#CDC6C3"/>
+  <text x="610" y="142" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="10" font-weight="bold">EQUIPE TÉCNICA</text>
+  <text x="610" y="176" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Novos Educadores</text>
+
+  <!-- Evaluation Table -->
+  <rect x="76" y="222" width="748" height="306" rx="12" fill="#232320" stroke="#343332"/>
+  <text x="102" y="258" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Painel de Curadoria de Profissionais &amp; Identificação de Talentos</text>
+  <line x1="102" y1="276" x2="798" y2="276" stroke="#343332"/>
+
+  <!-- Row 1 -->
+  <text x="102" y="314" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Juliana Costa • Studio Flora</text>
+  <rect x="380" y="296" width="110" height="24" rx="12" fill="#DEC7B5"/>
+  <text x="435" y="312" fill="#4B3122" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">METAS 100% OK</text>
+  <rect x="510" y="296" width="136" height="24" rx="12" fill="#EAD8CA"/>
+  <text x="578" y="312" fill="#000000" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">APROVAR EVOLUÇÃO</text>
+  <text x="794" y="314" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="12" text-anchor="end">Nível Avançado</text>
+
+  <line x1="102" y1="340" x2="798" y2="340" stroke="#2c2b29"/>
+
+  <!-- Row 2 -->
+  <text x="102" y="378" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Marcos Oliveira • Hair Pro</text>
+  <rect x="380" y="360" width="110" height="24" rx="12" fill="#CDC6C3"/>
+  <text x="435" y="376" fill="#000000" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">TALENTO TÉCNICO</text>
+  <rect x="510" y="360" width="136" height="24" rx="12" fill="#4B3122"/>
+  <text x="578" y="376" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">AVALIAR EDUCADOR</text>
+  <text x="794" y="378" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="12" text-anchor="end">Equipe Nacional</text>
+
+  <line x1="102" y1="404" x2="798" y2="404" stroke="#2c2b29"/>
+
+  <!-- Row 3 -->
+  <text x="102" y="442" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Camila Mendes • Espaço C</text>
+  <rect x="380" y="424" width="110" height="24" rx="12" fill="#DEC7B5"/>
+  <text x="435" y="440" fill="#4B3122" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">NOVO CADASTRO</text>
+  <rect x="510" y="424" width="136" height="24" rx="12" fill="#EAD8CA"/>
+  <text x="578" y="440" fill="#000000" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">ATIVAR BENEFÍCIO</text>
+  <text x="794" y="442" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="12" text-anchor="end">Nível Inicial</text>
+</svg>
+

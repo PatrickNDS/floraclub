@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#111110"/>
+  <rect x="48" y="42" width="804" height="516" rx="16" fill="#1a1a18" stroke="#343332" stroke-width="1.5"/>
+  <rect x="48" y="42" width="804" height="48" rx="16" fill="#222220"/>
+  <circle cx="76" cy="66" r="6" fill="#ff5f56"/>
+  <circle cx="96" cy="66" r="6" fill="#ffbd2e"/>
+  <circle cx="116" cy="66" r="6" fill="#27c93f"/>
+  <text x="148" y="71" fill="#a8a6a1" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">APP.FLORACLUB.COM.BR // 06. PAINEL DE ATIVIDADES &amp; METAS</text>
+
+  <!-- Monthly Content Goal Progress -->
+  <rect x="76" y="114" width="748" height="106" rx="12" fill="#DEC7B5"/>
+  <text x="104" y="148" fill="#4B3122" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="1">COMPROMISSO MENSAL DE CONTEÚDO DIGITAL</text>
+  <text x="104" y="182" fill="#000000" font-family="Arial, sans-serif" font-size="24" font-weight="bold">Metas de Outubro: 8 de 10 Publicações Validadas</text>
+  <rect x="650" y="144" width="146" height="42" rx="21" fill="#4B3122"/>
+  <text x="723" y="170" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">+ ENVIAR LINK</text>
+
+  <!-- Task Cards -->
+  <rect x="76" y="242" width="364" height="134" rx="12" fill="#232320" stroke="#343332"/>
+  <rect x="100" y="264" width="84" height="24" rx="12" fill="#EAD8CA"/>
+  <text x="142" y="280" fill="#000000" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">4 / 4 FEITO</text>
+  <text x="100" y="316" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Reels de Antes &amp; Depois</text>
+  <text x="100" y="344" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="12">Demonstração de resultado no salão com Floractive</text>
+
+  <rect x="460" y="242" width="364" height="134" rx="12" fill="#232320" stroke="#343332"/>
+  <rect x="484" y="264" width="84" height="24" rx="12" fill="#DEC7B5"/>
+  <text x="526" y="280" fill="#4B3122" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">4 / 6 FEITO</text>
+  <text x="484" y="316" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Stories de Aplicação</text>
+  <text x="484" y="344" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="12">Passo a passo técnico marcando @floractiveoficial</text>
+
+  <rect x="76" y="396" width="748" height="134" rx="12" fill="#232320" stroke="#343332"/>
+  <text x="100" y="432" fill="#DEC7B5" font-family="Arial, sans-serif" font-size="11" font-weight="bold">STATUS DO CICLO DE PARCERIA</text>
+  <text x="100" y="466" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Faltam apenas 2 Stories para concluir sua meta do Nível Inicial</text>
+  <rect x="100" y="488" width="700" height="12" rx="6" fill="#141413"/>
+  <rect x="100" y="488" width="560" height="12" rx="6" fill="#EAD8CA"/>
+</svg>
+

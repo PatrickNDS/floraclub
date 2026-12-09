@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLORACTIVE CLUB | Plataforma de Relacionamento, Educação e Desenvolvimento Profissional</title>
+  <meta name="description" content="O Floraclub é um ecossistema digital da Floractive que conecta profissionais cabeleireiros, oferece educação contínua, descontos de até 40% direto da fábrica e desenvolvimento de carreira nacional e internacional." />
+
+  <link rel="icon" type="image/png" href="./logo-floraclub-dark.png" />
+  <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ======================================================================
+         Fixed Full-Viewport Background Video (./hero-video.mp4)
+         ====================================================================== -->
+    <div class="bg-video-wrap">
+      <div class="bg-video-mask">
+        <article class="bg-video w-background-video w-background-video-atom">
+          <video
+            id="floraclub-hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            poster="./hero-poster.jpg"
+            style="background-image:url('./hero-poster.jpg')"
+            data-object-fit="cover"
+          >
+            <source src="./hero-video.mp4" type="video/mp4" />
+          </video>
+        </article>
+      </div>
+    </div>
+
+    <main class="main-wrapper" id="topo">
+
+      <!-- ====================================================================
+           Full-Screen Staggered GSAP Navigation Menu
+           ==================================================================== -->
+      <div data-wf--navbar--theme="light" class="navbar">
+        <div data-nav="closed" class="nav">
+          <nav class="menu">
+            <div class="menu-bg">
+              <div class="bg-panel first"></div>
+              <div class="bg-panel second"></div>
+              <div class="bg-panel"></div>
+            </div>
+            <div class="menu-inner no-scrollbar">
+              <div class="menu-col is-1">
+                <div class="menu-details">
+                  <div class="socials-row alight-right-tablet">
+                    <a data-menu-fade="" href="#inscricao" class="p-large text-link">©2026 Floractive</a>
+                    <a data-menu-fade="" href="#funcionalidades-app" class="p-large text-link">Ecossistema Digital | 10 Módulos</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="menu-col">
+                <ul class="menu-list">
+                  <li class="menu-list-item">
+                    <a href="#apresentacao" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Apresentação</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#video-explicativo" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Vídeo Oficial</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#niveis-evolucao" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Níveis &amp; 40% OFF</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#identificacao-talentos" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Novos Educadores</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#pilares-floraclub" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Educação &amp; Metas</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#funcionalidades-app" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Aplicativo (1–10)</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="./flora-academia.html" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Floractive Academy (Membros)</p>
+                    </a>
+                  </li>
+                  <li class="menu-list-item">
+                    <a href="#inscricao" class="menu-link w-inline-block">
+                      <p class="menu-link-heading">Cadastro Inicial</p>
+                    </a>
+                  </li>
+                </ul>
+                <div class="menu-details">
+                  <div class="socials-row">
+                    <a data-menu-fade="" href="#inscricao" class="underline-link is-nav">Marketing • Comercial • Técnica</a>
+                    <a data-menu-fade="" href="#inscricao" class="underline-link is-nav">floraclub@floractive.com.br</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="menu-col is-3 hide-tablet">
+                <div class="video-modal">
+                  <div data-menu-fade="" class="video-thumbnail-wrap" style="position: relative; overflow: hidden;">
+                    <img
+                      width="960"
+                      alt="Floractive Club — Identidade Oficial"
+                      src="./logo-floraclub-beige.png"
+                      loading="lazy"
+                      class="vimeo-player__placeholder"
+                      style="width: 100%; height: auto; display: block;"
+                    />
+                    <div style="padding: 1.25rem; background: #4B3122; color: #EAD8CA;">
+                      <p style="font-size: 0.75rem; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.35rem;">PROJETO ESTRATÉGICO FLORACTIVE</p>
+                      <p style="font-size: 1.1rem; font-weight: 300; line-height: 1.3;">Conectando profissionais, desenvolvendo talentos e criando oportunidades para florescer.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           Persistent Top Chrome (section_nav)
+           ==================================================================== -->
+      <section class="section_nav">
+        <a href="#topo" aria-current="page" class="logo-link w-nav-brand w--current" style="pointer-events: auto;">
+          <div class="logo_wrapper">
+            <div class="logo_icon-wrap is-nav">
+              <div class="logo_svg w-embed">
+                <img src="./logo-flower-white.png" alt="Floractive Club" class="logo-flower-img" />
+              </div>
+            </div>
+            <div class="logo-text hide-mobile-portrait">RELACIONAMENTO + EDUCAÇÃO</div>
+          </div>
+        </a>
+        <div style="display: flex; align-items: center; gap: 0.65rem; pointer-events: auto;">
+          <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.05rem; border-radius: 1440px; background-color: #4B3122; color: #EAD8CA; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; text-decoration: none; white-space: nowrap;">
+            <span>Cadastre-se no Floractive Club</span>
+            <span>→</span>
+          </a>
+          <button role="button" data-menu-toggle="" class="menu-button">
+            <div class="menu-button-text">
+              <p class="p-large">Menu</p>
+              <p class="p-large">Fechar</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           Custom Cursor Dot & Floating Pill Cursor
+           ==================================================================== -->
+      <div class="cursor-dot"></div>
+      <div class="cursor-wrap">
+        <div class="cursor"><p class="cursor-paragraph">Explorar</p></div>
+      </div>
+
+      <!-- ====================================================================
+           Page Intro Curtain Columns (transition_wrap)
+           ==================================================================== -->
+      <div class="transition_wrap">
+        <div class="transition_column is-6"></div>
+        <div class="transition_column is-5"></div>
+        <div class="transition_column is-4"></div>
+        <div class="transition_column is-3"></div>
+        <div class="transition_column is-2"></div>
+        <div class="transition_column is-1"></div>
+      </div>
+
+      <!-- ====================================================================
+           HERO SECTION — Exact Creative Giants Knockout Video-Through-Type Hero
+           ==================================================================== -->
+      <header class="section_home-hero">
+        <div class="home-hero_top">
+          <div class="home-hero_svg-bg theme-light is-masked-knockout">
+            <div class="home-hero_svg-wrap">
+              <!-- Custom Ultra-Condensed Stencil Wordmark: FLORACTIVE CLUB (True Alpha Mask Knockout) -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 326 68" fill="none" class="hero-svg" aria-label="FLORACTIVE CLUB">
+                <defs>
+                  <mask id="floraclub-hero-knockout" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000">
+                    <rect x="-2000" y="-2000" width="5000" height="5000" fill="#ffffff"></rect>
+                    <g fill="#000000">
+                      <!-- F -->
+                      <path transform="translate(-172.40 0)" d="M172.40 0.45H190.50V9.46H182.97V28.43H190.23V36.96H182.97V67.04H172.40V0.45Z"></path>
+                      <!-- L -->
+                      <path transform="translate(-172.10 0)" d="M192.20 0.45H202.77V58.02H210.44V67.04H192.20V0.45Z"></path>
+                      <!-- O -->
+                      <path transform="translate(-171.86 0)" d="M223.77 0C219.87 0 216.93 0.98 214.96 2.94C212.99 4.90 212.00 7.97 212.00 12.15V31.82L222.50 37.11V9.67C222.50 8.87 222.81 8.47 223.43 8.47C224.05 8.47 224.36 8.87 224.36 9.67V57.81C224.36 58.62 224.05 59.02 223.43 59.02C222.81 59.02 222.50 58.62 222.50 57.81V38.96L212.00 33.69V55.34C212.00 63.46 215.92 67.52 223.77 67.52C231.62 67.52 235.09 63.46 235.09 55.34V12.15C235.09 7.97 234.10 4.90 232.13 2.94C230.16 0.98 227.22 0 223.77 0Z"></path>
+                      <!-- R -->
+                      <path transform="translate(-171.77 0)" fill-rule="evenodd" clip-rule="evenodd" d="M260.00 31.25V10.08C260.00 6.98 259.13 4.60 257.38 2.94C255.64 1.28 253.04 0.44 249.60 0.44H236.80V67.03H247.37V42.42H248.57L249.71 67.03H260.62L258.07 37.50C259.35 36.01 260.00 33.92 260.00 31.24V31.25ZM249.13 31.80C249.13 33.50 248.68 34.35 247.79 34.35H247.38V9.46H247.79C248.68 9.46 249.13 10.16 249.13 11.56V31.80Z"></path>
+                      <!-- A -->
+                      <path transform="translate(-171.35 0)" fill-rule="evenodd" clip-rule="evenodd" d="M265.45 0.45L261.80 67.04H272.71L272.99 52.52H275.26L275.54 67.04H286.48L282.93 0.45H265.45ZM273.23 43.98L273.71 18.55L273.78 10.60H274.40L274.54 18.55L275.06 43.98H273.23Z"></path>
+                      <!-- C -->
+                      <path transform="translate(-171.27 0)" d="M299.77 0C295.87 0 292.93 0.98 290.96 2.94C288.99 4.90 288.00 7.97 288.00 12.15V55.34C288.00 63.46 291.92 67.52 299.77 67.52C303.51 67.52 306.33 66.65 308.23 64.92C310.13 63.19 311.09 60.46 311.09 56.75V38.96L300.59 33.69V57.81C300.61 58.61 300.34 59.02 299.76 59.02C299.14 59.02 298.83 58.62 298.83 57.81V9.67C298.81 8.87 299.08 8.47 299.66 8.47C300.28 8.47 300.59 8.87 300.59 9.67V31.82L311.09 37.11V10.81C311.09 7.00 310.16 4.25 308.29 2.55C306.42 0.85 303.58 0 299.77 0Z"></path>
+                      <!-- T -->
+                      <path transform="translate(24.02 0)" d="M117.60 9.46H122.45V67.04H133.05V9.39H137.84V0.45L117.60 0.52V9.46Z"></path>
+                      <!-- I -->
+                      <path transform="translate(163.66 0)" d="M0 0.45H10.57V67.04H0V0.45Z"></path>
+                      <!-- V -->
+                      <path transform="translate(176.43 0)" d="M0 0.45H10.90L12.05 46.80H12.60L13.75 0.45H24.60L17.90 67.04H6.70L0 0.45Z"></path>
+                      <!-- E -->
+                      <path transform="translate(104.83 0)" d="M108.57 58.02V36.96H115.83V28.43H108.57V9.46H116.10V0.45H98.00V67.04H116.24V58.02H108.57Z"></path>
+
+                      <!-- CLUB -->
+                      <!-- C -->
+                      <path transform="translate(-55.43 0)" d="M299.77 0C295.87 0 292.93 0.98 290.96 2.94C288.99 4.90 288.00 7.97 288.00 12.15V55.34C288.00 63.46 291.92 67.52 299.77 67.52C303.51 67.52 306.33 66.65 308.23 64.92C310.13 63.19 311.09 60.46 311.09 56.75V38.96L300.59 33.69V57.81C300.61 58.61 300.34 59.02 299.76 59.02C299.14 59.02 298.83 58.62 298.83 57.81V9.67C298.81 8.87 299.08 8.47 299.66 8.47C300.28 8.47 300.59 8.87 300.59 9.67V31.82L311.09 37.11V10.81C311.09 7.00 310.16 4.25 308.29 2.55C306.42 0.85 303.58 0 299.77 0Z"></path>
+                      <!-- L -->
+                      <path transform="translate(-55.43 0)" d="M312.80 0.45H323.37V58.02H331.04V67.04H312.80V0.45Z"></path>
+                      <!-- U -->
+                      <path transform="translate(-55.43 0)" d="M332.60 0.45H343.43V57.81C343.43 58.62 343.74 59.02 344.36 59.02C344.98 59.02 345.19 58.62 345.19 57.81V0.45H355.69V55.34C355.69 63.46 351.77 67.52 344.15 67.52C336.52 67.52 332.60 63.46 332.60 55.34V0.45Z"></path>
+                      <!-- B -->
+                      <path transform="translate(-55.43 0)" fill-rule="evenodd" clip-rule="evenodd" d="M380.60 24.50V10.08C380.60 6.98 379.73 4.60 377.98 2.94C376.24 1.28 373.64 0.44 370.20 0.44H357.40V67.04H370.40C373.84 67.04 376.44 66.20 378.18 64.54C379.93 62.88 380.80 60.50 380.80 57.40V41.20C380.80 36.80 379.30 34.10 376.30 33.10C379.15 31.95 380.60 29.08 380.60 24.50ZM369.73 27.20C369.73 28.60 369.28 29.30 368.39 29.30H367.98V9.46H368.39C369.28 9.46 369.73 10.16 369.73 11.56V27.20ZM369.93 55.90C369.93 57.30 369.48 58.00 368.59 58.00H367.98V37.60H368.59C369.48 37.60 369.93 38.30 369.93 39.70V55.90Z"></path>
+                    </g>
+                  </mask>
+                </defs>
+                <rect x="-2000" y="-2000" width="5000" height="5000" fill="#EAD8CA" mask="url(#floraclub-hero-knockout)"></rect>
+              </svg>
+            </div>
+          </div>
+          <div class="hero_background-blur"></div>
+        </div>
+
+        <div class="home-hero_bottom theme-dark">
+          <div class="padding-global">
+            <div class="container-full padding-section-small">
+              <div class="home-hero_text-wrap">
+                <div class="header-wrap">
+                  <img
+                    src="./logo-floraclub-white-transparent.png"
+                    alt="Floractive Club Logo Oficial"
+                    class="hero-brand-logo"
+                  />
+                  <div class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>FLORACTIVE CLUB</div>
+                  </div>
+                  <h1 class="heading-style-h4" data-rb-blur="true" data-effect="blur" data-animate-by="words" data-trigger="load" data-start-delay="1.45" data-delay="95" data-step-duration="0.45" data-blur="18" data-distance="40">
+                    Plataforma de relacionamento, educação, benefícios e desenvolvimento profissional.
+                  </h1>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; pointer-events: auto;">
+                    <a href="./flora-academia.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem; border-radius: 6px; background-color: #EAD8CA; color: #4B3122; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em;">
+                      <span>Acessar Floractive Academy</span>
+                      <span>→</span>
+                    </a>
+                    <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem; border-radius: 6px; border: 1px solid rgba(237,228,215,0.45); color: #EAD8CA; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em;">
+                      <span>Cadastre-se no Floractive Club</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           SCROLL WRAPPER
+           ==================================================================== -->
+      <div class="scroll-wrapper">
+
+        <!-- ==================================================================
+             01 & 02. Apresentação do Projeto + Cadastro e Participação (section_what)
+             ================================================================== -->
+        <section class="section_what theme-light" id="apresentacao">
+          <div class="padding-global">
+            <div class="container-full padding-section-large">
+              <div class="what_component">
+                <div class="what_header-wrap">
+                  <div data-wf--header-block--variant="base" class="header-wrap">
+                    <div data-y="50" data-fade="" class="eyebrow-wrap">
+                      <div class="eyebrow-dot"></div>
+                      <div>CONHEÇA O PROJETO</div>
+                    </div>
+                    <h2 class="heading-style-h3" data-rb-split="true" data-effect="rise" data-split-type="chars" data-hover-effect="lift" data-delay="34" data-duration="1.05">
+                      Comunidade exclusiva de profissionais Floractive.
+                    </h2>
+                  </div>
+                </div>
+
+                <div class="what_info-wrap" id="cadastro-participacao">
+                  <p js-line-animation="" class="text-size-medium text-color-secondary" style="margin-bottom: 1.25rem;">
+                    O Floractive Club é uma comunidade exclusiva que aproxima a Floractive dos profissionais da beleza. Uma plataforma que reúne benefícios comerciais, educação, conteúdos especializados e oportunidades de crescimento profissional, conectando talentos no Brasil e no mundo.
+                  </p>
+                  <p js-line-animation="" class="text-size-medium text-color-secondary">
+                    Cada profissional começa sua jornada no Nível Inicial e acompanha suas conquistas, metas, compras e benefícios em um painel personalizado. Tudo isso com uma jornada de desenvolvimento estruturada pelas equipes de Marketing, Comercial e Técnica da Floractive.
+                  </p>
+
+                  <div class="what_list">
+                    <div data-fade="" class="what_item">
+                      <div class="what_item-top">
+                        <div class="icon-embed-medium w-embed">
+                          <svg width="100%" height="100%" viewBox="0 0 39 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M36.4583 27.3722C37.445 25.1122 38 22.6208 38 20C38 17.3792 37.445 14.8894 36.4583 12.6277V12.2917H36.2965C33.3657 5.93383 26.9478 1.5 19.5 1.5C12.0522 1.5 5.63425 5.93383 2.70354 12.2917H2.54167V12.6277C1.555 14.8878 1 17.3792 1 20C1 22.6208 1.555 25.1106 2.54167 27.3722V27.7083H2.70354C5.63425 34.0662 12.0507 38.5 19.5 38.5C26.9493 38.5 33.3657 34.0662 36.2965 27.7083H36.4583V27.3722ZM35.2805 26.1667H27.7186C28.3415 24.2427 28.75 22.1753 28.75 20C28.75 17.8247 28.3415 15.7573 27.7186 13.8333H35.2805C36.0313 15.7481 36.4583 17.8232 36.4583 20C36.4583 22.1768 36.0313 24.2519 35.2805 26.1667ZM12.9186 26.1667C12.2418 24.2442 11.7917 22.1691 11.7917 20C11.7917 17.8309 12.2418 15.7542 12.9171 13.8333H26.0814C26.7582 15.7558 27.2083 17.8309 27.2083 20C27.2083 22.1691 26.7582 24.2442 26.0814 26.1667H12.9186Z" fill="currentColor"/>
+                          </svg>
+                        </div>
+                        <div class="heading-style-h4">Até 40%</div>
+                      </div>
+                      <div>Descontos exclusivos na compra de produtos Floractive diretamente da fábrica, acesso à plataforma educacional e descontos nos cursos presenciais.</div>
+                    </div>
+
+                    <div data-delay="0.2" data-fade="" class="what_item">
+                      <div class="what_item-top">
+                        <div class="icon-embed-medium w-embed">
+                          <svg width="100%" height="100%" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M40.9183 13.4947L21 1.19141L1.08 13.4947L21 25.7981L40.9183 13.4947ZM21 34.0414L41 21.6181V23.5764L21 35.9997L1 23.5764V21.6181L21 34.0414ZM41 16.6181V18.5764L21 30.9997L1 18.5764V16.6181L21 29.0414L41 16.6181ZM21 39.0414L41 26.6181V28.5764L21 40.9997L1 28.5764V26.6181L21 39.0414Z" fill="currentColor"/>
+                          </svg>
+                        </div>
+                        <div class="heading-style-h4">3 Níveis</div>
+                      </div>
+                      <div>Uma jornada de evolução com acompanhamento profissional, participação através de sorteios de eventos nacional e internacional e oportunidades de crescimento.</div>
+                    </div>
+                  </div>
+                  <div style="margin-top: 1.5rem;">
+                    <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.8rem; border-radius: 1440px; background-color: #4B3122; color: #EAD8CA; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+                      <span>Cadastre-se no Floractive Club</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             02.B Vídeo Explicativo: O que é o Floraclub (section_video)
+             ================================================================== -->
+        <section class="section_video theme-light" id="video-explicativo">
+          <div class="padding-global">
+            <div class="container-full padding-section-medium">
+              <div class="video-section_header">
+                <div data-wf--header-block--variant="base" class="header-wrap">
+                  <div data-y="50" data-fade="" class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>O QUE É O FLORACTIVE CLUB</div>
+                  </div>
+                  <h2 class="heading-style-h2" data-rb-blur="true" data-effect="focus" data-animate-by="words" data-delay="105" data-step-duration="0.45" data-blur="18" data-distance="20">
+                    Conheça o Floractive Club em detalhes.
+                  </h2>
+                  <p data-fade="" class="text-size-medium text-color-secondary max-width-60ch" style="margin-top: 1rem;">
+                    Descubra como o Floractive Club pode transformar sua jornada profissional! Conheça os benefícios exclusivos, descontos de até 40% em compras diretas da fábrica, acesso à plataforma educacional, descontos nos cursos presenciais e participação através de sorteios de eventos nacional e internacional.
+                  </p>
+                </div>
+              </div>
+
+              <div class="video-player_component">
+                <div class="video-player_wrap">
+                  <div class="video-player_media-wrap">
+                    <!-- Elemento de Vídeo: pronto para arquivo local MP4 ou substituição por embed YouTube/Vimeo -->
+                    <video
+                      id="floraclub-explainer-video"
+                      class="video-player_element"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      poster="./hero-poster.jpg"
+                    >
+                      <source src="./hero-video.mp4" type="video/mp4" />
+                      Seu navegador não suporta a tag de vídeo HTML5.
+                    </video>
+
+                    <!-- Overlay com botão de Play estilizado -->
+                    <div class="video-player_overlay" id="videoOverlay">
+                      <div class="video-play-btn" aria-label="Assistir apresentação em vídeo do Floraclub">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                          <polygon points="6,4 20,12 6,20"></polygon>
+                        </svg>
+                      </div>
+                      <div class="video-overlay_text">
+                        <span class="video-overlay_badge">VÍDEO EXPLICATIVO FLORACTIVE</span>
+                        <span class="video-overlay_title">Clique para assistir à apresentação</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 Destaques do Vídeo -->
+                <div class="video-highlights_grid">
+                  <div class="video-highlight_item">
+                    <div class="video-highlight_top">
+                      <span class="video-highlight_badge">01</span>
+                      <h3 class="video-highlight_title text-size-large">Muito mais que uma comunidade</h3>
+                    </div>
+                    <p class="video-highlight_desc text-size-small text-color-secondary">
+                      Faça parte de um espaço exclusivo para profissionais da beleza, com acesso a conteúdos técnicos, benefícios especiais e oportunidades para impulsionar sua carreira.
+                    </p>
+                  </div>
+
+                  <div class="video-highlight_item">
+                    <div class="video-highlight_top">
+                      <span class="video-highlight_badge">02</span>
+                      <h3 class="video-highlight_title text-size-large">Benefícios exclusivos para você</h3>
+                    </div>
+                    <p class="video-highlight_desc text-size-small text-color-secondary">
+                      Aproveite até 40% de desconto em compras diretas da fábrica, acesso à plataforma educacional e descontos nos cursos presenciais.
+                    </p>
+                  </div>
+
+                  <div class="video-highlight_item">
+                    <div class="video-highlight_top">
+                      <span class="video-highlight_badge">03</span>
+                      <h3 class="video-highlight_title text-size-large">Seu talento pode ir mais longe</h3>
+                    </div>
+                    <p class="video-highlight_desc text-size-small text-color-secondary">
+                      Participação através de sorteios de eventos nacional e internacional, além da oportunidade de integrar os processos de seleção para a equipe educacional Floractive.
+                    </p>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 0.5rem;">
+                  <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.9rem 2rem; border-radius: 1440px; background-color: #4B3122; color: #EAD8CA; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">
+                    <span>CADASTRE-SE NO FLORACTIVE CLUB</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             03 & 04. Pinned Horizontal Scroll Section (Trajetória Derik & Severo + Níveis & Compras)
+             ================================================================== -->
+        <section class="section_projects-scroll theme-dark" id="niveis-evolucao">
+          <div class="projects-scroll_compnent">
+
+            <!-- Slide 1: Derik Cirilco — Trajetória Profissional -->
+            <div class="projects-scroll_content is-first">
+              <div class="projects-scroll_content-left">
+                <div class="header-wrap">
+                  <div class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>CONHEÇA NOSSO TIME</div>
+                  </div>
+                  <h2 class="heading-style-h1">Derik Cirilco</h2>
+                </div>
+              </div>
+              <div class="projects-scroll_content-middle">
+                <a data-cursor="Trajetória Profissional • Derik Cirilco" href="#inscricao" class="projects-scroll_link-wrap w-inline-block">
+                  <img
+                    loading="lazy"
+                    src="./derik.jpg"
+                    alt="Derik Cirilco — Educador Técnico Floractive"
+                    class="image-wrapper_image is-educator-photo"
+                  />
+                </a>
+              </div>
+              <div class="projects-scroll_content-right">
+                <div class="projects-scroll_tag-wrap">
+                  <div class="tag"><div>TRICOLOGISTA E TERAPEUTA CAPILAR</div></div>
+                  <div class="tag"><div>ESPECIALISTA EM ALISAMENTOS</div></div>
+                  <div class="tag"><div>EDUCADOR TÉCNICO FLORACTIVE</div></div>
+                  <div class="tag"><div>MAIS DE 15 ANOS DE EXPERIÊNCIA</div></div>
+                </div>
+                <div class="text-size-medium max-width-50ch">
+                  Com mais de 15 anos de experiência, Derik Cirilco construiu sua trajetória unindo conhecimento técnico, prática em salão e paixão pela educação profissional. Tricologista, terapeuta capilar e especialista em alisamentos e tratamentos capilares, atua como educador técnico da Floractive, compartilhando técnicas e protocolos que ajudam cabeleireiros a aprimorar seus resultados e desenvolver suas carreiras.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Severo Muniz — Trajetória Profissional -->
+            <div class="projects-scroll_content">
+              <div class="projects-scroll_content-left">
+                <div class="header-wrap">
+                  <div class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>CONHEÇA NOSSO TIME</div>
+                  </div>
+                  <h2 class="heading-style-h1">Severo Muniz</h2>
+                </div>
+              </div>
+              <div class="projects-scroll_content-middle">
+                <a data-cursor="Trajetória Profissional • Severo Muniz" href="#inscricao" class="projects-scroll_link-wrap w-inline-block">
+                  <img
+                    loading="lazy"
+                    src="./severo.jpg"
+                    alt="Severo Muniz — Embaixador Floractive"
+                    class="image-wrapper_image is-educator-photo"
+                  />
+                </a>
+              </div>
+              <div class="projects-scroll_content-right">
+                <div class="projects-scroll_tag-wrap">
+                  <div class="tag"><div>ESPECIALISTA EM CACHOS E CRESPOS</div></div>
+                  <div class="tag"><div>MAIS DE 20 ANOS DE EXPERIÊNCIA</div></div>
+                  <div class="tag"><div>EMBAIXADOR FLORACTIVE</div></div>
+                  <div class="tag"><div>PREMIADO COMO MELHOR CABELEIREIRO DE CACHOS EM 2022</div></div>
+                </div>
+                <div class="text-size-medium max-width-60ch">
+                  Com mais de 20 anos de experiência, Severo Muniz construiu uma carreira dedicada à valorização dos cabelos naturais e ao aperfeiçoamento de técnicas para cabelos cacheados e crespos. Premiado como Melhor Cabeleireiro de Cachos em 2022 pela Academy World Beauty, Severo é embaixador da Floractive e compartilha sua experiência para inspirar profissionais a aperfeiçoarem suas técnicas, ampliarem seus conhecimentos e conquistarem novas oportunidades no mercado da beleza.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: 3 Níveis de Evolução -->
+            <div class="projects-scroll_content">
+              <div class="projects-scroll_content-left">
+                <div class="header-wrap">
+                  <div class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>CONHEÇA NOSSO TIME</div>
+                  </div>
+                  <h2 class="heading-style-h1">3 Níveis de Evolução</h2>
+                </div>
+              </div>
+              <div class="projects-scroll_content-middle">
+                <a data-cursor="Do Nível Inicial ao Avançado" href="#identificacao-talentos" class="projects-scroll_link-wrap w-inline-block">
+                  <img
+                    loading="lazy"
+                    src="./DSC00035.jpg.jpeg"
+                    alt="Evolução Profissional no Floractive Club — Derik Cirilco em Ação"
+                    class="image-wrapper_image is-educator-photo"
+                  />
+                </a>
+              </div>
+              <div class="projects-scroll_content-right">
+                <div class="projects-scroll_tag-wrap">
+                  <div class="tag"><div>NÍVEL INICIAL — BENEFÍCIOS EXCLUSIVOS</div></div>
+                  <div class="tag"><div>NÍVEL INTERMEDIÁRIO — MAIS RECONHECIMENTO</div></div>
+                  <div class="tag"><div>NÍVEL AVANÇADO — OPORTUNIDADES EDUCACIONAIS</div></div>
+                  <div class="tag"><div>POSSIBILIDADES NACIONAIS E INTERNACIONAIS</div></div>
+                </div>
+                <div class="text-size-medium max-width-60ch">
+                  No Floractive Club, seu crescimento abre portas para novas oportunidades. Evolua por meio do seu engajamento e volume de compras e conquiste a oportunidade de ser avaliado para integrar a equipe educacional da Floractive, participando de projetos no Brasil e no exterior.
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Benefícios Comerciais Direto da Fábrica -->
+            <div class="projects-scroll_content is-last" id="beneficios-comerciais">
+              <div class="projects-scroll_content-left">
+                <div class="header-wrap">
+                  <div class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>BENEFÍCIOS</div>
+                  </div>
+                  <h2 class="heading-style-h1">Até 40% off direto da fábrica</h2>
+                </div>
+              </div>
+              <div class="projects-scroll_content-middle">
+                <a data-cursor="Condições Comerciais Direto da Fábrica" href="#inscricao" class="projects-scroll_link-wrap w-inline-block">
+                  <img
+                    loading="lazy"
+                    src="./15.png"
+                    alt="Compras Diretamente da Fábrica — Severo Muniz e Produtos Floractive"
+                    class="image-wrapper_image is-educator-cutout"
+                  />
+                </a>
+              </div>
+              <div class="projects-scroll_content-right">
+                <div class="projects-scroll_tag-wrap">
+                  <div class="tag"><div>COMPRA DIRETA DA FÁBRICA</div></div>
+                  <div class="tag"><div>DESCONTOS EXCLUSIVOS DE ATÉ 40%</div></div>
+                  <div class="tag"><div>HISTÓRICO DE COMPRAS</div></div>
+                  <div class="tag"><div>ACOMPANHAMENTO DA SUA EVOLUÇÃO</div></div>
+                </div>
+                <div class="text-size-medium max-width-60ch">
+                  Tenha acesso a condições comerciais exclusivas e adquira produtos Floractive diretamente da fábrica com descontos de até 40%, conforme as regras do programa. Na plataforma, você acompanha suas compras, consulta seus benefícios e visualiza seu progresso para conquistar novos níveis dentro do Floractive Club.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="projects-scroll_progress-grid padding-global hide-tablet">
+            <div class="projects-scroll_progress">
+              <div class="projects-scroll_progress-bar-wrap">
+                <div class="projects-scroll_progress-track">
+                  <div class="projects-scroll_progress-bar"></div>
+                </div>
+              </div>
+              <div class="projects-scroll_progress-pagination">
+                <div class="pagaination-count">[ <span class="number-counter">1</span> / <span class="number-count">4</span> ]</div>
+                <a href="#inscricao" class="button is-link is-icon w-inline-block">
+                  <div>Realizar cadastro no nível inicial</div>
+                  <div class="icon-embed-xxsmall">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="inherit" class="arrow-top-right">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0H14V12.1389H12.8189V2.01623L0.83515 14L0 13.1648L11.9838 1.18108H1.86031V0Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             08. 6-Column Multi-Speed Parallax Section (Identificação de Talentos & Educadores)
+             ================================================================== -->
+        <section class="section_parallax theme-dark" id="identificacao-talentos">
+          <div class="padding-global">
+            <div class="container-full">
+              <div class="parallax_component">
+                <div class="parallax_image-col">
+                  <div class="parallax_image-wrap is-1">
+                    <img
+                      src="./15.png"
+                      loading="lazy"
+                      alt="Educador Floractive com linha Flower Color Precision e Hibisco"
+                      class="parallax_image is-cutout-png"
+                    />
+                  </div>
+                </div>
+                <div class="gradient-line-divide"></div>
+
+                <div class="parallax_image-col">
+                  <div class="parallax_image-wrap is-2">
+                    <img
+                      src="./derik.jpg"
+                      loading="lazy"
+                      alt="Derik Cirilco — Educador Técnico Floractive"
+                      class="parallax_image"
+                    />
+                  </div>
+                </div>
+                <div class="gradient-line-divide"></div>
+
+                <div class="parallax_image-col">
+                  <div class="parallax_image-wrap is-3">
+                    <img
+                      src="./severo.jpg"
+                      loading="lazy"
+                      alt="Severo Muniz — Embaixador Floractive"
+                      class="parallax_image"
+                    />
+                  </div>
+                </div>
+                <div class="gradient-line-divide"></div>
+
+                <div class="parallax_image-col">
+                  <div class="parallax_image-wrap is-4">
+                    <img
+                      src="./CampanhaBrasilProtein-394.jpg.jpeg"
+                      loading="lazy"
+                      alt="Equipe Educacional Nacional Floractive — Campanha Brasil Protein"
+                      class="parallax_image"
+                    />
+                  </div>
+                </div>
+                <div class="gradient-line-divide"></div>
+
+                <div class="parallax_image-col hide-mobile-portrait">
+                  <div class="parallax_image-wrap is-5">
+                    <img
+                      src="./EnsaioRitualDosAnjos-912.jpg.jpeg"
+                      loading="lazy"
+                      alt="Ensaio Ritual dos Anjos — Técnica e Resultado Floractive"
+                      class="parallax_image"
+                    />
+                  </div>
+                </div>
+                <div class="gradient-line-divide hide-mobile-portrait"></div>
+
+                <div class="parallax_image-col hide-mobile-portrait">
+                  <div class="parallax_image-wrap is-6">
+                    <img
+                      src="./DSC00035.jpg.jpeg"
+                      loading="lazy"
+                      alt="Resultado Profissional de Alinhamento e Tratamento Floractive"
+                      class="parallax_image"
+                    />
+                  </div>
+                </div>
+
+                <div class="parallax_content">
+                  <div class="parallax_overlay">
+                    <a data-cursor="Formação de Novos Educadores" href="#inscricao" class="parallax_link-wrap w-inline-block">
+                      <div data-wf--header-block--variant="centre" class="header-wrap w-variant-9960d989-7b14-6291-32ca-c40b3b4aed8f">
+                        <div data-y="50" data-fade="" class="eyebrow-wrap">
+                          <div class="eyebrow-dot"></div>
+                          <div>IDENTIFICAÇÃO DE TALENTOS &amp; FORMAÇÃO DE EDUCADORES</div>
+                        </div>
+                        <h2 class="heading-style-h1" data-rb-split="true" data-effect="wave" data-split-type="chars" data-hover-effect="wave" data-accent-color="#EAD8CA" data-delay="38" data-duration="1.1">
+                          Oportunidades para florescer.
+                        </h2>
+                        <p data-fade="" style="max-width: 58ch; margin: 1.5rem auto 0; font-size: 1.05rem; opacity: 0.85; text-align: center;">
+                          Seu talento pode te levar mais longe! No Floractive Club, identificamos profissionais com potencial para integrar nossa equipe educacional, oferecendo oportunidades de desenvolvimento, capacitação e participação em projetos, eventos e experiências nacionais e internacionais.
+                        </p>
+                        <div style="margin-top: 1.75rem; display: flex; justify-content: center;">
+                          <span style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.9rem; border-radius: 1440px; background-color: #EAD8CA; color: #4B3122; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+                            <span>Cadastre-se no Floractive Club</span>
+                            <span>→</span>
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             05, 06, 07 & 10. Draggable Chromatic Cards Slider + Infinite Marquee
+             ================================================================== -->
+        <section class="section_testimonials" id="pilares-floraclub">
+          <div class="padding-global">
+            <div class="container-full padding-section-large is-testimonial">
+              <div class="slider_wrap">
+                <div class="slider_layout">
+                  <div data-y="50" data-fade="" class="eyebrow-wrap">
+                    <div class="eyebrow-dot"></div>
+                    <div>DEPOIMENTOS</div>
+                  </div>
+                  <div class="slider_btn_layout">
+                    <div class="slider_btn_element swiper-button-disabled is-prev">
+                      <button aria-label="Card anterior" class="slider_button">
+                        <div class="slider_icon w-embed">
+                          <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.6846 3.41603L2.1005 12.0001L10.684 20.5836L11.5191 19.7484L4.36134 12.5906L21.309 12.5906L21.309 11.4095L4.36134 11.4095L11.5197 4.25118L10.6846 3.41603Z" fill="currentColor"/>
+                          </svg>
+                        </div>
+                      </button>
+                    </div>
+                    <div class="slider_btn_element is-next">
+                      <button aria-label="Próximo card" class="slider_button">
+                        <div class="slider_icon w-embed">
+                          <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3154 3.41603L21.8995 12.0001L13.316 20.5836L12.4809 19.7484L19.6387 12.5906L2.69105 12.5906L2.69105 11.4095L19.6387 11.4095L12.4803 4.25118L13.3154 3.41603Z" fill="currentColor"/>
+                          </svg>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slider_trim" id="plataforma-educacional">
+                  <div class="slider_cms_wrap swiper w-dyn-list">
+                    <div role="list" class="slider_cms_list swiper-wrapper w-dyn-items">
+
+                      <!-- Card 1: Areia (#EAD8CA) + Marrom Floractive (#4B3122) -->
+                      <div role="listitem" class="slider_cms_item swiper-slide w-dyn-item">
+                        <div style="color:#4B3122;background-color:#EAD8CA" class="slider_card" data-cursor="Arraste para explorar">
+                          <div class="testimonial_text-wrap">
+                            <div class="testimonials_quote heading-style-h4">
+                              Uma biblioteca de vídeos exclusiva: dos produtos, tecnologias e protocolos de aplicação da equipe técnica Floractive até conteúdos de profissionais convidados sobre gestão de salões, marketing digital, atendimento, vendas e carreira.
+                            </div>
+                            <div class="testimonial_icon-wrap">
+                              <div class="testimonial_icon w-embed">
+                                <svg width="100%" height="100%" viewBox="0 0 65 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M24.5408 49H0V27.9186C0 24.1202 0.442177 20.5749 1.32653 17.2829C2.35828 13.8643 3.8322 10.8889 5.7483 8.35659C7.81179 5.82429 10.3912 3.79845 13.4864 2.27907C16.5816 0.759692 20.1927 0 24.3197 0V9.49613C21.8141 9.49613 19.7506 10.0659 18.1293 11.2054C16.5079 12.2184 15.1814 13.6111 14.1497 15.3837C13.1179 17.1563 12.381 19.1822 11.9388 21.4612C11.644 23.6137 11.4966 25.7662 11.4966 27.9186H24.5408V49ZM65 49H40.4592V27.9186C40.4592 24.1202 40.9014 20.5749 41.7857 17.2829C42.8175 13.8643 44.2914 10.8889 46.2075 8.35659C48.271 5.82429 50.8503 3.79845 53.9456 2.27907C57.0408 0.759692 60.6519 0 64.7789 0V9.49613C62.2732 9.49613 60.2098 10.0659 58.5884 11.2054C56.9671 12.2184 55.6406 13.6111 54.6088 15.3837C53.5771 17.1563 52.8401 19.1822 52.398 21.4612C52.1032 23.6137 51.9558 25.7662 51.9558 27.9186H65V49Z" fill="currentColor"/>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="testimonial_info-wrap">
+                            <div>
+                              <div class="text-size-regular">05. Plataforma Educacional e Biblioteca de Vídeos</div>
+                              <div class="text-size-regular">Conteúdos organizados por categorias para o crescimento técnico, profissional e comercial</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 2: Bege Suave (#DEC7B5) + Marrom Floractive (#4B3122) -->
+                      <div role="listitem" class="slider_cms_item swiper-slide w-dyn-item" id="conteudo-premiacoes">
+                        <div style="color:#4B3122;background-color:#DEC7B5" class="slider_card" data-cursor="Arraste para explorar">
+                          <div class="testimonial_text-wrap">
+                            <div class="testimonials_quote heading-style-h4">
+                              Compromissos mensais de produção e publicação nas redes sociais — Reels, Stories, demonstrações de resultados, aplicações de produtos e campanhas propostas pela Floractive — com painel próprio para registro de metas e validação.
+                            </div>
+                            <div class="testimonial_icon-wrap">
+                              <div class="testimonial_icon w-embed">
+                                <svg width="100%" height="100%" viewBox="0 0 65 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M24.5408 49H0V27.9186C0 24.1202 0.442177 20.5749 1.32653 17.2829C2.35828 13.8643 3.8322 10.8889 5.7483 8.35659C7.81179 5.82429 10.3912 3.79845 13.4864 2.27907C16.5816 0.759692 20.1927 0 24.3197 0V9.49613C21.8141 9.49613 19.7506 10.0659 18.1293 11.2054C16.5079 12.2184 15.1814 13.6111 14.1497 15.3837C13.1179 17.1563 12.381 19.1822 11.9388 21.4612C11.644 23.6137 11.4966 25.7662 11.4966 27.9186H24.5408V49ZM65 49H40.4592V27.9186C40.4592 24.1202 40.9014 20.5749 41.7857 17.2829C42.8175 13.8643 44.2914 10.8889 46.2075 8.35659C48.271 5.82429 50.8503 3.79845 53.9456 2.27907C57.0408 0.759692 60.6519 0 64.7789 0V9.49613C62.2732 9.49613 60.2098 10.0659 58.5884 11.2054C56.9671 12.2184 55.6406 13.6111 54.6088 15.3837C53.5771 17.1563 52.8401 19.1822 52.398 21.4612C52.1032 23.6137 51.9558 25.7662 51.9558 27.9186H65V49Z" fill="currentColor"/>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="testimonial_info-wrap">
+                            <div>
+                              <div class="text-size-regular">06. Produção de Conteúdo e Compromissos com a Marca</div>
+                              <div class="text-size-regular">Acompanhamento integrado pelas equipes de Marketing, Comercial e Técnica</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 3: Marrom Floractive (#4B3122) + Areia (#EAD8CA) -->
+                      <div role="listitem" class="slider_cms_item swiper-slide w-dyn-item">
+                        <div style="color:#EAD8CA;background-color:#4B3122" class="slider_card" data-cursor="Arraste para explorar">
+                          <div class="testimonial_text-wrap">
+                            <div class="testimonials_quote heading-style-h4">
+                              Sistema de reconhecimento, campanhas especiais, desafios e classificações de desempenho que valorizam resultados comerciais, crescimento no programa, qualidade dos conteúdos publicados, engajamento e criatividade.
+                            </div>
+                            <div class="testimonial_icon-wrap">
+                              <div class="testimonial_icon w-embed">
+                                <svg width="100%" height="100%" viewBox="0 0 65 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M24.5408 49H0V27.9186C0 24.1202 0.442177 20.5749 1.32653 17.2829C2.35828 13.8643 3.8322 10.8889 5.7483 8.35659C7.81179 5.82429 10.3912 3.79845 13.4864 2.27907C16.5816 0.759692 20.1927 0 24.3197 0V9.49613C21.8141 9.49613 19.7506 10.0659 18.1293 11.2054C16.5079 12.2184 15.1814 13.6111 14.1497 15.3837C13.1179 17.1563 12.381 19.1822 11.9388 21.4612C11.644 23.6137 11.4966 25.7662 11.4966 27.9186H24.5408V49ZM65 49H40.4592V27.9186C40.4592 24.1202 40.9014 20.5749 41.7857 17.2829C42.8175 13.8643 44.2914 10.8889 46.2075 8.35659C48.271 5.82429 50.8503 3.79845 53.9456 2.27907C57.0408 0.759692 60.6519 0 64.7789 0V9.49613C62.2732 9.49613 60.2098 10.0659 58.5884 11.2054C56.9671 12.2184 55.6406 13.6111 54.6088 15.3837C53.5771 17.1563 52.8401 19.1822 52.398 21.4612C52.1032 23.6137 51.9558 25.7662 51.9558 27.9186H65V49Z" fill="currentColor"/>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="testimonial_info-wrap">
+                            <div>
+                              <div class="text-size-regular">07. Premiações, Reconhecimento e Incentivo</div>
+                              <div class="text-size-regular">Comunidade ativa, competitiva de maneira saudável e conectada à Floractive</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 4: Taupe (#CDC6C3) + Preto (#000000) -->
+                      <div role="listitem" class="slider_cms_item swiper-slide w-dyn-item" id="objetivos-estrategicos">
+                        <div style="color:#000000;background-color:#CDC6C3" class="slider_card" data-cursor="Arraste para explorar">
+                          <div class="testimonial_text-wrap">
+                            <div class="testimonials_quote heading-style-h4">
+                              Cinco objetivos estratégicos: 1. Fortalecimento da marca • 2. Crescimento comercial recorrente • 3. Expansão digital autêntica • 4. Educação e desenvolvimento contínuo • 5. Formação de talentos nacionais e internacionais.
+                            </div>
+                            <div class="testimonial_icon-wrap">
+                              <div class="testimonial_icon w-embed">
+                                <svg width="100%" height="100%" viewBox="0 0 65 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M24.5408 49H0V27.9186C0 24.1202 0.442177 20.5749 1.32653 17.2829C2.35828 13.8643 3.8322 10.8889 5.7483 8.35659C7.81179 5.82429 10.3912 3.79845 13.4864 2.27907C16.5816 0.759692 20.1927 0 24.3197 0V9.49613C21.8141 9.49613 19.7506 10.0659 18.1293 11.2054C16.5079 12.2184 15.1814 13.6111 14.1497 15.3837C13.1179 17.1563 12.381 19.1822 11.9388 21.4612C11.644 23.6137 11.4966 25.7662 11.4966 27.9186H24.5408V49ZM65 49H40.4592V27.9186C40.4592 24.1202 40.9014 20.5749 41.7857 17.2829C42.8175 13.8643 44.2914 10.8889 46.2075 8.35659C48.271 5.82429 50.8503 3.79845 53.9456 2.27907C57.0408 0.759692 60.6519 0 64.7789 0V9.49613C62.2732 9.49613 60.2098 10.0659 58.5884 11.2054C56.9671 12.2184 55.6406 13.6111 54.6088 15.3837C53.5771 17.1563 52.8401 19.1822 52.398 21.4612C52.1032 23.6137 51.9558 25.7662 51.9558 27.9186H65V49Z" fill="currentColor"/>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="testimonial_info-wrap">
+                            <div>
+                              <div class="text-size-regular">10. Objetivos Estratégicos do Floraclub</div>
+                              <div class="text-size-regular">Relacionamento, educação, comércio, marketing e carreira em um único ecossistema</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Infinite Scrolling Marquee Band -->
+          <div class="marquee_wrap" style="padding: 1.5rem 0 3.5rem; overflow: hidden;">
+            <div class="marquee_layout">
+              <div class="marquee_track">
+                <span class="marquee_pill-item is-yellow">FORTALECIMENTO DA MARCA FLORACTIVE</span>
+                <span class="marquee_pill-item">CRESCIMENTO COMERCIAL • ATÉ 40% OFF DIRETO DA FÁBRICA</span>
+                <span class="marquee_pill-item">EXPANSÃO DIGITAL • REELS &amp; STORIES</span>
+                <span class="marquee_pill-item is-yellow">PLATAFORMA EDUCACIONAL &amp; CURSOS PRESENCIAIS</span>
+                <span class="marquee_pill-item">EDUCAÇÃO E DESENVOLVIMENTO CONTÍNUO</span>
+                <span class="marquee_pill-item">FORMAÇÃO DE TALENTOS NACIONAIS &amp; INTERNACIONAIS</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="marquee_pill-item is-yellow">FORTALECIMENTO DA MARCA FLORACTIVE</span>
+                <span class="marquee_pill-item">CRESCIMENTO COMERCIAL • ATÉ 40% OFF DIRETO DA FÁBRICA</span>
+                <span class="marquee_pill-item">EXPANSÃO DIGITAL • REELS &amp; STORIES</span>
+                <span class="marquee_pill-item is-yellow">PLATAFORMA EDUCACIONAL &amp; CURSOS PRESENCIAIS</span>
+                <span class="marquee_pill-item">EDUCAÇÃO E DESENVOLVIMENTO CONTÍNUO</span>
+                <span class="marquee_pill-item">FORMAÇÃO DE TALENTOS NACIONAIS &amp; INTERNACIONAIS</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center; padding: 0 1.5rem 3.5rem;">
+            <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2rem; border-radius: 1440px; background-color: #EAD8CA; color: #4B3122; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+              <span>Cadastre-se no Floractive Club</span>
+              <span>→</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             09. Funcionalidades Previstas para o Aplicativo (1 a 10 — section_news-cta)
+             ================================================================== -->
+        <section class="section_news-cta theme-light" id="funcionalidades-app">
+          <div class="padding-global">
+            <div class="container-full padding-section-large">
+              <div class="news-cta_component">
+                <div class="slider-blog_wrap">
+                  <div class="slider-blog_layout">
+                    <div data-wf--header-block--variant="base" class="header-wrap">
+                      <div data-y="50" data-fade="" class="eyebrow-wrap">
+                        <div class="eyebrow-dot"></div>
+                        <div>APLICATIVO</div>
+                      </div>
+                      <h2 class="heading-style-h1" data-rb-blur="true" data-effect="blur" data-animate-by="words" data-delay="110" data-step-duration="0.44" data-blur="18" data-distance="45">Experiência simples, intuitiva e organizada</h2>
+                    </div>
+
+                    <div class="slider-blog_btn_layout">
+                      <div class="slider-blog_btn_element swiper-button-disabled is-prev">
+                        <button aria-label="Módulo anterior" class="slider_button">
+                          <div class="slider_icon w-embed">
+                            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M10.6846 3.41603L2.1005 12.0001L10.684 20.5836L11.5191 19.7484L4.36134 12.5906L21.309 12.5906L21.309 11.4095L4.36134 11.4095L11.5197 4.25118L10.6846 3.41603Z" fill="currentColor"/>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                      <div class="slider-blog_btn_element is-next">
+                        <button aria-label="Próximo módulo" class="slider_button">
+                          <div class="slider_icon w-embed">
+                            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M13.3154 3.41603L21.8995 12.0001L13.316 20.5836L12.4809 19.7484L19.6387 12.5906L2.69105 12.5906L2.69105 11.4095L19.6387 11.4095L12.4803 4.25118L13.3154 3.41603Z" fill="currentColor"/>
+                            </svg>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slider-blog_trim">
+                    <div class="slider-blog_cms_wrap swiper w-dyn-list">
+                      <div role="list" class="slider-blog_cms_list swiper-wrapper w-dyn-items">
+
+                        <!-- 1 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 01" href="#inscricao" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <img src="./EnsaioRitualDosAnjos-38.jpg.jpeg" loading="lazy" alt="Cadastro e perfil profissional" class="app-ui-card__photo" />
+                              <div class="app-ui-card__veil"></div>
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill">Floractive Club</span>
+                                <span class="app-ui-pill is-brown">Perfil Ativo</span>
+                              </div>
+                              <div class="app-ui-widget">
+                                <div class="app-ui-row">
+                                  <div style="display:flex;align-items:center;gap:0.6rem;">
+                                    <img src="./derik.jpg" alt="" class="app-ui-avatar" />
+                                    <div>
+                                      <div class="app-ui-title">Studio Hair Pro</div>
+                                      <div class="app-ui-sub">Nível Inicial · Conta Verificada</div>
+                                    </div>
+                                  </div>
+                                  <span class="app-ui-pill is-sand">40% OFF</span>
+                                </div>
+                                <div class="app-ui-bar"><span style="width:85%;"></span></div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">01. Cadastro e perfil profissional</h3>
+                            <div class="text-size-small text-color-secondary">Registro dos participantes, informações profissionais e acompanhamento de sua situação dentro do programa.</div>
+                          </div>
+                        </div>
+
+                        <!-- 2 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 02" href="#niveis-evolucao" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <div class="app-ui-split">
+                                <div class="app-ui-split__media">
+                                  <img src="./DSC00035.jpg.jpeg" loading="lazy" alt="Sistema de níveis" />
+                                </div>
+                                <div class="app-ui-list">
+                                  <div class="app-ui-list-item is-active">
+                                    <div>
+                                      <div class="app-ui-title" style="font-size:0.76rem;">Nível Inicial</div>
+                                      <div class="app-ui-sub">Acesso completo ao clube</div>
+                                    </div>
+                                    <span style="font-size:0.62rem;font-weight:600;">Atual</span>
+                                  </div>
+                                  <div class="app-ui-list-item">
+                                    <div>
+                                      <div class="app-ui-title" style="font-size:0.76rem;">Intermediário</div>
+                                      <div class="app-ui-sub">Benefícios ampliados</div>
+                                    </div>
+                                    <span style="font-size:0.62rem;opacity:0.6;">68%</span>
+                                  </div>
+                                  <div class="app-ui-list-item">
+                                    <div>
+                                      <div class="app-ui-title" style="font-size:0.76rem;">Nível Avançado</div>
+                                      <div class="app-ui-sub">Equipe educacional</div>
+                                    </div>
+                                    <span style="font-size:0.62rem;opacity:0.6;">→</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">02. Sistema de níveis</h3>
+                            <div class="text-size-small text-color-secondary">Visualização da categoria atual (Inicial, Intermediário ou Avançado), critérios de evolução e benefícios disponíveis.</div>
+                          </div>
+                        </div>
+
+                        <!-- 3 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 03" href="#beneficios-comerciais" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <div class="app-ui-split">
+                                <div class="app-ui-split__media is-contain" style="background:#EAE0D5;">
+                                  <img src="./15.png" loading="lazy" alt="Produtos Floractive direto da fábrica" />
+                                </div>
+                                <div class="app-ui-list">
+                                  <span class="app-ui-pill is-brown" style="align-self:flex-start;">Direto da Fábrica</span>
+                                  <div class="app-ui-widget" style="padding:0.75rem;">
+                                    <div class="app-ui-title">Kit W One Premium</div>
+                                    <div class="app-ui-sub" style="margin-top:0.15rem;">Condição exclusiva de membro</div>
+                                    <div class="app-ui-row" style="margin-top:0.55rem;">
+                                      <strong style="font-size:0.95rem;">Até 40% OFF</strong>
+                                      <span class="app-ui-pill is-sand">Comprar</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">03. Área de compras (Até 40% OFF)</h3>
+                            <div class="text-size-small text-color-secondary">Acesso aos produtos Floractive diretamente da fábrica com condições comerciais diferenciadas e descontos de até 40%, conforme as regras do programa.</div>
+                          </div>
+                        </div>
+
+                        <!-- 4 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 04" href="#beneficios-comerciais" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card is-dark">
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill is-sand">Histórico de Compras</span>
+                                <span class="app-ui-sub" style="color:#EAD8CA;opacity:0.9;">+28% no ciclo</span>
+                              </div>
+                              <div class="app-ui-widget is-dark" style="margin-top:auto;">
+                                <div class="app-ui-row">
+                                  <div class="app-ui-title">Evolução de Volume</div>
+                                  <div class="app-ui-sub">Últimos 6 meses</div>
+                                </div>
+                                <div class="app-ui-bars">
+                                  <div><span class="col" style="height:42%;"></span><small>Jan</small></div>
+                                  <div><span class="col" style="height:56%;"></span><small>Fev</small></div>
+                                  <div><span class="col" style="height:50%;"></span><small>Mar</small></div>
+                                  <div><span class="col" style="height:70%;"></span><small>Abr</small></div>
+                                  <div><span class="col" style="height:82%;"></span><small>Mai</small></div>
+                                  <div><span class="col is-hi" style="height:96%;"></span><small>Jun</small></div>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">04. Histórico e evolução de compras</h3>
+                            <div class="text-size-small text-color-secondary">Acompanhamento do volume adquirido e do progresso necessário para avançar de categoria dentro do Floraclub.</div>
+                          </div>
+                        </div>
+
+                        <!-- 5 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Entrar no Floractive Academy" href="./flora-academia.html" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card is-dark">
+                              <img src="./hero-poster.jpg" loading="lazy" alt="Floractive Academy" class="app-ui-card__photo" />
+                              <div class="app-ui-card__veil is-soft"></div>
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill">Floractive Academy</span>
+                                <span class="app-ui-pill is-brown">4 Módulos</span>
+                              </div>
+                              <div class="app-ui-widget is-dark">
+                                <div class="app-ui-row">
+                                  <div>
+                                    <div class="app-ui-title">Protocolos Oficiais em Vídeo</div>
+                                    <div class="app-ui-sub">W One, Brasil Protein &amp; Ritual dos Anjos</div>
+                                  </div>
+                                  <span class="app-ui-play-btn" aria-hidden="true">▶</span>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">05. Plataforma educacional (Floractive Academy)</h3>
+                            <div class="text-size-small text-color-secondary">Biblioteca de vídeos com conteúdos técnicos Floractive e, futuramente, conteúdos de profissionais convidados. <a href="./flora-academia.html" style="text-decoration: underline; font-weight: 500;">Acessar demonstração →</a></div>
+                          </div>
+                        </div>
+
+                        <!-- 6 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 06" href="#conteudo-premiacoes" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <img src="./EnsaioRitualDosAnjos-912.jpg.jpeg" loading="lazy" alt="Painel de atividades" class="app-ui-card__photo" />
+                              <div class="app-ui-card__veil"></div>
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill">Metas do Mês</span>
+                                <span class="app-ui-pill is-sand">Em dia</span>
+                              </div>
+                              <div class="app-ui-widget">
+                                <div class="app-ui-row" style="margin-bottom:0.45rem;">
+                                  <span class="app-ui-title" style="font-size:0.78rem;">Reels Antes &amp; Depois</span>
+                                  <span class="app-ui-pill is-brown">4/4 ✓</span>
+                                </div>
+                                <div class="app-ui-row">
+                                  <span class="app-ui-title" style="font-size:0.78rem;">Stories de Aplicação</span>
+                                  <span class="app-ui-pill is-sand">4/6</span>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">06. Painel de atividades</h3>
+                            <div class="text-size-small text-color-secondary">Acompanhamento das metas mensais de Reels, Stories e demais compromissos de divulgação estabelecidos para cada nível.</div>
+                          </div>
+                        </div>
+
+                        <!-- 7 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 07" href="#conteudo-premiacoes" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card is-dark">
+                              <img src="./DSC09088.JPG.jpeg" loading="lazy" alt="Premiações e campanhas" class="app-ui-card__photo" />
+                              <div class="app-ui-card__veil"></div>
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill is-sand">Campanhas &amp; Sorteios</span>
+                              </div>
+                              <div class="app-ui-widget is-dark">
+                                <div class="app-ui-title">Eventos Nacional &amp; Internacional</div>
+                                <div class="app-ui-sub" style="margin-top:0.2rem;">Participação ativa através de sorteios e desafios de mérito</div>
+                                <div class="app-ui-bar"><span style="width:76%;"></span></div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">07. Premiações e campanhas</h3>
+                            <div class="text-size-small text-color-secondary">Visualização de desafios, campanhas de incentivo, resultados e oportunidades de reconhecimento por mérito.</div>
+                          </div>
+                        </div>
+
+                        <!-- 8 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 08" href="#niveis-evolucao" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card is-espresso">
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill is-sand">Benefícios Exclusivos</span>
+                                <img src="./logo-flower-white.png" alt="" style="height:1.15rem;width:auto;opacity:0.9;" />
+                              </div>
+                              <div class="app-ui-list" style="position:relative;z-index:2;margin-top:auto;">
+                                <div class="app-ui-widget" style="padding:0.65rem 0.85rem;">
+                                  <div class="app-ui-title">Plataforma Educacional</div>
+                                  <div class="app-ui-sub">Descontos exclusivos nos cursos presenciais</div>
+                                </div>
+                                <div class="app-ui-widget is-dark" style="padding:0.65rem 0.85rem;">
+                                  <div class="app-ui-title">Até 40% OFF Direto da Fábrica</div>
+                                  <div class="app-ui-sub">Condições comerciais especiais por nível</div>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">08. Benefícios exclusivos</h3>
+                            <div class="text-size-small text-color-secondary">Área destinada à apresentação dos benefícios, acesso à plataforma educacional, descontos em cursos presenciais e sorteios de eventos nacionais e internacionais.</div>
+                          </div>
+                        </div>
+
+                        <!-- 9 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 09" href="#inscricao" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <img src="./EnsaioRitualDosAnjos-258.jpg.jpeg" loading="lazy" alt="Comunicação com os participantes" class="app-ui-card__photo" />
+                              <div class="app-ui-card__veil"></div>
+                              <div class="app-ui-card__top">
+                                <span class="app-ui-pill">Comunicados Oficiais</span>
+                              </div>
+                              <div class="app-ui-widget">
+                                <div class="app-ui-row" style="margin-bottom:0.35rem;">
+                                  <span class="app-ui-title" style="font-size:0.78rem;">Novo Workshop Presencial</span>
+                                  <span class="app-ui-sub">Hoje</span>
+                                </div>
+                                <div class="app-ui-sub">Inscrições abertas com desconto exclusivo para membros Floractive Club.</div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">09. Comunicação com os participantes</h3>
+                            <div class="text-size-small text-color-secondary">Divulgação de novidades, campanhas, eventos, lançamentos e comunicados oficiais da Floractive.</div>
+                          </div>
+                        </div>
+
+                        <!-- 10 -->
+                        <div role="listitem" class="slider-blog_cms_item swiper-slide w-dyn-item">
+                          <a data-cursor="Ver Plataforma • Módulo 10" href="#inscricao" class="news-cta_image-wrap w-inline-block">
+                            <div class="app-ui-card">
+                              <div class="app-ui-card__top" style="margin-bottom:0.65rem;">
+                                <span class="app-ui-pill is-brown">Gestão Interna</span>
+                                <span class="app-ui-sub">Marketing · Comercial · Técnica</span>
+                              </div>
+                              <div class="app-ui-list">
+                                <div class="app-ui-list-item">
+                                  <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <img src="./derik.jpg" alt="" class="app-ui-avatar" style="width:1.7rem;height:1.7rem;" />
+                                    <div>
+                                      <div class="app-ui-title" style="font-size:0.74rem;">Avaliação Técnica</div>
+                                      <div class="app-ui-sub" style="font-size:0.62rem;">Educador Derik Cirilco</div>
+                                    </div>
+                                  </div>
+                                  <span class="app-ui-pill is-sand">Ativo</span>
+                                </div>
+                                <div class="app-ui-list-item">
+                                  <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <img src="./severo.jpg" alt="" class="app-ui-avatar" style="width:1.7rem;height:1.7rem;" />
+                                    <div>
+                                      <div class="app-ui-title" style="font-size:0.74rem;">Seleção de Talentos</div>
+                                      <div class="app-ui-sub" style="font-size:0.62rem;">Embaixador Severo Muniz</div>
+                                    </div>
+                                  </div>
+                                  <span class="app-ui-pill is-brown">Em análise</span>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                          <div class="news-cta_text-wrap">
+                            <h3 class="news-cta_heading text-size-large">10. Gestão administrativa</h3>
+                            <div class="text-size-small text-color-secondary">Ambiente interno para as equipes de Marketing, Comercial e Técnica acompanharem cadastros, evolução dos participantes, atividades, desempenho e possíveis talentos para a equipe educacional.</div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; justify-content: center; margin-top: 2.25rem;">
+                    <a href="#inscricao" style="display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2rem; border-radius: 1440px; background-color: #4B3122; color: #EAD8CA; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+                      <span>Cadastre-se no Floractive Club</span>
+                      <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             11. Visão Geral do Projeto & Formulário de Cadastro / Avaliação de Aceite (section_contact-cta)
+             ================================================================== -->
+        <section class="section_contact-cta theme-light" id="inscricao">
+          <div class="padding-global">
+            <div class="container-full padding-section-large">
+              <div class="contact-cta_component">
+                <div class="contact-cta_content">
+                  <div class="header-wrap">
+                    <img
+                      src="./logo-floraclub-black-transparent.png"
+                      alt="Floractive Club"
+                      class="cta-brand-logo"
+                    />
+                    <div data-y="50" data-fade="" class="eyebrow-wrap">
+                      <div class="eyebrow-dot"></div>
+                      <div class="eyebrow-text">FAÇA PARTE DO FLORACTIVE CLUB</div>
+                    </div>
+                    <h2 class="heading-style-h1" data-rb-split="true" data-effect="skew" data-split-type="chars" data-hover-effect="lift" data-delay="36" data-duration="1.0">Cresça junto com a marca.</h2>
+                    <div js-line-animation="" class="text-size-regular text-color-secondary" style="margin-top: 1.25rem;">
+                      Faça parte de uma comunidade criada para conectar profissionais da beleza a benefícios exclusivos, conhecimento e oportunidades de crescimento. Preencha o formulário e dê o primeiro passo para fazer parte do Floractive Club.
+                    </div>
+
+                    <div class="evaluation-criteria-box">
+                      <div class="evaluation-criteria-title">O QUE AVALIAMOS NO SEU PERFIL</div>
+                      <ul class="evaluation-criteria-list">
+                        <li>
+                          <span class="criteria-badge">01</span>
+                          <div><strong>Experiência Profissional:</strong> Sua trajetória como cabeleireiro(a), especialidades e atuação no mercado da beleza.</div>
+                        </li>
+                        <li>
+                          <span class="criteria-badge">02</span>
+                          <div><strong>Perfil Comercial:</strong> Seu interesse em trabalhar com produtos Floractive, aproveitar condições comerciais exclusivas e crescer junto com a marca.</div>
+                        </li>
+                        <li>
+                          <span class="criteria-badge">03</span>
+                          <div><strong>Presença Digital:</strong> Sua participação nas redes sociais e disponibilidade para compartilhar conteúdos, resultados e experiências profissionais.</div>
+                        </li>
+                        <li>
+                          <span class="criteria-badge">04</span>
+                          <div><strong>Potencial Educacional:</strong> Suas habilidades técnicas e de comunicação, considerando futuras oportunidades na equipe educacional Floractive.</div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form_component w-form">
+                  <div class="floraclub-form-header">
+                    <span class="floraclub-form-pill">PROCESSO DE SELEÇÃO OFICIAL</span>
+                    <h3 class="heading-style-h5">Faça parte do Floractive Club</h3>
+                    <p class="text-size-small text-color-secondary">
+                      Preencha seus dados profissionais para solicitar sua participação.
+                    </p>
+                  </div>
+
+                  <form id="floraclub-form" name="floraclub-form" class="form_form is-floraclub-eval">
+                    <div class="form_field-wrapper">
+                      <label for="First-Name-2" class="form_field-label">Nome completo *</label>
+                      <input class="form_input w-input" maxlength="256" name="nome" placeholder="Ex.: Juliana Costa" type="text" id="First-Name-2" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Last-Name-2" class="form_field-label">Nome do salão / studio *</label>
+                      <input class="form_input w-input" maxlength="256" name="salao" placeholder="Ex.: Studio Flora Hair" type="text" id="Last-Name-2" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Doc-Number" class="form_field-label">CNPJ do salão ou CPF do profissional *</label>
+                      <input class="form_input w-input" maxlength="32" name="documento" placeholder="00.000.000/0001-00 ou CPF" type="text" id="Doc-Number" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="City-State" class="form_field-label">Cidade / Estado *</label>
+                      <input class="form_input w-input" maxlength="120" name="cidade_uf" placeholder="Ex.: São Paulo / SP" type="text" id="City-State" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Phone-number-2" class="form_field-label">WhatsApp com DDD *</label>
+                      <input class="form_input w-input" maxlength="40" name="whatsapp" placeholder="(11) 99999-9999" type="tel" id="Phone-number-2" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Email-2" class="form_field-label">E-mail profissional *</label>
+                      <input class="form_input w-input" maxlength="256" name="email" placeholder="voce@salao.com.br" type="email" id="Email-2" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Instagram-Handle" class="form_field-label">Instagram profissional (@) *</label>
+                      <input class="form_input w-input" maxlength="120" name="instagram" placeholder="@seuinstagram" type="text" id="Instagram-Handle" required />
+                    </div>
+
+                    <div class="form_field-wrapper">
+                      <label for="Experience-Time" class="form_field-label">Tempo de atuação no mercado da beleza? *</label>
+                      <select class="form_input is-select w-input" name="tempo_atuacao" id="Experience-Time" required>
+                        <option value="" disabled selected>Selecione seu tempo de experiência</option>
+                        <option value="1 a 3 anos">De 1 a 3 anos de profissão</option>
+                        <option value="3 a 7 anos">De 3 a 7 anos de profissão</option>
+                        <option value="Mais de 7 anos">Mais de 7 anos de profissão</option>
+                        <option value="Educador / Técnico">Já atuo como Educador(a) / Técnico(a)</option>
+                      </select>
+                    </div>
+
+                    <div class="form_field-wrapper is-full-span">
+                      <label for="Uses-Floractive" class="form_field-label">Já utiliza produtos Floractive? *</label>
+                      <select class="form_input is-select w-input" name="usa_floractive" id="Uses-Floractive" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="Sim, uso regularmente">Sim, já utilizo regularmente no salão</option>
+                        <option value="Sim, conheço alguns produtos">Sim, já utilizei algumas linhas da marca</option>
+                        <option value="Ainda não, quero começar">Ainda não utilizo, quero começar pelo Floractive Club</option>
+                      </select>
+                    </div>
+
+                    <div class="form_field-wrapper is-full-span">
+                      <label for="Content-Commitment" class="form_field-label">Você tem disponibilidade para produzir conteúdos mensais para as redes sociais, como Reels, Stories e resultados de antes e depois? *</label>
+                      <select class="form_input is-select w-input" name="compromisso_conteudo" id="Content-Commitment" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="Sim - Eventos e Sorteios">Sim! Quero produzir Reels/Stories mensais e participar dos sorteios de eventos nacionais e internacionais</option>
+                        <option value="Sim - Educador">Sim! Já produzo conteúdo técnico e tenho interesse futuro na Equipe Educacional Floractive</option>
+                        <option value="Foco em Compras 40% OFF">Prefiro focar inicialmente nas Compras Direto da Fábrica (até 40% OFF) e Plataforma Educacional</option>
+                      </select>
+                    </div>
+
+                    <div class="form_field-wrapper is-full-span">
+                      <label class="form_field-label">SEUS INTERESSES NO FLORACTIVE CLUB</label>
+                      <p class="text-size-small text-color-secondary" style="margin-bottom: 0.45rem;">Selecione os benefícios e oportunidades que mais despertam seu interesse</p>
+                      <div class="eval-checkbox-grid">
+                        <label class="eval-checkbox-pill">
+                          <input type="checkbox" name="interesse" value="Benefícios e parcerias com produtos" checked />
+                          <span>Benefícios e parcerias com produtos</span>
+                        </label>
+                        <label class="eval-checkbox-pill">
+                          <input type="checkbox" name="interesse" value="Compras diretas da fábrica" checked />
+                          <span>Compras diretas da fábrica</span>
+                        </label>
+                        <label class="eval-checkbox-pill">
+                          <input type="checkbox" name="interesse" value="Cursos e conteúdos exclusivos" checked />
+                          <span>Cursos e conteúdos exclusivos</span>
+                        </label>
+                        <label class="eval-checkbox-pill">
+                          <input type="checkbox" name="interesse" value="Oportunidades na equipe educacional" />
+                          <span>Oportunidades na equipe educacional</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="form_field-wrapper is-full-span">
+                      <label for="Project-Details" class="form_field-label">QUEREMOS CONHECER VOCÊ</label>
+                      <textarea name="detalhes" maxlength="5000" id="Project-Details" placeholder="Conte quais são suas principais especialidades e porque deseja fazer parte do Floractive Club" class="form_input is-text-area w-input"></textarea>
+                    </div>
+
+                    <div class="button-group is-full-span">
+                      <button type="submit" aria-label="Enviar Cadastro para Avaliação no Floraclub" class="submit-button">
+                        <div class="btn is-icon">
+                          <div class="btn__bg"></div>
+                          <div class="btn__circle-wrap">
+                            <div class="btn__rect"><div class="before__100"></div></div>
+                          </div>
+                          <div class="btn__text"><p class="btn-text-p">enviar cadastro para avaliação</p></div>
+                          <div class="btn__icon-wrap">
+                            <div class="btn__icon-slot">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="none" class="svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0.00280762H14V12.1417H12.8189V2.01904L0.83515 14.0028L0 13.1677L11.9838 1.18389H1.86031V0.00280762Z" fill="currentColor"></path>
+                              </svg>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+
+                    <div class="form-success-banner is-full-span" id="formSuccessBanner" role="status"></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ====================================================================
+           FOOTER (section_footer theme-dark — Minimalist Layout)
+           ==================================================================== -->
+      <footer class="section_footer theme-dark">
+        <div class="footer_top-row">
+          <div class="footer_info-wrap is-first">
+            <div class="footer_heading-wrap">
+              <img
+                src="./logo-floraclub-white-transparent.png"
+                alt="Floractive Club"
+                class="footer-brand-logo"
+              />
+              <div class="text-size-small text-color-secondary">
+                Ecossistema oficial de relacionamento, benefícios e educação técnica Floractive.
+              </div>
+            </div>
+            <div class="footer_contact-wrap">
+              <div class="footer_contact-links">
+                <a href="#inscricao" class="underline-link is-large">floraclub@floractive.com.br</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gradient-line-divide-footer"></div>
+
+          <div class="footer_list-wrap">
+            <ul role="list" class="footer_link-list">
+              <li class="footer_link-wrap is-2">
+                <a href="#apresentacao" class="btn is-footer w-inline-block">
+                  <div class="btn__bg is_footer"></div>
+                  <div class="btn__circle-wrap"><div class="btn__rect"></div></div>
+                  <div class="btn__text"><p class="btn-text-p">Sobre o Projeto</p></div>
+                  <div class="footer_icon-div">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="none" class="svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0.00280762H14V12.1417H12.8189V2.01904L0.83515 14.0028L0 13.1677L11.9838 1.18389H1.86031V0.00280762Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                </a>
+              </li>
+              <li class="footer_link-wrap is-3">
+                <a href="#niveis-evolucao" class="btn is-footer w-inline-block">
+                  <div class="btn__bg is_footer"></div>
+                  <div class="btn__circle-wrap"><div class="btn__rect"></div></div>
+                  <div class="btn__text"><p class="btn-text-p">Níveis &amp; Benefícios</p></div>
+                  <div class="footer_icon-div">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="none" class="svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0.00280762H14V12.1417H12.8189V2.01904L0.83515 14.0028L0 13.1677L11.9838 1.18389H1.86031V0.00280762Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                </a>
+              </li>
+              <li class="footer_link-wrap is-4">
+                <a href="./flora-academia.html" class="btn is-footer w-inline-block">
+                  <div class="btn__bg is_footer"></div>
+                  <div class="btn__circle-wrap"><div class="btn__rect"></div></div>
+                  <div class="btn__text"><p class="btn-text-p">Floractive Academy</p></div>
+                  <div class="footer_icon-div">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="none" class="svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0.00280762H14V12.1417H12.8189V2.01904L0.83515 14.0028L0 13.1677L11.9838 1.18389H1.86031V0.00280762Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                </a>
+              </li>
+              <li class="footer_link-wrap is-last">
+                <a href="#inscricao" class="btn is-footer w-inline-block">
+                  <div class="btn__bg is_footer"></div>
+                  <div class="btn__circle-wrap"><div class="btn__rect"></div></div>
+                  <div class="btn__text"><p class="btn-text-p">Solicitar Cadastro</p></div>
+                  <div class="footer_icon-div">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 14 14" fill="none" class="svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M1.86031 0.00280762H14V12.1417H12.8189V2.01904L0.83515 14.0028L0 13.1677L11.9838 1.18389H1.86031V0.00280762Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="gradient-line-divide-footer hide-tablet"></div>
+
+          <div class="footer_info-wrap">
+            <div class="footer_heading-wrap max-width-30ch">
+              <h2 class="heading-style-h6">Pronto para fazer parte do Floraclub?</h2>
+              <div class="text-size-small text-color-secondary">
+                Cadastre-se no Nível Inicial e acesse condições diretas de fábrica.
+              </div>
+            </div>
+
+            <div class="footer_legal-wrap">
+              <div class="footer-legal">FLORACLUB — FLORACTIVE 2026 ©</div>
+              <a href="#topo" class="underline-link">Voltar ao topo ↑</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Animation & Interaction Stack: GSAP + ScrollTrigger + CustomEase + Lenis + SplitType + Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.23/bundled/lenis.min.js"></script>
+  <script src="https://unpkg.com/split-type"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

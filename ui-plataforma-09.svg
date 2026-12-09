@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#111110"/>
+  <rect x="48" y="42" width="804" height="516" rx="16" fill="#1a1a18" stroke="#343332" stroke-width="1.5"/>
+  <rect x="48" y="42" width="804" height="48" rx="16" fill="#222220"/>
+  <circle cx="76" cy="66" r="6" fill="#ff5f56"/>
+  <circle cx="96" cy="66" r="6" fill="#ffbd2e"/>
+  <circle cx="116" cy="66" r="6" fill="#27c93f"/>
+  <text x="148" y="71" fill="#a8a6a1" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.5">APP.FLORACLUB.COM.BR // 09. COMUNICAÇÃO &amp; LANÇAMENTOS</text>
+
+  <!-- Feed Items -->
+  <rect x="76" y="114" width="748" height="126" rx="12" fill="#EAD8CA"/>
+  <rect x="102" y="136" width="114" height="24" rx="12" fill="#4B3122"/>
+  <text x="159" y="152" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">NOVO LANÇAMENTO</text>
+  <text x="102" y="186" fill="#000000" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Acesso Antecipado: Nova Linha Profissional Floractive</text>
+  <text x="102" y="212" fill="#4B3122" font-family="Arial, sans-serif" font-size="13">Membros Floraclub têm prioridade no pedido direto da fábrica e protocolo técnico exclusivo.</text>
+
+  <rect x="76" y="258" width="748" height="126" rx="12" fill="#232320" stroke="#343332"/>
+  <rect x="102" y="280" width="128" height="24" rx="12" fill="#DEC7B5"/>
+  <text x="166" y="296" fill="#4B3122" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">EVENTO PRESENCIAL</text>
+  <text x="102" y="330" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Encontro Técnico &amp; Masterclass Equipe Educacional</text>
+  <text x="102" y="356" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="13">Inscrições abertas para participantes dos níveis Intermediário e Avançado.</text>
+
+  <rect x="76" y="402" width="748" height="126" rx="12" fill="#232320" stroke="#343332"/>
+  <rect x="102" y="424" width="128" height="24" rx="12" fill="#CDC6C3"/>
+  <text x="166" y="440" fill="#000000" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">COMUNICADO OFICIAL</text>
+  <text x="102" y="474" fill="#EAD8CA" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Briefing da Campanha Digital de Novembro Liberado</text>
+  <text x="102" y="500" fill="#CDC6C3" font-family="Arial, sans-serif" font-size="13">Confira os temas de Reels e Stories deste mês para pontuação dobrada no programa.</text>
+</svg>
+

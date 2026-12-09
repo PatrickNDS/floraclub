@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   FLORACTIVE ACADEMY — MINIMALIST ENGINE (LIGHT/DARK THEME, PLAYER & SIDEBAR)
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* ------------------------------------------------------------------------
+     0. LIGHT / DARK THEME SWITCHER
+     ------------------------------------------------------------------------ */
+  const htmlEl = document.documentElement;
+  const themeSwitchBtns = document.querySelectorAll('[data-theme-switch]');
+  const themeLabels = document.querySelectorAll('[data-theme-label]');
+
+  const setTheme = (theme) => {
+    htmlEl.setAttribute('data-theme', theme);
+    localStorage.setItem('fa_theme', theme);
+    const nextLabel = theme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+    themeLabels.forEach((el) => {
+      el.textContent = nextLabel;
+    });
+  };
+
+  const savedTheme = localStorage.getItem('fa_theme') || 'dark';
+  setTheme(savedTheme);
+
+  themeSwitchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     1. CURRICULUM DATA (PERSISTED IN LOCALSTORAGE + DEFAULT SEED)
+     ------------------------------------------------------------------------ */
+  const CURRICULUM_STORAGE_KEY = 'fa_curriculum_v1';
+
+  const defaultCurriculumModules = [
+    {
+      id: 1,
+      title: 'Introdução',
+      lessons: [
+        {
+          id: 'l-101',
+          moduleId: 1,
+          moduleName: 'Introdução',
+          title: 'Sobre o Floraclub',
+          duration: '04:19',
+          thumb: './hero-poster.jpg',
+          youtubeUrl: 'https://youtu.be/-EUdeVnmskE',
+          videoTime: 0,
+          completed: true,
+          rating: 5,
+          description: `
+            <p>Apresentação oficial do Floraclub: descontos de até 40% direto da fábrica, acesso à plataforma educacional, descontos nos cursos presenciais e sorteios de eventos nacional e internacional.</p>
+            <p>Grupo do WhatsApp: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">https://floractive.com.br/floraclub-grupo-whatsapp/</a></p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        },
+        {
+          id: 'l-102',
+          moduleId: 1,
+          moduleName: 'Introdução',
+          title: 'Introdução às Regras de Níveis & Pedido Mínimo - Aula Bônus',
+          duration: '08:15',
+          thumb: './CampanhaBrasilProtein-394.jpg.jpeg',
+          youtubeUrl: '',
+          videoTime: 3,
+          completed: true,
+          rating: 5,
+          description: `
+            <p>Como manter seu ciclo mensal em dia comprando direto da fábrica, critérios objetivos para evoluir do Nível Inicial ao Avançado e funcionamento dos avisos no grupo do WhatsApp.</p>
+            <p>Grupo do WhatsApp: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">https://floractive.com.br/floraclub-grupo-whatsapp/</a></p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: 'Aulas',
+      lessons: [
+        {
+          id: 'l-201',
+          moduleId: 2,
+          moduleName: 'Aulas',
+          title: 'Aula 01 - Biotecnologia W One & Brasil Protein (Derik)',
+          duration: '18:45',
+          thumb: './derik.jpg',
+          videoTime: 6,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Diagnóstico da fibra capilar, tempo de pausa por estrutura de fio, enxágue e pranchamento técnico para alinhamento seguro na bancada.</p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        },
+        {
+          id: 'l-202',
+          moduleId: 2,
+          moduleName: 'Aulas',
+          title: 'Aula 02 - Loiros Saudáveis & Compatibilidade Química',
+          duration: '22:10',
+          thumb: './DSC00035.jpg.jpeg',
+          videoTime: 9,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Protocolo de teste de mecha, preservação do córtex capilar e tratamento pós-química em cabelos descoloridos.</p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: 'Ritual dos Anjos & Colorimetria',
+      lessons: [
+        {
+          id: 'l-301',
+          moduleId: 3,
+          moduleName: 'Ritual dos Anjos & Colorimetria',
+          title: 'Aula 03 - Curvaturas 2A a 4C com Ritual dos Anjos (Severo)',
+          duration: '19:30',
+          thumb: './severo.jpg',
+          videoTime: 12,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Passo a passo da linha Ritual dos Anjos para nutrição, definição de cachos e controle de frizz no salão.</p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        },
+        {
+          id: 'l-302',
+          moduleId: 3,
+          moduleName: 'Ritual dos Anjos & Colorimetria',
+          title: 'Aula 04 - Colorimetria & Linha Hibisco (Flower Color Precision)',
+          duration: '24:15',
+          thumb: './15.png',
+          videoTime: 4,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Fundo de clareamento, neutralização e cobertura com Flower Color Precision combinada à linha Hibisco.</p>
+            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
+          `
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: 'Gestão de Salões, Reels & Vendas',
+      lessons: [
+        {
+          id: 'l-401',
+          moduleId: 4,
+          moduleName: 'Gestão de Salões, Reels & Vendas',
+          title: 'Aula 05 - Produção de Reels & Stories de Transformação',
+          duration: '15:40',
+          thumb: './EnsaioRitualDosAnjos-258.jpg.jpeg',
+          videoTime: 7,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Como gravar resultados de antes e depois no salão e registrar suas entregas mensais no painel do Floraclub.</p>
+          `
+        },
+        {
+          id: 'l-402',
+          moduleId: 4,
+          moduleName: 'Gestão de Salões, Reels & Vendas',
+          title: 'Aula 06 - Precificação, Pedido Mínimo e Margem de 40% OFF',
+          duration: '17:20',
+          thumb: './CampanhaBrasilProtein-394.jpg.jpeg',
+          videoTime: 10,
+          completed: false,
+          rating: 5,
+          description: `
+            <p>Cálculo de custo por aplicação com desconto direto de fábrica e organização do estoque mensal do salão.</p>
+          `
+        }
+      ]
+    }
+  ];
+
+  const cloneModules = (modules) => JSON.parse(JSON.stringify(modules));
+
+  const loadCurriculum = () => {
+    try {
+      const saved = localStorage.getItem(CURRICULUM_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (_) {}
+    return cloneModules(defaultCurriculumModules);
+  };
+
+  let curriculumModules = loadCurriculum();
+
+  const saveCurriculum = () => {
+    try {
+      localStorage.setItem(CURRICULUM_STORAGE_KEY, JSON.stringify(curriculumModules));
+    } catch (_) {}
+  };
+
+  const getAllLessons = () => curriculumModules.flatMap((m) => m.lessons);
+  let activeLessonId = getAllLessons()[0]?.id || 'l-101';
+  let openModuleIds = new Set([1, 2]);
+  let orderConfirmed = false;
+
+  /* ------------------------------------------------------------------------
+     2. DOM REFERENCES
+     ------------------------------------------------------------------------ */
+  const loginScreen = document.getElementById('faLoginScreen');
+  const loginForm = document.getElementById('faLoginForm');
+  const loginEmailInput = document.getElementById('faLoginEmail');
+  const quickDemoBtn = document.getElementById('faQuickDemoBtn');
+  const forgotLink = document.getElementById('faForgotLink');
+  const logoutBtn = document.getElementById('faLogoutBtn');
+  const userAvatarInitials = document.getElementById('faUserAvatarInitials');
+  const userDisplayName = document.getElementById('faUserDisplayName');
+
+  const overviewView = document.getElementById('faOverviewView');
+  const playerView = document.getElementById('faPlayerView');
+  const topHomeBtn = document.getElementById('faTopHomeBtn');
+  const brandHomeTrigger = document.getElementById('faBrandHomeTrigger');
+  const topSearchBtn = document.getElementById('faTopSearchBtn');
+
+  const heroCourseDesc = document.getElementById('faHeroCourseDesc');
+  const toggleDescBtn = document.getElementById('faToggleDescBtn');
+  const overallProgressText = document.getElementById('faOverallProgressText');
+  const overallProgressBar = document.getElementById('faOverallProgressBar');
+  const continueWatchingBtn = document.getElementById('faContinueWatchingBtn');
+  const overviewSearchInput = document.getElementById('faOverviewSearchInput');
+  const modulesGrid = document.getElementById('faModulesGrid');
+  const viewListBtn = document.getElementById('faViewListBtn');
+  const viewGridBtn = document.getElementById('faViewGridBtn');
+
+  const backToOverviewBtn = document.getElementById('faBackToOverviewBtn');
+  const prevLessonBtn = document.getElementById('faPrevLessonBtn');
+  const nextLessonBtn = document.getElementById('faNextLessonBtn');
+  const stageModuleEyebrow = document.getElementById('faStageModuleEyebrow');
+  const stageLessonTitle = document.getElementById('faStageLessonTitle');
+  const stageLessonDesc = document.getElementById('faStageLessonDesc');
+  const lessonYoutube = document.getElementById('faLessonYoutube');
+  const lessonVideo = document.getElementById('faLessonVideo');
+  const videoUnmutePill = document.getElementById('faVideoUnmutePill');
+  const markCompleteBtn = document.getElementById('faMarkCompleteBtn');
+  const markCompleteLabel = document.getElementById('faMarkCompleteLabel');
+  const starBtns = document.querySelectorAll('#faStarRating .fa-star-btn');
+
+  const sidebarModulesList = document.getElementById('faSidebarModulesList');
+  const sidebarSearchInput = document.getElementById('faSidebarSearchInput');
+  const collapseSidebarBtn = document.getElementById('faCollapseSidebarBtn');
+
+  /* ------------------------------------------------------------------------
+     3. LOGIN FLOW
+     ------------------------------------------------------------------------ */
+  const performLogin = (emailOrName) => {
+    const raw = (emailOrName || 'Parceiro Floraclub').trim();
+    const displayName = raw.includes('@')
+      ? raw
+          .split('@')[0]
+          .replace(/[._-]/g, ' ')
+          .replace(/\b\w/g, (l) => l.toUpperCase())
+      : raw;
+    const initials = displayName
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'PF';
+
+    if (userDisplayName) userDisplayName.textContent = displayName;
+    if (userAvatarInitials) userAvatarInitials.textContent = initials;
+
+    if (loginScreen) loginScreen.classList.add('is-hidden');
+    updateAllProgressIndicators();
+    renderSidebar('');
+  };
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      performLogin(loginEmailInput?.value || 'Parceiro Floraclub');
+    });
+  }
+
+  if (quickDemoBtn) {
+    quickDemoBtn.addEventListener('click', () => {
+      performLogin('Juliana Costa');
+    });
+  }
+
+  if (forgotLink) {
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Enviamos as instruções de redefinição para seu e-mail cadastrado.');
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      stopLessonMedia();
+      if (loginScreen) loginScreen.classList.remove('is-hidden');
+    });
+  }
+
+  if (window.location.search.includes('demo=1')) {
+    performLogin('Juliana Costa');
+  }
+
+  /* ------------------------------------------------------------------------
+     4. PROGRESS CALCULATION
+     ------------------------------------------------------------------------ */
+  const updateAllProgressIndicators = () => {
+    const allLessons = getAllLessons();
+    const totalCount = allLessons.length;
+    const completedCount = allLessons.filter((l) => l.completed).length;
+    const overallPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+    if (overallProgressText) {
+      overallProgressText.textContent = `${completedCount}/${totalCount} conteúdos — ${overallPct}%`;
+    }
+    if (overallProgressBar) {
+      overallProgressBar.style.width = `${overallPct}%`;
+    }
+
+    curriculumModules.forEach((mod) => {
+      const modTotal = mod.lessons.length;
+      const modDone = mod.lessons.filter((l) => l.completed).length;
+      const modPct = modTotal > 0 ? Math.round((modDone / modTotal) * 100) : 0;
+
+      const statusContainer = document.getElementById(`faModCardStatus${mod.id}`);
+      if (!statusContainer) return;
+
+      if (modPct === 100) {
+        statusContainer.innerHTML = `
+          <span class="fa-status-complete">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Completo
+          </span>
+        `;
+      } else {
+        statusContainer.innerHTML = `
+          <span>${modPct}%</span>
+          <div class="fa-module-progress-bar">
+            <div class="fa-module-progress-fill" style="width: ${modPct}%;"></div>
+          </div>
+        `;
+      }
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     5. VIEW SWITCHING: OVERVIEW <-> PLAYER (YOUTUBE + MP4 FALLBACK)
+     ------------------------------------------------------------------------ */
+  const extractYouTubeId = (url) => {
+    if (!url || typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const match = trimmed.match(
+      /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : '';
+  };
+
+  const stopLessonMedia = () => {
+    if (lessonVideo) lessonVideo.pause();
+    if (lessonYoutube && lessonYoutube.src) lessonYoutube.src = '';
+  };
+
+  const showOverviewView = () => {
+    stopLessonMedia();
+    overviewView?.classList.remove('is-hidden');
+    playerView?.classList.add('is-hidden');
+    updateAllProgressIndicators();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openLessonPlayer = (lessonId) => {
+    const allLessons = getAllLessons();
+    const targetLesson = allLessons.find((l) => l.id === lessonId) || allLessons[0];
+    if (!targetLesson) return;
+
+    activeLessonId = targetLesson.id;
+    openModuleIds.add(targetLesson.moduleId);
+
+    overviewView?.classList.add('is-hidden');
+    playerView?.classList.remove('is-hidden');
+
+    if (stageModuleEyebrow) stageModuleEyebrow.textContent = targetLesson.moduleName;
+    if (stageLessonTitle) stageLessonTitle.textContent = targetLesson.title;
+    if (stageLessonDesc) stageLessonDesc.innerHTML = targetLesson.description;
+
+    syncCompletionButtonUI(targetLesson.completed);
+    syncStarRatingUI(targetLesson.rating || 5);
+
+    const youtubeId = extractYouTubeId(targetLesson.youtubeUrl);
+
+    if (youtubeId && lessonYoutube) {
+      if (lessonVideo) {
+        lessonVideo.pause();
+        lessonVideo.classList.add('is-hidden');
+      }
+      if (videoUnmutePill) {
+        videoUnmutePill.classList.add('is-hidden');
+      }
+      lessonYoutube.classList.remove('is-hidden');
+      lessonYoutube.src = `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`;
+    } else {
+      if (lessonYoutube) {
+        lessonYoutube.src = '';
+        lessonYoutube.classList.add('is-hidden');
+      }
+      if (lessonVideo) {
+        lessonVideo.classList.remove('is-hidden');
+        lessonVideo.poster = targetLesson.thumb;
+        try {
+          lessonVideo.currentTime = targetLesson.videoTime || 0;
+        } catch (_) {}
+        lessonVideo.muted = true;
+        lessonVideo.play().catch(() => {});
+      }
+      if (videoUnmutePill) {
+        videoUnmutePill.classList.remove('is-hidden');
+      }
+    }
+
+    renderSidebar(sidebarSearchInput?.value || '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ------------------------------------------------------------------------
+     6. RENDER RIGHT CURRICULUM SIDEBAR
+     ------------------------------------------------------------------------ */
+  const renderSidebar = (searchQuery = '') => {
+    if (!sidebarModulesList) return;
+    const q = searchQuery.trim().toLowerCase();
+
+    sidebarModulesList.innerHTML = '';
+
+    curriculumModules.forEach((mod) => {
+      const filteredLessons = q
+        ? mod.lessons.filter(
+            (l) =>
+              l.title.toLowerCase().includes(q) ||
+              mod.title.toLowerCase().includes(q)
+          )
+        : mod.lessons;
+
+      if (q && filteredLessons.length === 0) return;
+
+      const modTotal = mod.lessons.length;
+      const modDone = mod.lessons.filter((l) => l.completed).length;
+      const modPct = modTotal > 0 ? Math.round((modDone / modTotal) * 100) : 0;
+      const isOpen = q ? true : openModuleIds.has(mod.id);
+
+      const modEl = document.createElement('div');
+      modEl.className = `fa-acc-module${isOpen ? ' is-open' : ''}`;
+
+      const statusHtml =
+        modPct === 100
+          ? `<span class="fa-status-complete">
+               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+               </svg>
+               Completo
+             </span>`
+          : `<span>${modPct}%</span>
+             <div class="fa-module-progress-bar" style="max-width: 90px;">
+               <div class="fa-module-progress-fill" style="width: ${modPct}%;"></div>
+             </div>`;
+
+      modEl.innerHTML = `
+        <button type="button" class="fa-acc-module__header" data-toggle-mod="${mod.id}">
+          <div class="fa-acc-module__left">
+            <span class="fa-acc-module__num">${mod.id}</span>
+            <div class="fa-acc-module__info">
+              <div class="fa-acc-module__title">${mod.title}</div>
+              <div class="fa-acc-module__status">${statusHtml}</div>
+            </div>
+          </div>
+          <span class="fa-acc-module__chevron">⌄</span>
+        </button>
+        <div class="fa-acc-module__lessons"></div>
+      `;
+
+      const lessonsContainer = modEl.querySelector('.fa-acc-module__lessons');
+
+      filteredLessons.forEach((lesson) => {
+        const isCurrent = lesson.id === activeLessonId;
+        const itemEl = document.createElement('div');
+        itemEl.className = `fa-lesson-item${isCurrent ? ' is-active' : ''}${
+          lesson.completed ? ' is-completed' : ''
+        }`;
+
+        itemEl.innerHTML = `
+          <div class="fa-lesson-item__thumb">
+            <img src="${lesson.thumb}" alt="${lesson.title}" />
+            <span class="fa-lesson-item__duration">${lesson.duration}</span>
+            <div class="fa-lesson-item__playing-overlay">
+              <span>▶</span>
+              <span>Tocando agora</span>
+            </div>
+          </div>
+          <div class="fa-lesson-item__title">${lesson.title}</div>
+          <span class="fa-lesson-item__check" data-check-lesson="${lesson.id}" title="Marcar conclusão">✔</span>
+        `;
+
+        itemEl.addEventListener('click', (e) => {
+          const checkTarget = e.target.closest('[data-check-lesson]');
+          if (checkTarget) {
+            e.stopPropagation();
+            lesson.completed = !lesson.completed;
+            saveCurriculum();
+            if (lesson.id === activeLessonId) {
+              syncCompletionButtonUI(lesson.completed);
+            }
+            updateAllProgressIndicators();
+            renderSidebar(sidebarSearchInput?.value || '');
+            return;
+          }
+          openLessonPlayer(lesson.id);
+        });
+
+        lessonsContainer.appendChild(itemEl);
+      });
+
+      const headerBtn = modEl.querySelector('.fa-acc-module__header');
+      headerBtn.addEventListener('click', () => {
+        if (openModuleIds.has(mod.id)) {
+          openModuleIds.delete(mod.id);
+        } else {
+          openModuleIds.add(mod.id);
+        }
+        renderSidebar(sidebarSearchInput?.value || '');
+      });
+
+      sidebarModulesList.appendChild(modEl);
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     7. PLAYER CONTROLS
+     ------------------------------------------------------------------------ */
+  const syncCompletionButtonUI = (isCompleted) => {
+    if (!markCompleteBtn || !markCompleteLabel) return;
+    markCompleteBtn.classList.toggle('is-completed', isCompleted);
+    markCompleteLabel.textContent = isCompleted ? 'Concluída' : 'Marcar como concluída';
+  };
+
+  const syncStarRatingUI = (rating) => {
+    starBtns.forEach((btn) => {
+      const starVal = parseInt(btn.getAttribute('data-star') || '5', 10);
+      btn.classList.toggle('is-empty', starVal > rating);
+    });
+  };
+
+  if (markCompleteBtn) {
+    markCompleteBtn.addEventListener('click', () => {
+      const allLessons = getAllLessons();
+      const current = allLessons.find((l) => l.id === activeLessonId);
+      if (!current) return;
+      current.completed = !current.completed;
+      saveCurriculum();
+      syncCompletionButtonUI(current.completed);
+      updateAllProgressIndicators();
+      renderSidebar(sidebarSearchInput?.value || '');
+    });
+  }
+
+  starBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = parseInt(btn.getAttribute('data-star') || '5', 10);
+      const allLessons = getAllLessons();
+      const current = allLessons.find((l) => l.id === activeLessonId);
+      if (current) {
+        current.rating = val;
+        saveCurriculum();
+      }
+      syncStarRatingUI(val);
+    });
+  });
+
+  if (prevLessonBtn) {
+    prevLessonBtn.addEventListener('click', () => {
+      const allLessons = getAllLessons();
+      const idx = allLessons.findIndex((l) => l.id === activeLessonId);
+      if (idx > 0) openLessonPlayer(allLessons[idx - 1].id);
+    });
+  }
+
+  if (nextLessonBtn) {
+    nextLessonBtn.addEventListener('click', () => {
+      const allLessons = getAllLessons();
+      const idx = allLessons.findIndex((l) => l.id === activeLessonId);
+      if (idx >= 0 && idx < allLessons.length - 1) openLessonPlayer(allLessons[idx + 1].id);
+    });
+  }
+
+  if (videoUnmutePill && lessonVideo) {
+    videoUnmutePill.addEventListener('click', () => {
+      lessonVideo.muted = false;
+      lessonVideo.play().catch(() => {});
+      videoUnmutePill.classList.add('is-hidden');
+    });
+
+    lessonVideo.addEventListener('volumechange', () => {
+      if (!lessonVideo.muted) videoUnmutePill.classList.add('is-hidden');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. OVERVIEW TABS & CICLO MENSAL / WHATSAPP LOGS / ADMIN
+     ------------------------------------------------------------------------ */
+  const tabBtns = document.querySelectorAll('.fa-tab-btn[data-fa-tab]');
+  const tabConteudos = document.getElementById('faTabConteudos');
+  const tabCiclo = document.getElementById('faTabCiclo');
+  const tabSobre = document.getElementById('faTabSobre');
+  const tabAdmin = document.getElementById('faTabAdmin');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-fa-tab');
+      tabBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      if (tabConteudos) tabConteudos.style.display = target === 'conteudos' ? 'block' : 'none';
+      tabCiclo?.classList.toggle('is-active', target === 'ciclo');
+      tabSobre?.classList.toggle('is-active', target === 'sobre');
+      tabAdmin?.classList.toggle('is-active', target === 'admin');
+    });
+  });
+
+  if (viewListBtn && viewGridBtn && modulesGrid) {
+    viewListBtn.addEventListener('click', () => {
+      modulesGrid.classList.add('is-list-mode');
+      viewListBtn.classList.add('is-active');
+      viewGridBtn.classList.remove('is-active');
+    });
+    viewGridBtn.addEventListener('click', () => {
+      modulesGrid.classList.remove('is-list-mode');
+      viewGridBtn.classList.add('is-active');
+      viewListBtn.classList.remove('is-active');
+    });
+  }
+
+  document.querySelectorAll('.fa-module-card[data-open-module]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const modId = parseInt(card.getAttribute('data-open-module') || '1', 10);
+      const targetMod = curriculumModules.find((m) => m.id === modId);
+      if (targetMod && targetMod.lessons.length > 0) {
+        openLessonPlayer(targetMod.lessons[0].id);
+      }
+    });
+  });
+
+  if (continueWatchingBtn) {
+    continueWatchingBtn.addEventListener('click', () => {
+      const allLessons = getAllLessons();
+      const firstIncomplete = allLessons.find((l) => !l.completed) || allLessons[0];
+      if (firstIncomplete) openLessonPlayer(firstIncomplete.id);
+    });
+  }
+
+  if (backToOverviewBtn) backToOverviewBtn.addEventListener('click', showOverviewView);
+  if (topHomeBtn) topHomeBtn.addEventListener('click', showOverviewView);
+  if (brandHomeTrigger) brandHomeTrigger.addEventListener('click', showOverviewView);
+
+  if (toggleDescBtn && heroCourseDesc) {
+    toggleDescBtn.addEventListener('click', () => {
+      const isClamped = heroCourseDesc.classList.toggle('is-clamped');
+      toggleDescBtn.textContent = isClamped ? 'Mostrar mais' : 'Mostrar menos';
+    });
+  }
+
+  if (overviewSearchInput) {
+    overviewSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#faModulesGrid .fa-module-card').forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = !q || text.includes(q) ? 'flex' : 'none';
+      });
+    });
+  }
+
+  if (sidebarSearchInput) {
+    sidebarSearchInput.addEventListener('input', (e) => {
+      renderSidebar(e.target.value);
+    });
+  }
+
+  if (topSearchBtn) {
+    topSearchBtn.addEventListener('click', () => {
+      if (!playerView?.classList.contains('is-hidden')) {
+        sidebarSearchInput?.focus();
+      } else {
+        overviewSearchInput?.focus();
+      }
+    });
+  }
+
+  if (collapseSidebarBtn && playerView) {
+    collapseSidebarBtn.addEventListener('click', () => {
+      playerView.classList.toggle('is-sidebar-collapsed');
+    });
+  }
+
+  // Minimalist Cycle & WhatsApp Log Actions
+  const simulateOrderBtn = document.getElementById('faSimulateOrderBtn');
+  const cycleVolumeText = document.getElementById('faCycleVolumeText');
+  const cycleRemainingText = document.getElementById('faCycleRemainingText');
+  const testWaDispatchBtn = document.getElementById('faTestWaDispatchBtn');
+  const waLogList = document.getElementById('faWaLogList');
+
+  if (simulateOrderBtn) {
+    simulateOrderBtn.addEventListener('click', () => {
+      orderConfirmed = !orderConfirmed;
+      if (orderConfirmed) {
+        if (cycleVolumeText) cycleVolumeText.textContent = '100% da meta mensal';
+        if (cycleRemainingText) cycleRemainingText.textContent = 'Concluído (Meta atingida)';
+        simulateOrderBtn.textContent = 'Restaurar estado pendente (78%)';
+      } else {
+        if (cycleVolumeText) cycleVolumeText.textContent = '78% da meta mensal';
+        if (cycleRemainingText) cycleRemainingText.textContent = '22% restante (Fechamento dia 28)';
+        simulateOrderBtn.textContent = 'Simular confirmação do pedido mínimo';
+      }
+    });
+  }
+
+  if (testWaDispatchBtn && waLogList) {
+    testWaDispatchBtn.addEventListener('click', () => {
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const item = document.createElement('div');
+      item.className = 'fa-wa-log-item';
+      item.innerHTML = `
+        <div class="fa-wa-log-item__meta">
+          <span>Grupo Oficial · Disparo Manual</span>
+          <span>Enviado às ${now}</span>
+        </div>
+        Lembrete do ciclo mensal: O prazo para fechamento do pedido mínimo direto da fábrica (até 40% OFF) encerra no dia 28.
+      `;
+      waLogList.prepend(item);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. ADMIN PANEL — MANAGE MODULES, LESSONS & YOUTUBE VIDEOS
+     ------------------------------------------------------------------------ */
+  const adminForm = document.getElementById('faAdminLessonForm');
+  const adminFormHeading = document.getElementById('faAdminFormHeading');
+  const adminLessonIdInput = document.getElementById('faAdminLessonId');
+  const adminModuleSelect = document.getElementById('faAdminModuleSelect');
+  const adminTitleInput = document.getElementById('faAdminTitleInput');
+  const adminYoutubeInput = document.getElementById('faAdminYoutubeInput');
+  const adminYtPreview = document.getElementById('faAdminYtPreview');
+  const adminYtThumb = document.getElementById('faAdminYtThumb');
+  const adminYtIdText = document.getElementById('faAdminYtIdText');
+  const adminDurationInput = document.getElementById('faAdminDurationInput');
+  const adminThumbSelect = document.getElementById('faAdminThumbSelect');
+  const adminDescInput = document.getElementById('faAdminDescInput');
+  const adminSubmitBtn = document.getElementById('faAdminSubmitBtn');
+  const adminCancelEditBtn = document.getElementById('faAdminCancelEditBtn');
+  const adminFeedback = document.getElementById('faAdminFeedback');
+  const adminFilterModule = document.getElementById('faAdminFilterModule');
+  const adminCountLabel = document.getElementById('faAdminCountLabel');
+  const adminLessonsList = document.getElementById('faAdminLessonsList');
+  const adminExportBtn = document.getElementById('faAdminExportBtn');
+  const adminResetBtn = document.getElementById('faAdminResetBtn');
+
+  const escapeHtml = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const textToParagraphs = (text) => {
+    const lines = String(text || '')
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (lines.length === 0) {
+      return '<p>Aula técnica oficial da Floractive Academy.</p>';
+    }
+    return lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('\n');
+  };
+
+  const htmlToPlainText = (html) => {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html || '';
+    return Array.from(tmp.querySelectorAll('p'))
+      .map((p) => p.textContent.trim())
+      .filter(Boolean)
+      .join('\n') || tmp.textContent.trim();
+  };
+
+  const showAdminFeedback = (message, isError = false) => {
+    if (!adminFeedback) return;
+    adminFeedback.textContent = message;
+    adminFeedback.classList.toggle('is-error', isError);
+    adminFeedback.classList.remove('is-hidden');
+    window.clearTimeout(adminFeedback._hideTimer);
+    adminFeedback._hideTimer = window.setTimeout(() => {
+      adminFeedback.classList.add('is-hidden');
+    }, 4500);
+  };
+
+  const updateAdminYoutubePreview = () => {
+    if (!adminYoutubeInput || !adminYtPreview) return;
+    const ytId = extractYouTubeId(adminYoutubeInput.value);
+    if (ytId) {
+      if (adminYtThumb) adminYtThumb.src = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      if (adminYtIdText) adminYtIdText.textContent = `ID: ${ytId} · Pronto para reprodução`;
+      adminYtPreview.classList.remove('is-hidden');
+    } else {
+      adminYtPreview.classList.add('is-hidden');
+    }
+  };
+
+  const resetAdminForm = () => {
+    adminForm?.reset();
+    if (adminLessonIdInput) adminLessonIdInput.value = '';
+    if (adminDurationInput) adminDurationInput.value = '10:00';
+    if (adminFormHeading) adminFormHeading.textContent = 'Adicionar nova aula';
+    if (adminSubmitBtn) adminSubmitBtn.textContent = 'Publicar aula';
+    adminCancelEditBtn?.classList.add('is-hidden');
+    updateAdminYoutubePreview();
+  };
+
+  const startEditLesson = (lessonId) => {
+    const lesson = getAllLessons().find((l) => l.id === lessonId);
+    if (!lesson) return;
+
+    if (adminLessonIdInput) adminLessonIdInput.value = lesson.id;
+    if (adminModuleSelect) adminModuleSelect.value = String(lesson.moduleId);
+    if (adminTitleInput) adminTitleInput.value = lesson.title;
+    if (adminYoutubeInput) adminYoutubeInput.value = lesson.youtubeUrl || '';
+    if (adminDurationInput) adminDurationInput.value = lesson.duration || '10:00';
+    if (adminDescInput) adminDescInput.value = htmlToPlainText(lesson.description);
+
+    if (adminThumbSelect) {
+      const hasOption = Array.from(adminThumbSelect.options).some((opt) => opt.value === lesson.thumb);
+      if (lesson.thumb && lesson.thumb.includes('img.youtube.com')) {
+        adminThumbSelect.value = 'auto-youtube';
+      } else if (hasOption) {
+        adminThumbSelect.value = lesson.thumb;
+      } else {
+        adminThumbSelect.value = './hero-poster.jpg';
+      }
+    }
+
+    if (adminFormHeading) adminFormHeading.textContent = 'Editar aula selecionada';
+    if (adminSubmitBtn) adminSubmitBtn.textContent = 'Salvar alterações';
+    adminCancelEditBtn?.classList.remove('is-hidden');
+    updateAdminYoutubePreview();
+    adminForm?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  const renderAdminLessonsList = () => {
+    if (!adminLessonsList) return;
+    const filterVal = adminFilterModule?.value || 'all';
+    const allLessons = getAllLessons();
+    const filtered =
+      filterVal === 'all'
+        ? allLessons
+        : allLessons.filter((l) => String(l.moduleId) === filterVal);
+
+    if (adminCountLabel) {
+      adminCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'aula' : 'aulas'}`;
+    }
+
+    adminLessonsList.innerHTML = '';
+
+    if (filtered.length === 0) {
+      adminLessonsList.innerHTML =
+        '<div class="fa-wa-log-item">Nenhuma aula cadastrada neste módulo ainda.</div>';
+      return;
+    }
+
+    filtered.forEach((lesson) => {
+      const hasYt = Boolean(extractYouTubeId(lesson.youtubeUrl));
+      const row = document.createElement('div');
+      row.className = 'fa-admin-lesson-row';
+      row.innerHTML = `
+        <img class="fa-admin-lesson-row__thumb" src="${escapeHtml(lesson.thumb || './hero-poster.jpg')}" alt="${escapeHtml(lesson.title)}" />
+        <div class="fa-admin-lesson-row__body">
+          <div class="fa-admin-lesson-row__meta">
+            <span>Módulo ${lesson.moduleId} · ${escapeHtml(lesson.duration || '10:00')}</span>
+            <span class="fa-admin-badge ${hasYt ? 'is-youtube' : ''}">
+              ${hasYt ? 'YouTube' : 'MP4 Local'}
+            </span>
+          </div>
+          <div class="fa-admin-lesson-row__title">${escapeHtml(lesson.title)}</div>
+        </div>
+        <div class="fa-admin-lesson-row__actions">
+          <button type="button" class="fa-admin-mini-btn" data-admin-watch="${escapeHtml(lesson.id)}">Assistir</button>
+          <button type="button" class="fa-admin-mini-btn" data-admin-edit="${escapeHtml(lesson.id)}">Editar</button>
+          <button type="button" class="fa-admin-mini-btn is-danger" data-admin-delete="${escapeHtml(lesson.id)}">Excluir</button>
+        </div>
+      `;
+
+      row.querySelector('[data-admin-watch]')?.addEventListener('click', () => {
+        openLessonPlayer(lesson.id);
+      });
+      row.querySelector('[data-admin-edit]')?.addEventListener('click', () => {
+        startEditLesson(lesson.id);
+      });
+      row.querySelector('[data-admin-delete]')?.addEventListener('click', () => {
+        if (!window.confirm(`Remover a aula "${lesson.title}"?`)) return;
+        const mod = curriculumModules.find((m) => m.id === lesson.moduleId);
+        if (mod) {
+          mod.lessons = mod.lessons.filter((l) => l.id !== lesson.id);
+          if (activeLessonId === lesson.id) {
+            activeLessonId = getAllLessons()[0]?.id || '';
+          }
+          saveCurriculum();
+          updateAllProgressIndicators();
+          renderSidebar(sidebarSearchInput?.value || '');
+          renderAdminLessonsList();
+          if (adminLessonIdInput?.value === lesson.id) resetAdminForm();
+          showAdminFeedback('Aula removida do catálogo.');
+        }
+      });
+
+      adminLessonsList.appendChild(row);
+    });
+  };
+
+  if (adminYoutubeInput) {
+    adminYoutubeInput.addEventListener('input', updateAdminYoutubePreview);
+  }
+
+  if (adminCancelEditBtn) {
+    adminCancelEditBtn.addEventListener('click', resetAdminForm);
+  }
+
+  if (adminFilterModule) {
+    adminFilterModule.addEventListener('change', renderAdminLessonsList);
+  }
+
+  if (adminForm) {
+    adminForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editingId = adminLessonIdInput?.value.trim() || '';
+      const targetModuleId = parseInt(adminModuleSelect?.value || '1', 10);
+      const title = adminTitleInput?.value.trim() || '';
+      const rawYoutube = adminYoutubeInput?.value.trim() || '';
+      const ytId = extractYouTubeId(rawYoutube);
+      const duration = adminDurationInput?.value.trim() || '10:00';
+      const thumbChoice = adminThumbSelect?.value || 'auto-youtube';
+      const descText = adminDescInput?.value.trim() || '';
+
+      if (!title) {
+        showAdminFeedback('Informe o título da aula.', true);
+        return;
+      }
+
+      if (rawYoutube && !ytId) {
+        showAdminFeedback('Link do YouTube inválido. Cole uma URL como https://youtu.be/...', true);
+        return;
+      }
+
+      const targetModule = curriculumModules.find((m) => m.id === targetModuleId);
+      if (!targetModule) return;
+
+      const resolvedThumb =
+        thumbChoice === 'auto-youtube'
+          ? ytId
+            ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`
+            : './hero-poster.jpg'
+          : thumbChoice;
+
+      if (editingId) {
+        let existingLesson = null;
+        let oldModule = null;
+        curriculumModules.forEach((mod) => {
+          const found = mod.lessons.find((l) => l.id === editingId);
+          if (found) {
+            existingLesson = found;
+            oldModule = mod;
+          }
+        });
+
+        if (existingLesson) {
+          existingLesson.title = title;
+          existingLesson.youtubeUrl = rawYoutube;
+          existingLesson.duration = duration;
+          existingLesson.thumb = resolvedThumb;
+          existingLesson.description = textToParagraphs(descText);
+          existingLesson.moduleId = targetModule.id;
+          existingLesson.moduleName = targetModule.title;
+
+          if (oldModule && oldModule.id !== targetModule.id) {
+            oldModule.lessons = oldModule.lessons.filter((l) => l.id !== editingId);
+            targetModule.lessons.push(existingLesson);
+          }
+        }
+        showAdminFeedback('Alterações salvas com sucesso.');
+      } else {
+        const newLesson = {
+          id: `l-${Date.now()}`,
+          moduleId: targetModule.id,
+          moduleName: targetModule.title,
+          title,
+          duration,
+          thumb: resolvedThumb,
+          youtubeUrl: rawYoutube,
+          videoTime: 0,
+          completed: false,
+          rating: 5,
+          description: textToParagraphs(descText)
+        };
+        targetModule.lessons.push(newLesson);
+        openModuleIds.add(targetModule.id);
+        showAdminFeedback('Aula publicada na Floractive Academy.');
+      }
+
+      saveCurriculum();
+      updateAllProgressIndicators();
+      renderSidebar(sidebarSearchInput?.value || '');
+      renderAdminLessonsList();
+      resetAdminForm();
+    });
+  }
+
+  if (adminExportBtn) {
+    adminExportBtn.addEventListener('click', async () => {
+      const jsonText = JSON.stringify(curriculumModules, null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonText);
+        showAdminFeedback('JSON das aulas copiado para a área de transferência.');
+      } catch (_) {
+        const blob = new Blob([jsonText], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'floractive-academy-aulas.json';
+        link.click();
+        URL.revokeObjectURL(url);
+        showAdminFeedback('JSON baixado como floractive-academy-aulas.json.');
+      }
+    });
+  }
+
+  if (adminResetBtn) {
+    adminResetBtn.addEventListener('click', () => {
+      if (!window.confirm('Restaurar todas as aulas para o catálogo padrão original?')) return;
+      curriculumModules = cloneModules(defaultCurriculumModules);
+      saveCurriculum();
+      activeLessonId = getAllLessons()[0]?.id || 'l-101';
+      updateAllProgressIndicators();
+      renderSidebar(sidebarSearchInput?.value || '');
+      renderAdminLessonsList();
+      resetAdminForm();
+      showAdminFeedback('Catálogo padrão restaurado.');
+    });
+  }
+
+  updateAllProgressIndicators();
+  renderSidebar('');
+  renderAdminLessonsList();
+});

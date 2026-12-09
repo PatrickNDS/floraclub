@@ -1,0 +1,1169 @@
+@import url('./variables.css');
+@import url('./webflow-base.css');
+
+/* ==========================================================================
+   Creative Giants Exact Structural & Animation Styles for PROJETO FLORACLUB
+   ========================================================================== */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -o-font-smoothing: antialiased;
+  -webkit-appearance: none;
+}
+
+html {
+  font-size: calc(0.625rem + 0.41666666666666663vw);
+}
+@media screen and (max-width: 1920px) {
+  html { font-size: calc(0.625rem + 0.41666666666666674vw); }
+}
+@media screen and (max-width: 1440px) {
+  html { font-size: calc(0.5991091314031181rem + 0.4454342984409799vw); }
+}
+@media screen and (max-width: 991px) {
+  html { font-size: calc(0.758056640625rem + 0.390625vw); }
+}
+@media screen and (max-width: 479px) {
+  html { font-size: calc(0.7494769874476988rem + 0.8368200836820083vw); }
+}
+
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+::selection {
+  background: #4B3122;
+  color: #EAD8CA;
+}
+
+.transition_wrap {
+  display: flex;
+}
+
+.split-text,
+.line-animation {
+  overflow: hidden !important;
+}
+
+[js-line-animation] .line {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  transform-origin: bottom;
+  vertical-align: top;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.swiper-wrapper {
+  align-items: stretch !important;
+}
+.swiper-slide {
+  height: auto !important;
+  display: block;
+}
+
+body * {
+  color: inherit;
+}
+
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-slider-arrow-left,
+.w-slider-arrow-right,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+
+.text-style-3lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.text-style-2lines {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  overflow: -moz-scrollbars-none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Button rectangle fill animation */
+.btn .btn__rect {
+  height: 0%;
+  width: 100%;
+  background-color: var(--_brand---color);
+  transition: height 0.7s cubic-bezier(0.625, 0.05, 0, 1);
+  overflow: hidden;
+}
+
+.btn:hover .btn__rect {
+  height: 100%;
+}
+
+.btn.is-icon .btn__icon-wrap {
+  transition: background-color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+              color 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.btn.is-icon:hover .btn__icon-wrap {
+  background-color: var(--brand--black);
+  color: var(--_brand---color);
+}
+
+/* Underline link hover animation */
+.underline-link {
+  position: relative;
+}
+
+.underline-link::before,
+.underline-link.is--alt::before,
+.underline-link.is--alt::after {
+  content: "";
+  position: absolute;
+  bottom: 0em;
+  left: 0;
+  width: 100%;
+  height: 0.0625em;
+  background-color: currentColor;
+  transition: transform 0.735s cubic-bezier(0.625, 0.05, 0, 1);
+  transform-origin: right;
+  transform: scaleX(0) rotate(0.001deg);
+}
+
+.underline-link:hover::before {
+  transform-origin: left;
+  transform: scaleX(1) rotate(0.001deg);
+}
+
+/* Menu & Character Wrapper */
+.menu-link {
+  transition: opacity 0.3s ease-in-out;
+}
+.menu-list:hover .menu-link {
+  opacity: 0.5;
+}
+.menu-list .menu-link:hover {
+  opacity: 1;
+}
+.char-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Custom Cursor */
+@media (min-width: 991px) {
+  body:has([data-cursor]:hover) .cursor {
+    opacity: 1;
+  }
+  .button:hover .button-bg {
+    transform: scale(0.95);
+  }
+}
+
+body:has(a:hover) .cursor-dot,
+body:has(button:hover) .cursor-dot,
+body:has([data-cursor-dot]:hover) .cursor-dot {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-dot,
+  .cursor {
+    display: none !important;
+  }
+}
+
+/* Parallax Section Default Background */
+.section_parallax {
+  background-color: #000000;
+}
+
+/* Marquee Infinite Timeline */
+@keyframes marquee_timeline {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee_track {
+  display: flex;
+  width: max-content;
+  animation: marquee_timeline 34s linear infinite;
+}
+
+.marquee_pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--color-ash);
+  border-radius: 1440px;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--color-ink-black);
+  background-color: var(--color-bone-white);
+  margin-right: 1rem;
+}
+
+.marquee_pill-item.is-yellow {
+  background-color: #4B3122;
+  border-color: #4B3122;
+  color: #EAD8CA;
+}
+
+/* Ensure Hero Knockout SVG scales edge-to-edge cleanly */
+.hero-svg,
+.footer-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-svg {
+  overflow: visible !important;
+}
+
+/* True Alpha Mask Knockout for Hero Stencil SVG */
+.home-hero_svg-bg.theme-light.is-masked-knockout {
+  background-color: transparent !important;
+  mix-blend-mode: normal !important;
+  overflow: hidden !important;
+}
+
+.home-hero_svg-bg.theme-light.is-masked-knockout .home-hero_svg-wrap {
+  overflow: visible !important;
+  box-shadow: 0 0 0 100vmax #EAD8CA;
+}
+
+/* High-Contrast Cinematic Blur Inside Hero Stencil Letters (Prevents White Washout) */
+.hero_background-blur {
+  background-color: rgba(0, 0, 0, 0.42) !important;
+  -webkit-backdrop-filter: blur(14px) brightness(0.72) contrast(1.18) saturate(1.18) !important;
+  backdrop-filter: blur(14px) brightness(0.72) contrast(1.18) saturate(1.18) !important;
+}
+
+.logo_wrapper {
+  max-width: 44ch !important;
+}
+
+/* Full-Viewport Cover Background Video (./hero-video.mp4) */
+.bg-video-mask,
+.bg-video {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.w-background-video > video,
+#floraclub-hero-video {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* ==========================================================================
+   Hero Section & Dark Banner Compaction (Removes excessive black gap)
+   ========================================================================== */
+.section_home-hero {
+  height: auto !important;
+  min-height: 100vh !important;
+}
+
+.home-hero_bottom {
+  height: auto !important;
+  min-height: auto !important;
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  flex: none !important;
+}
+
+.home-hero_bottom.theme-dark {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.82) 35%, rgba(0, 0, 0, 0.95) 100%) !important;
+  padding-top: 1.25rem !important;
+  padding-bottom: 2rem !important;
+  margin-top: -3.5rem !important;
+  z-index: 2 !important;
+}
+
+.home-hero_bottom .padding-section-small {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.home-hero_bottom .header-wrap {
+  gap: 0.75rem !important;
+}
+
+.hero-brand-logo {
+  width: auto;
+  height: 3.5rem !important;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.home-hero_bottom .heading-style-h4 {
+  font-size: 1.5rem !important;
+  line-height: 1.3 !important;
+  max-width: 50ch !important;
+}
+
+/* Reduces empty black dead-zones in horizontal scroll and parallax */
+.projects-scroll_content.is-last {
+  padding-right: 4rem !important;
+}
+
+.parallax_component,
+.parallax_content {
+  height: 140vh !important;
+}
+
+.parallax_image-col {
+  height: 110vh !important;
+  margin-top: 15vh !important;
+  margin-bottom: 15vh !important;
+}
+
+/* Official Floractive Club Brand Logos */
+.logo-flower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-brand-logo {
+  width: auto;
+  height: 5.5rem;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.footer-brand-logo {
+  width: auto;
+  height: 4.75rem;
+  object-fit: contain;
+  display: block;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.image-wrapper_image.is-project-logo {
+  object-fit: contain !important;
+  padding: 1.5rem;
+  background-color: #ffffff;
+}
+
+.image-wrapper_image.is-project-logo[src*="beige"] {
+  background: linear-gradient(180deg, #efe4d6 0%, #c1ac8e 100%);
+}
+
+.image-wrapper_image.is-project-logo[src*="dark"] {
+  background-color: #000000;
+  border: 1px solid #343332;
+}
+
+/* ==========================================================================
+   Section 11: Floraclub Evaluation & Registration Form Styling
+   ========================================================================== */
+.cta-brand-logo {
+  width: auto;
+  height: 4.5rem;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.evaluation-criteria-box {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-ash);
+  width: 100%;
+}
+
+.evaluation-criteria-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-black);
+  margin-bottom: 1.15rem;
+}
+
+.evaluation-criteria-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.evaluation-criteria-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--color-graphite);
+}
+
+.evaluation-criteria-list li strong {
+  color: var(--color-ink-black);
+  font-weight: 400;
+}
+
+.criteria-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 1440px;
+  background-color: var(--color-ink-black);
+  color: var(--color-bone-white);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.floraclub-form-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-ash);
+}
+
+.floraclub-form-pill {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 1440px;
+  background-color: #4B3122;
+  color: #EAD8CA;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.floraclub-form-header .heading-style-h5 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.form_form.is-floraclub-eval {
+  grid-column-gap: 1.5rem;
+  grid-row-gap: 1.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.form_form.is-floraclub-eval .is-full-span {
+  grid-column: 1 / -1;
+}
+
+.form_form.is-floraclub-eval .form_field-label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-graphite);
+  margin-bottom: 0.35rem;
+}
+
+.form_form.is-floraclub-eval .form_input {
+  font-size: 1.05rem !important;
+  line-height: 1.4 !important;
+  min-height: 3.1rem !important;
+  padding: 0.65rem 0 !important;
+  background-color: transparent !important;
+  color: var(--color-ink-black) !important;
+  border-bottom: 1px solid var(--color-ash) !important;
+  transition: border-color 0.25s ease;
+}
+
+.form_form.is-floraclub-eval .form_input:focus {
+  border-bottom-color: var(--color-ink-black) !important;
+  outline: none;
+}
+
+.form_form.is-floraclub-eval .form_input::placeholder {
+  font-size: 1rem !important;
+  color: var(--color-pewter) !important;
+  opacity: 1;
+}
+
+.form_form.is-floraclub-eval .form_input.is-select {
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #000000 50%),
+                    linear-gradient(135deg, #000000 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 8px) 52%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 1.75rem !important;
+}
+
+.form_form.is-floraclub-eval .form_input.is-text-area {
+  min-height: 5.5rem !important;
+  resize: vertical;
+}
+
+.eval-checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.eval-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--color-ash);
+  border-radius: 1440px;
+  font-size: 0.82rem;
+  color: var(--color-ink-black);
+  background-color: var(--color-bone-white);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.eval-checkbox-pill input[type="checkbox"] {
+  accent-color: #000000;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.eval-checkbox-pill:has(input:checked) {
+  background-color: #4B3122;
+  border-color: #4B3122;
+  color: #EAD8CA;
+}
+
+/* Form feedback message styling */
+.form-success-banner {
+  display: none;
+  margin-top: 1rem;
+  padding: 1.5rem 1.75rem;
+  background-color: #DEC7B5;
+  border-left: 3px solid #4B3122;
+  color: #000000;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.form-success-banner.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   Desktop Grid Column Spans (Fixes Webflow #w-node 6-col & 12-col layouts)
+   ========================================================================== */
+@media screen and (min-width: 992px) {
+  .what_header-wrap {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .what_info-wrap {
+    grid-area: 1 / 3 / 2 / 7;
+  }
+
+  .projects-scroll_content-left {
+    grid-area: 1 / 2 / 2 / 6;
+  }
+
+  .projects-scroll_content-middle {
+    grid-area: 1 / 5 / 2 / 9;
+  }
+
+  .projects-scroll_content-right {
+    grid-area: 1 / 9 / 2 / 12;
+  }
+
+  .projects-scroll_progress {
+    grid-area: 1 / 2 / 2 / 12;
+  }
+}
+
+/* ==========================================================================
+   Real Floractive Team & Campaign Photo Framing (Parallax, Horizontal & App UI)
+   ========================================================================== */
+.image-wrapper_image.is-educator-photo {
+  object-fit: cover !important;
+  object-position: center 15% !important;
+}
+
+.image-wrapper_image.is-educator-cutout {
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  background: linear-gradient(180deg, #22211e 0%, #121110 100%);
+  padding-top: 1.25rem;
+  border: 1px solid #2b2a28;
+}
+
+.parallax_image,
+.news-cta_image {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.news-cta_image.is-platform-ui {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.parallax_image-wrap {
+  background: linear-gradient(180deg, #1e1d1a 0%, #12110f 100%);
+}
+
+.news-cta_image-wrap {
+  background-color: #111110;
+}
+
+.parallax_image.is-cutout-png,
+.news-cta_image.is-cutout-png {
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  padding-top: 0.75rem;
+}
+
+/* ==========================================================================
+   Section: Vídeo Explicativo do Floraclub
+   ========================================================================== */
+.section_video {
+  background-color: var(--color-bone-white);
+  border-top: 1px solid var(--color-ash);
+  position: relative;
+}
+
+.video-section_header {
+  margin-bottom: 2.5rem;
+}
+
+.video-player_component {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.video-player_wrap {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  background-color: #0d0d0c;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2b2a28;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
+}
+
+.video-player_media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.video-player_element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  outline: none;
+}
+
+.video-player_overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.6) 100%);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  cursor: pointer;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  z-index: 5;
+}
+
+.video-player_overlay.is-playing {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.video-play-btn {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background-color: #4B3122;
+  color: #EAD8CA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  box-shadow: 0 10px 30px rgba(75, 49, 34, 0.38);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.video-player_overlay:hover .video-play-btn {
+  transform: scale(1.1);
+  background-color: #EAD8CA;
+  color: #4B3122;
+}
+
+.video-overlay_text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.video-overlay_badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EAD8CA;
+}
+
+.video-overlay_title {
+  font-size: 1.1rem;
+  color: var(--color-bone-white);
+  font-weight: 400;
+}
+
+.video-highlights_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-ash);
+}
+
+.video-highlight_item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.video-highlight_top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.video-highlight_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 1440px;
+  background-color: #4B3122;
+  color: #EAD8CA;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.video-highlight_title {
+  margin: 0;
+  color: var(--color-ink-black);
+  font-weight: 500;
+}
+
+.video-highlight_desc {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 991px) {
+  .video-highlights_grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   Footer Minimalist Layout
+   ========================================================================== */
+.section_footer,
+.section_footer.theme-dark {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  border-top: 1px solid #262625;
+}
+
+.footer_top-row {
+  width: 100%;
+}
+
+@media screen and (min-width: 992px) {
+  .footer_top-row {
+    grid-template-columns: 1fr 1px 1.15fr 1px 1fr;
+  }
+}
+
+.section_footer .footer_info-wrap {
+  padding: 2.25rem;
+}
+
+.section_footer .btn.is-footer {
+  padding-top: 1.15rem;
+  padding-bottom: 1.15rem;
+}
+
+.footer_heading-wrap.max-width-30ch {
+  max-width: 38ch;
+}
+
+/* ==========================================================================
+   Platform Showcase Cards (Editorial Photo + Clean App UI Overlay)
+   ========================================================================== */
+.news-cta_image-wrap {
+  border-radius: 0.75rem;
+  background-color: #1c1815 !important;
+  position: relative;
+}
+
+.app-ui-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  font-family: var(--font-switzer, 'Switzer', system-ui, sans-serif);
+  color: #181512;
+  background: #f5ede5;
+}
+
+.app-ui-card.is-dark {
+  background: #1b1714;
+  color: #f7f1ea;
+}
+
+.app-ui-card.is-espresso {
+  background: linear-gradient(135deg, #3c2519 0%, #24160f 100%);
+  color: #f7f1ea;
+}
+
+.app-ui-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-cta_image-wrap:hover .app-ui-card__photo {
+  transform: scale(1.04);
+}
+
+.app-ui-card__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.22) 0%, rgba(24, 21, 18, 0.78) 100%);
+}
+
+.app-ui-card__veil.is-soft {
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.14) 0%, rgba(24, 21, 18, 0.68) 100%);
+}
+
+.app-ui-card__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(250, 246, 242, 0.92);
+  color: #181512;
+  backdrop-filter: blur(8px);
+}
+
+.app-ui-pill.is-brown {
+  background: #4B3122;
+  color: #FAF6F2;
+}
+
+.app-ui-pill.is-sand {
+  background: #EAD8CA;
+  color: #181512;
+}
+
+.app-ui-widget {
+  position: relative;
+  z-index: 2;
+  background: rgba(250, 246, 242, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(75, 49, 34, 0.12);
+  border-radius: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  color: #181512;
+}
+
+.app-ui-widget.is-dark {
+  background: rgba(27, 23, 20, 0.88);
+  border-color: rgba(234, 216, 202, 0.16);
+  color: #FAF6F2;
+}
+
+.app-ui-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.app-ui-avatar {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center 15%;
+  flex-shrink: 0;
+  border: 1.5px solid #EAD8CA;
+}
+
+.app-ui-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.app-ui-sub {
+  font-size: 0.68rem;
+  opacity: 0.72;
+  line-height: 1.3;
+}
+
+.app-ui-bar {
+  width: 100%;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: rgba(75, 49, 34, 0.14);
+  overflow: hidden;
+  margin-top: 0.55rem;
+}
+
+.app-ui-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #4B3122;
+}
+
+.app-ui-card.is-dark .app-ui-bar,
+.app-ui-widget.is-dark .app-ui-bar {
+  background: rgba(234, 216, 202, 0.18);
+}
+
+.app-ui-card.is-dark .app-ui-bar > span,
+.app-ui-widget.is-dark .app-ui-bar > span {
+  background: #EAD8CA;
+}
+
+.app-ui-split {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 0.85rem;
+  height: 100%;
+  align-items: stretch;
+}
+
+.app-ui-split__media {
+  border-radius: 0.55rem;
+  overflow: hidden;
+  background: #231b16;
+  position: relative;
+}
+
+.app-ui-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.app-ui-split__media.is-contain img {
+  object-fit: contain;
+  padding: 0.45rem;
+}
+
+.app-ui-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+.app-ui-list-item {
+  background: #FAF6F2;
+  border: 1px solid rgba(75, 49, 34, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.app-ui-list-item.is-active {
+  background: #4B3122;
+  color: #FAF6F2;
+  border-color: #4B3122;
+}
+
+.app-ui-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  gap: 0.45rem;
+  height: 5.5rem;
+  margin-top: 0.5rem;
+}
+
+.app-ui-bars > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.app-ui-bars span.col {
+  width: 100%;
+  border-radius: 0.28rem 0.28rem 0 0;
+  background: rgba(234, 216, 202, 0.28);
+}
+
+.app-ui-bars span.col.is-hi {
+  background: #EAD8CA;
+}
+
+.app-ui-bars small {
+  font-size: 0.58rem;
+  opacity: 0.7;
+}
+
+.app-ui-play-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  background: #FAF6F2;
+  color: #181512;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   React Bits Inspired SplitText & BlurText Helpers (GSAP + SplitType)
+   ========================================================================== */
+[data-rb-split],
+[data-rb-blur] {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+[data-rb-split] .char,
+[data-rb-split] .word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.rb-blur-word {
+  display: inline-flex;
+  white-space: pre;
+}
+
+.rb-blur-piece {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+
+
+

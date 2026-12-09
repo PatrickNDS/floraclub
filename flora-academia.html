@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floractive Academy — Área de Membros Floraclub</title>
+  <meta name="description"
+    content="Plataforma de formação técnica, protocolos de salão, gestão e acompanhamento de ciclo mensal do Projeto Floraclub." />
+  <link rel="icon" type="image/png" href="./logo-floractive-academy-white.png" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./flora-academia.css" />
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       1. TELA DE LOGIN — MINIMALISTA (COM SELETOR LIGHT / DARK)
+       ======================================================================== -->
+  <section class="fa-login-screen" id="faLoginScreen" aria-label="Acesso à Floractive Academy">
+    <!-- Left Visual Column -->
+    <div class="fa-login-visual">
+      <video class="fa-login-visual__bg-video" autoplay muted loop playsinline poster="./hero-poster.jpg">
+        <source src="./hero-video.mp4" type="video/mp4" />
+      </video>
+      <div class="fa-login-visual__veil"></div>
+
+      <div class="fa-login-visual__top">
+        <div class="fa-login-brand">
+          <img src="./logo-floractive-academy-white.png" alt="Floractive Academy" class="fa-login-brand-logo" />
+        </div>
+
+        <a href="./index.html" class="fa-login-back-link">Voltar ao site</a>
+      </div>
+
+      <div class="fa-login-visual__bottom">
+        <span class="fa-login-kicker">Projeto Floraclub // Educação &amp; Carreira</span>
+        <h1 class="fa-login-hero-title">
+          Formação técnica contínua e gestão para salões parceiros.
+        </h1>
+        <p class="fa-login-hero-desc">
+          Acesse os protocolos oficiais gravados pela equipe técnica da Floractive, aulas de posicionamento digital e o
+          controle do seu ciclo mensal direto da fábrica.
+        </p>
+
+        <div class="fa-login-meta-row">
+          <span>4 trilhas de formação</span>
+          <span>•</span>
+          <span>Acompanhamento de nível</span>
+          <span>•</span>
+          <span>Condições de fábrica até 40% OFF</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Column -->
+    <div class="fa-login-form-panel">
+      <div class="fa-login-form-top">
+        <button type="button" class="fa-theme-toggle" data-theme-switch title="Alternar entre Modo Claro e Escuro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span data-theme-label>Modo Claro</span>
+        </button>
+      </div>
+
+      <div class="fa-login-card">
+        <div class="fa-login-card__brand">
+          <img src="./logo-floractive-academy-white.png" alt="Floractive Academy"
+            class="fa-login-card__logo fa-login-card__logo--dark" />
+          <img src="./logo-floractive-academy-black.png" alt="Floractive Academy"
+            class="fa-login-card__logo fa-login-card__logo--light" />
+        </div>
+
+        <div class="fa-login-card__header">
+          <span class="fa-login-card__eyebrow">Área de Membros</span>
+          <h2 class="fa-login-card__title">Entrar no Floractive Academy</h2>
+          <p class="fa-login-card__subtitle">
+            Utilize o e-mail ou CNPJ/CPF cadastrado no programa Floraclub.
+          </p>
+        </div>
+
+        <form class="fa-login-form" id="faLoginForm">
+          <div class="fa-field">
+            <label for="faLoginEmail">E-mail ou CNPJ/CPF</label>
+            <input type="text" id="faLoginEmail" class="fa-input" placeholder="voce@salao.com.br"
+              value="parceiro@floraclub.com.br" required />
+          </div>
+
+          <div class="fa-field">
+            <label for="faLoginPassword">Senha</label>
+            <input type="password" id="faLoginPassword" class="fa-input" placeholder="••••••••" value="floraclub2026"
+              required />
+          </div>
+
+          <div class="fa-field-row">
+            <label class="fa-checkbox-label">
+              <input type="checkbox" checked />
+              <span>Manter sessão ativa</span>
+            </label>
+            <a href="#recuperar" class="fa-forgot-link" id="faForgotLink">Recuperar senha</a>
+          </div>
+
+          <button type="submit" class="fa-btn-primary" style="width: 100%;">
+            <span>Entrar na plataforma</span>
+          </button>
+        </form>
+
+        <div class="fa-login-divider">ou visualização rápida</div>
+
+        <button type="button" class="fa-btn-outline" id="faQuickDemoBtn" style="width: 100%;">
+          <span>Acessar como membro demonstração</span>
+        </button>
+      </div>
+
+      <div class="fa-login-footer">
+        Ainda não faz parte do Floraclub? <a href="./index.html#inscricao">Cadastre-se no Floractive Club →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. TOP PERSISTENT BAR (WEB HUB CHROME + TEMA LIGHT/DARK)
+       ======================================================================== -->
+  <header class="fa-topbar">
+    <div class="fa-topbar__left">
+      <button type="button" class="fa-icon-btn" id="faTopHomeBtn" title="Início da plataforma">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="fa-topbar__brand" id="faBrandHomeTrigger" title="Início Floractive Academy">
+        <img src="./logo-floractive-academy-white.png" alt="Floractive Academy"
+          class="fa-topbar__logo fa-topbar__logo--dark" />
+        <img src="./logo-floractive-academy-black.png" alt="Floractive Academy"
+          class="fa-topbar__logo fa-topbar__logo--light" />
+      </div>
+
+      <span class="fa-topbar__divider"></span>
+      <span class="fa-topbar__sub">Floraclub</span>
+    </div>
+
+    <div class="fa-topbar__right">
+      <button type="button" class="fa-theme-toggle" data-theme-switch title="Alternar entre Modo Claro e Escuro">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span data-theme-label>Modo Claro</span>
+      </button>
+
+      <button type="button" class="fa-icon-btn" id="faTopSearchBtn" title="Buscar conteúdo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <a href="./index.html" class="fa-btn-outline" style="height: 32px; padding: 0 12px;">
+        Site institucional
+      </a>
+
+      <a href="./index.html#inscricao" class="fa-btn-primary" style="height: 32px; padding: 0 14px; font-size: 12px;">
+        Cadastre-se no Floractive Club
+      </a>
+
+      <div class="fa-user-pill" id="faLogoutBtn" title="Sair ou trocar conta">
+        <span class="fa-user-avatar" id="faUserAvatarInitials">PF</span>
+        <span class="fa-user-name" id="faUserDisplayName">Parceiro Floraclub</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. VIEW 1: COURSE OVERVIEW & MODULES VITRINE (SCREENSHOT 4)
+       ======================================================================== -->
+  <main class="fa-overview-view" id="faOverviewView">
+    <!-- Hero Banner -->
+    <section class="fa-course-hero">
+      <div class="fa-course-hero__container">
+        <div class="fa-course-hero__left">
+          <a href="./index.html" class="fa-back-link">
+            <span>←</span>
+            <span>Voltar</span>
+          </a>
+
+          <h1 class="fa-course-hero__title">Floractive Academy — Formação Oficial</h1>
+
+          <p class="fa-course-hero__desc is-clamped" id="faHeroCourseDesc">
+            Aulas técnicas de alinhamento, loiros, curvaturas e colorimetria conduzidas pelos educadores da Floractive,
+            além de módulos práticos de gestão de salão, posicionamento em Reels e regras de evolução de nível no
+            Floraclub.
+          </p>
+          <button type="button" class="fa-show-more-btn" id="faToggleDescBtn">Mostrar mais</button>
+
+          <div class="fa-hero-progress-row">
+            <span id="faOverallProgressText">2/8 conteúdos — 25%</span>
+            <div class="fa-hero-progress-track">
+              <div class="fa-hero-progress-fill" id="faOverallProgressBar" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <button type="button" class="fa-btn-primary" id="faContinueWatchingBtn">
+              <span id="faContinueBtnText">Assistir novamente</span>
+            </button>
+            <a href="./index.html#inscricao" class="fa-btn-outline">
+              Cadastre-se no Floractive Club →
+            </a>
+          </div>
+        </div>
+
+        <div class="fa-course-hero__right">
+          <div class="fa-course-hero__media-card">
+            <img src="./EnsaioRitualDosAnjos-38.jpg.jpeg" alt="Formação Oficial Floractive Academy em Salão"
+              class="fa-course-hero__photo" />
+            <div class="fa-course-hero__media-badge">
+              <img src="./logo-floractive-academy-white.png" alt="Floractive Academy" />
+              <span>Protocolos Oficiais &amp; Prática de Salão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Content Area: Tabs (`Conteúdos` | `Ciclo Mensal & Avisos WhatsApp` | `Sobre` | `Painel Admin · Vídeos`) -->
+    <section class="fa-overview-body">
+      <div class="fa-tabs-bar">
+        <button type="button" class="fa-tab-btn is-active" data-fa-tab="conteudos">Conteúdos</button>
+        <button type="button" class="fa-tab-btn" data-fa-tab="ciclo">Ciclo Mensal &amp; Avisos WhatsApp</button>
+        <button type="button" class="fa-tab-btn" data-fa-tab="sobre">Sobre</button>
+        <button type="button" class="fa-tab-btn" data-fa-tab="admin">Painel Admin · Vídeos</button>
+      </div>
+
+      <!-- TAB 1: CONTEÚDOS -->
+      <div id="faTabConteudos">
+        <div class="fa-contents-toolbar">
+          <h2 class="fa-contents-toolbar__title">Todos os conteúdos</h2>
+
+          <div class="fa-contents-toolbar__actions">
+            <div class="fa-search-box">
+              <input
+                type="text"
+                id="faOverviewSearchInput"
+                placeholder="Buscar conteúdo"
+                aria-label="Buscar conteúdo"
+              />
+              <span class="fa-search-box__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+            </div>
+
+            <button type="button" class="fa-view-toggle-btn" id="faViewListBtn" title="Visualização em 2 colunas">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+              </svg>
+            </button>
+            <button type="button" class="fa-view-toggle-btn is-active" id="faViewGridBtn" title="Visualização em grade">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Module Cards -->
+        <div class="fa-modules-grid" id="faModulesGrid">
+
+          <!-- Module 1 -->
+          <article class="fa-module-card" data-open-module="1">
+            <div class="fa-module-card__thumb">
+              <img src="./hero-poster.jpg" alt="" class="fa-module-card__thumb-bg" />
+              <div class="fa-module-card__thumb-veil"></div>
+              <div class="fa-module-card__overlay-text">
+                <span class="fa-module-card__pill">Floractive Academy - Introdução</span>
+                <div class="fa-module-card__banner-title">Comece<br />Aqui</div>
+              </div>
+              <img src="./18.png" alt="Derik" class="fa-module-card__person" />
+            </div>
+
+            <div class="fa-module-card__status-row" id="faModCardStatus1">
+              <span class="fa-status-complete">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                Completo
+              </span>
+            </div>
+
+            <h3 class="fa-module-card__title">Introdução</h3>
+          </article>
+
+          <!-- Module 2 -->
+          <article class="fa-module-card" data-open-module="2">
+            <div class="fa-module-card__thumb">
+              <img src="./derik.jpg" alt="Educador Derik Cirilco" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
+              <div class="fa-module-card__thumb-veil"></div>
+              <div class="fa-module-card__overlay-text">
+                <span class="fa-module-card__pill">Educador Derik</span>
+                <div class="fa-module-card__banner-title">Alinhamento<br />&amp; Loiros</div>
+              </div>
+            </div>
+
+            <div class="fa-module-card__status-row" id="faModCardStatus2">
+              <span>0%</span>
+              <div class="fa-module-progress-bar">
+                <div class="fa-module-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <h3 class="fa-module-card__title">Aulas Técnicas · W One &amp; Brasil Protein</h3>
+          </article>
+
+          <!-- Module 3 -->
+          <article class="fa-module-card" data-open-module="3">
+            <div class="fa-module-card__thumb">
+              <img src="./severo.jpg" alt="Embaixador Severo Muniz" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
+              <div class="fa-module-card__thumb-veil"></div>
+              <div class="fa-module-card__overlay-text">
+                <span class="fa-module-card__pill">Educador Severo</span>
+                <div class="fa-module-card__banner-title">Curvaturas<br />&amp; Cor</div>
+              </div>
+            </div>
+
+            <div class="fa-module-card__status-row" id="faModCardStatus3">
+              <span>0%</span>
+              <div class="fa-module-progress-bar">
+                <div class="fa-module-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <h3 class="fa-module-card__title">Ritual dos Anjos &amp; Colorimetria</h3>
+          </article>
+
+          <!-- Module 4 -->
+          <article class="fa-module-card" data-open-module="4">
+            <div class="fa-module-card__thumb">
+              <img src="./EnsaioRitualDosAnjos-258.jpg.jpeg" alt="" class="fa-module-card__thumb-bg" />
+              <div class="fa-module-card__thumb-veil"></div>
+              <div class="fa-module-card__overlay-text">
+                <span class="fa-module-card__pill">Gestão &amp; Posicionamento</span>
+                <div class="fa-module-card__banner-title">Salão &amp;<br />Reels</div>
+              </div>
+            </div>
+
+            <div class="fa-module-card__status-row" id="faModCardStatus4">
+              <span>0%</span>
+              <div class="fa-module-progress-bar">
+                <div class="fa-module-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <h3 class="fa-module-card__title">Gestão de Salões, Reels &amp; Vendas</h3>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: CICLO MENSAL & AVISOS WHATSAPP (MINIMALISTA) -->
+      <div class="fa-cycle-panel" id="faTabCiclo">
+        <div class="fa-minimal-box">
+          <div class="fa-minimal-box__label">Status Comercial do Membro</div>
+          <h3 class="fa-minimal-box__title">Controle de Pedido Mínimo &amp; Nível</h3>
+          <p class="fa-minimal-box__desc">
+            Acompanhamento do volume mensal adquirido direto da fábrica (até 40% OFF), acesso à plataforma educacional, descontos nos cursos presenciais e critérios de evolução no Nível Inicial.
+          </p>
+
+          <div class="fa-stat-row">
+            <span>Categoria atual</span>
+            <strong>Nível Inicial</strong>
+          </div>
+          <div class="fa-stat-row">
+            <span>Volume acumulado no ciclo</span>
+            <strong id="faCycleVolumeText">78% da meta mensal</strong>
+          </div>
+          <div class="fa-stat-row">
+            <span>Saldo restante para o pedido mínimo</span>
+            <strong id="faCycleRemainingText">22% restante (Fechamento dia 28)</strong>
+          </div>
+          <div class="fa-stat-row">
+            <span>Entregas de conteúdo (Reels / Stories)</span>
+            <strong>2/2 validados pelo Marketing</strong>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button type="button" class="fa-btn-outline" id="faSimulateOrderBtn">
+              Simular confirmação do pedido mínimo
+            </button>
+          </div>
+        </div>
+
+        <div class="fa-minimal-box">
+          <div class="fa-minimal-box__label">Automação de Grupo WhatsApp</div>
+          <h3 class="fa-minimal-box__title">Registro de Lembretes do Ciclo</h3>
+          <p class="fa-minimal-box__desc">
+            Histórico das notificações enviadas pelo assistente do Floraclub no grupo oficial e no contato individual para lembrar o prazo do pedido mínimo.
+          </p>
+
+          <div class="fa-wa-log-list" id="faWaLogList">
+            <div class="fa-wa-log-item">
+              <div class="fa-wa-log-item__meta">
+                <span>Grupo Oficial · Nível Inicial</span>
+                <span>Enviado às 09:00</span>
+              </div>
+              Comunicado automático: Faltam 5 dias para o fechamento da janela mensal de pedidos direto da fábrica com até 40% de desconto.
+            </div>
+            <div class="fa-wa-log-item">
+              <div class="fa-wa-log-item__meta">
+                <span>Lembrete Individual · WhatsApp</span>
+                <span>Enviado às 10:15</span>
+              </div>
+              Aviso de meta: Seu volume atual está em R$ 620,00. Restam R$ 180,00 para atingir o pedido mínimo do mês e manter os benefícios ativos.
+            </div>
+          </div>
+
+          <button type="button" class="fa-btn-outline" id="faTestWaDispatchBtn">
+            Testar novo envio de lembrete no grupo
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: SOBRE -->
+      <div class="fa-about-panel" id="faTabSobre">
+        <h3 style="font-size: 16px; font-weight: 500; margin-bottom: 10px;">Sobre a Floractive Academy</h3>
+        <p style="color: var(--fa-text-secondary); font-size: 13px; line-height: 1.65; margin-bottom: 14px;">
+          A Floractive Academy é o ambiente educacional do Projeto Floraclub. Reúne protocolos passo a passo da equipe técnica oficial da Floractive e conteúdos de gestão, marketing e vendas para cabeleireiros parceiros.
+        </p>
+        <p style="color: var(--fa-text-secondary); font-size: 13px; line-height: 1.65;">
+          Todo o progresso de aulas, publicações mensais e histórico de compras é acompanhado pelas equipes de Marketing, Comercial e Técnica para evolução entre os níveis Inicial, Intermediário e Avançado.
+        </p>
+      </div>
+
+      <!-- TAB 4: PAINEL ADMIN — GERENCIAR AULAS & VÍDEOS YOUTUBE -->
+      <div class="fa-admin-panel" id="faTabAdmin">
+        <div class="fa-minimal-box">
+          <div class="fa-minimal-box__label">Administração de Conteúdo</div>
+          <h3 class="fa-minimal-box__title" id="faAdminFormHeading">Adicionar nova aula</h3>
+          <p class="fa-minimal-box__desc">
+            Cole o link <strong>Não Listado</strong> do YouTube para publicar ou atualizar qualquer aula da Floractive Academy.
+          </p>
+
+          <form class="fa-admin-form" id="faAdminLessonForm">
+            <input type="hidden" id="faAdminLessonId" value="" />
+
+            <div class="fa-field">
+              <label for="faAdminModuleSelect">Módulo de destino</label>
+              <select id="faAdminModuleSelect" class="fa-input" required>
+                <option value="1">1. Introdução</option>
+                <option value="2">2. Aulas Técnicas · W One &amp; Brasil Protein</option>
+                <option value="3">3. Ritual dos Anjos &amp; Colorimetria</option>
+                <option value="4">4. Gestão de Salões, Reels &amp; Vendas</option>
+              </select>
+            </div>
+
+            <div class="fa-field">
+              <label for="faAdminTitleInput">Título da aula</label>
+              <input type="text" id="faAdminTitleInput" class="fa-input"
+                placeholder="Ex.: Aula 07 - Alinhamento sem formol passo a passo" required />
+            </div>
+
+            <div class="fa-field">
+              <label for="faAdminYoutubeInput">Link do YouTube (Não Listado)</label>
+              <input type="url" id="faAdminYoutubeInput" class="fa-input" placeholder="https://youtu.be/-EUdeVnmskE" />
+            </div>
+
+            <div class="fa-admin-preview is-hidden" id="faAdminYtPreview">
+              <img id="faAdminYtThumb" src="" alt="Prévia do vídeo" />
+              <div class="fa-admin-preview__info">
+                <span class="fa-admin-badge is-youtube">YouTube detectado</span>
+                <div id="faAdminYtIdText">ID: —</div>
+              </div>
+            </div>
+
+            <div class="fa-admin-row-2">
+              <div class="fa-field">
+                <label for="faAdminDurationInput">Duração</label>
+                <input type="text" id="faAdminDurationInput" class="fa-input" placeholder="12:40" value="10:00"
+                  required />
+              </div>
+
+              <div class="fa-field">
+                <label for="faAdminThumbSelect">Capa da aula</label>
+                <select id="faAdminThumbSelect" class="fa-input">
+                  <option value="auto-youtube">Capa automática do YouTube</option>
+                  <option value="./hero-poster.jpg">Capa W One (Padrão)</option>
+                  <option value="./derik.jpg">Educador Derik Cirilco</option>
+                  <option value="./severo.jpg">Embaixador Severo Muniz</option>
+                  <option value="./DSC00035.jpg.jpeg">Loiros Saudáveis</option>
+                  <option value="./CampanhaBrasilProtein-394.jpg.jpeg">Brasil Protein</option>
+                  <option value="./EnsaioRitualDosAnjos-912.jpg.jpeg">Ritual dos Anjos (Cachos)</option>
+                  <option value="./EnsaioRitualDosAnjos-38.jpg.jpeg">Prática em Salão</option>
+                  <option value="./EnsaioRitualDosAnjos-258.jpg.jpeg">Transformação em Salão</option>
+                  <option value="./15.png">Produtos Floractive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fa-field">
+              <label for="faAdminDescInput">Descrição da aula</label>
+              <textarea id="faAdminDescInput" class="fa-textarea" rows="3"
+                placeholder="Resumo do protocolo técnico, pontos de atenção e links de apoio..."></textarea>
+            </div>
+
+            <div class="fa-admin-form-actions">
+              <button type="submit" class="fa-btn-primary" id="faAdminSubmitBtn">
+                Publicar aula
+              </button>
+              <button type="button" class="fa-btn-outline is-hidden" id="faAdminCancelEditBtn">
+                Cancelar edição
+              </button>
+            </div>
+
+            <div class="fa-admin-feedback is-hidden" id="faAdminFeedback" role="status"></div>
+            </form>
+          </div>
+
+          <div class="fa-minimal-box">
+            <div class="fa-admin-list-header">
+              <div>
+                <div class="fa-minimal-box__label">Catálogo Publicado</div>
+                <h3 class="fa-minimal-box__title" style="margin-bottom: 0;">Aulas e vídeos cadastrados</h3>
+              </div>
+              <span class="fa-admin-count" id="faAdminCountLabel">8 aulas</span>
+            </div>
+
+            <div class="fa-admin-filter-row">
+              <select id="faAdminFilterModule" class="fa-input" aria-label="Filtrar aulas por módulo">
+                <option value="all">Todos os módulos</option>
+                <option value="1">1. Introdução</option>
+                <option value="2">2. Aulas Técnicas</option>
+                <option value="3">3. Ritual dos Anjos &amp; Colorimetria</option>
+                <option value="4">4. Gestão, Reels &amp; Vendas</option>
+              </select>
+            </div>
+
+            <div class="fa-admin-lessons-list" id="faAdminLessonsList">
+              <!-- Populated by flora-academia.js -->
+            </div>
+
+            <div class="fa-admin-footer-actions">
+              <button type="button" class="fa-btn-outline" id="faAdminExportBtn">
+                Copiar JSON das aulas
+              </button>
+              <button type="button" class="fa-btn-outline" id="faAdminResetBtn">
+                Restaurar padrão
+              </button>
+            </div>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       4. VIEW 2: LESSON PLAYER + RIGHT SIDEBAR (SCREENSHOTS 1, 2, 3)
+       ======================================================================== -->
+  <div class="fa-player-view is-hidden" id="faPlayerView">
+    <!-- Left / Center Main Lesson Stage -->
+    <div class="fa-stage-column">
+      <div class="fa-stage-inner">
+        <div class="fa-stage-nav-row">
+          <button type="button" class="fa-back-link" id="faBackToOverviewBtn" style="margin-bottom: 0;">
+            <span>←</span>
+            <span>Voltar</span>
+          </button>
+
+          <div class="fa-prev-next-group">
+            <button type="button" class="fa-nav-step-btn" id="faPrevLessonBtn" title="Aula anterior">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+              </svg>
+            </button>
+            <button type="button" class="fa-nav-step-btn" id="faNextLessonBtn" title="Próxima aula">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="fa-lesson-eyebrow" id="faStageModuleEyebrow">Introdução</div>
+        <h1 class="fa-lesson-title" id="faStageLessonTitle">Sobre o Evento</h1>
+
+        <div class="fa-video-wrapper">
+          <iframe id="faLessonYoutube" class="fa-video-iframe is-hidden" title="Player da aula Floractive Academy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+          <video id="faLessonVideo" controls playsinline preload="metadata" poster="./hero-poster.jpg">
+            <source src="./hero-video.mp4" type="video/mp4" />
+          </video>
+
+          <button type="button" class="fa-video-unmute-pill" id="faVideoUnmutePill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span>Ativar som</span>
+          </button>
+        </div>
+
+        <div class="fa-lesson-actions-bar">
+          <div class="fa-star-rating" id="faStarRating" aria-label="Avaliar aula">
+            <button type="button" class="fa-star-btn" data-star="1">★</button>
+            <button type="button" class="fa-star-btn" data-star="2">★</button>
+            <button type="button" class="fa-star-btn" data-star="3">★</button>
+            <button type="button" class="fa-star-btn" data-star="4">★</button>
+            <button type="button" class="fa-star-btn" data-star="5">★</button>
+          </div>
+
+          <button type="button" class="fa-btn-complete is-completed" id="faMarkCompleteBtn">
+            <span id="faMarkCompleteLabel">Concluída</span>
+            <span>✔</span>
+          </button>
+        </div>
+
+        <div class="fa-lesson-info-section">
+          <div class="fa-lesson-info-heading">Informações da aula</div>
+
+          <div class="fa-lesson-desc-tabs">
+            <span class="fa-lesson-desc-tab">Descrição</span>
+          </div>
+
+          <div class="fa-lesson-description-body" id="faStageLessonDesc">
+            <p>
+              Apresentação oficial do Floraclub: regras de níveis, compras direto da fábrica com até 40% de desconto e
+              acesso à plataforma educacional, descontos nos cursos presenciais e participação através de sorteios de eventos nacional e internacional.
+            </p>
+            <p>
+              Grupo do WhatsApp:
+              <a href="https://wa.me/5511999999999" target="_blank"
+                rel="noopener">https://floractive.com.br/floraclub-grupo-whatsapp/</a>
+            </p>
+            <p>
+              Suporte:
+              <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Curriculum Sidebar (Screenshot 1) -->
+    <aside class="fa-sidebar" id="faCurriculumSidebar" aria-label="Conteúdo do curso">
+      <div class="fa-sidebar__header">
+        <button type="button" class="fa-icon-btn" title="Módulos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+        <div style="display: flex; gap: 4px;">
+          <button type="button" class="fa-icon-btn" id="faCollapseSidebarBtn" title="Recolher barra lateral">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="fa-sidebar__search">
+        <input type="text" id="faSidebarSearchInput" placeholder="Buscar conteúdo" aria-label="Buscar conteúdo" />
+      </div>
+
+      <div class="fa-sidebar__modules-list" id="faSidebarModulesList">
+        <!-- Populated by flora-academia.js -->
+      </div>
+    </aside>
+  </div>
+
+  <script src="./flora-academia.js"></script>
+</body>
+
+</html>
