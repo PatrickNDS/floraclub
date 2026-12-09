@@ -476,7 +476,7 @@ const server = http.createServer((req, res) => {
     return handleApi(req, res, urlPath, reqUrl.searchParams);
   }
 
-  const targetPath = urlPath === "/" ? "/flora-academia.html" : urlPath;
+  const targetPath = urlPath === "/" ? "/index.html" : urlPath;
   const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, "");
   const filePath = path.join(ROOT_DIR, safePath);
 
