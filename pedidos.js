@@ -133,6 +133,9 @@
       if (state.trayConnected) {
         els.trayStatusPill.classList.add("is-connected");
         els.trayStatusText.textContent = "Tray Autenticada";
+      } else if (data.cartReady) {
+        els.trayStatusPill.classList.add("is-connected");
+        els.trayStatusText.textContent = "Checkout Tray Ativo";
       } else {
         els.trayStatusPill.classList.remove("is-connected");
         els.trayStatusText.textContent = "Catálogo Ativo • Configure .env p/ envio";
@@ -250,6 +253,7 @@
       state.cart.push({
         id: product.id,
         trayProductId: product.trayProductId,
+        variantId: product.defaultVariantId || "0",
         nome: product.nome,
         imagem: product.imagem || "",
         quantity: qty
@@ -335,7 +339,7 @@
       }
       CATALOGO_PRODUTOS = data.products;
       if (els.catalogInfo) {
-        els.catalogInfo.textContent = `${CATALOGO_PRODUTOS.length} produtos ativos sincronizados de floractiveshop.com.br`;
+        els.catalogInfo.textContent = `${CATALOGO_PRODUTOS.length} produtos ativos sincronizados de ${data.source || "Tray"}`;
       }
       renderCategories();
       renderProducts();
@@ -354,7 +358,7 @@
 
   async function submitOrderToTray() {
     const formEl = document.getElementById("pdOrderForm");
-    if (formEl && !formEl.reportValidity()) {
+    if (els.trayMode.value === "orders" && formEl && !formEl.reportValidity()) {
       return;
     }
     if (state.cart.length === 0) return;
@@ -377,6 +381,7 @@
         return {
           localId: item.id,
           trayProductId: item.trayProductId,
+          variantId: item.variantId || (product && product.defaultVariantId) || "0",
           name: item.nome,
           quantity: item.quantity,
           unitPrice: product ? getUnitPrice(product) : 0
@@ -446,6 +451,7 @@
 
     if (data.paymentUrl) {
       els.paymentLinkBtn.href = data.paymentUrl;
+      els.paymentLinkBtn.textContent = "Ir para Checkout na Tray ↗";
       els.paymentLinkBtn.style.display = "inline-flex";
     } else {
       els.paymentLinkBtn.style.display = "none";

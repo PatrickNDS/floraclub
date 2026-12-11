@@ -11,7 +11,9 @@ const crypto = require("crypto");
 const zlib = require("zlib");
 
 const ROOT_DIR = __dirname;
-const TOKENS_FILE = path.join(ROOT_DIR, "tray-tokens.json");
+const TOKENS_FILE = process.env.TRAY_TOKENS_FILE
+  ? path.resolve(process.env.TRAY_TOKENS_FILE)
+  : path.join(ROOT_DIR, "tray-tokens.json");
 
 // 1. Carregar .env se existir
 function loadEnvFile() {
@@ -36,6 +38,7 @@ const PORT = Number(process.env.PORT || 8080);
 let trayAuth = {
   storeUrl: (process.env.TRAY_STORE_URL || "https://www.floractiveshop.com.br").replace(/\/$/, ""),
   apiAddress: (process.env.TRAY_API_ADDRESS || "").replace(/\/$/, ""),
+  storeId: process.env.TRAY_STORE_ID || "",
   consumerKey: process.env.TRAY_CONSUMER_KEY || "",
   consumerSecret: process.env.TRAY_CONSUMER_SECRET || "",
   callbackUrl: process.env.TRAY_CALLBACK_URL || `http://127.0.0.1:${PORT}/api/tray/callback`,
@@ -53,11 +56,13 @@ if (fs.existsSync(TOKENS_FILE)) {
 
 function saveTokens() {
   try {
+    fs.mkdirSync(path.dirname(TOKENS_FILE), { recursive: true });
     fs.writeFileSync(
       TOKENS_FILE,
       JSON.stringify(
         {
           apiAddress: trayAuth.apiAddress,
+          storeId: trayAuth.storeId,
           accessToken: trayAuth.accessToken,
           refreshToken: trayAuth.refreshToken,
           expiresAt: trayAuth.expiresAt
@@ -67,6 +72,15 @@ function saveTokens() {
       )
     );
   } catch (_) {}
+}
+
+function parseTrayExpiration(str) {
+  if (typeof str === "string" && /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}/.test(str.trim())) {
+    const iso = str.trim().replace(/\s+/, "T") + "-03:00";
+    const ts = Date.parse(iso);
+    if (!Number.isNaN(ts)) return ts;
+  }
+  return Date.now() + 2.8 * 60 * 60 * 1000;
 }
 
 // 2. Utilitários HTTP/JSON
@@ -193,7 +207,8 @@ async function ensureValidAccessToken() {
     );
     trayAuth.accessToken = refreshed.access_token;
     trayAuth.refreshToken = refreshed.refresh_token || trayAuth.refreshToken;
-    trayAuth.expiresAt = Date.now() + 2.8 * 60 * 60 * 1000;
+    trayAuth.storeId = refreshed.store_id ? String(refreshed.store_id) : trayAuth.storeId;
+    trayAuth.expiresAt = parseTrayExpiration(refreshed.date_expiration_access_token);
     saveTokens();
   }
   return trayAuth.accessToken;
@@ -304,6 +319,7 @@ async function fetchPublicFloractiveCatalog() {
         imagem: imageUrl,
         urlLoja: p.url ? (p.url.https || p.url.http || "") : "",
         hasVariation: p.has_variation === "1",
+        defaultVariantId: Array.isArray(p.Variant) && p.Variant[0] ? String(p.Variant[0].id) : "0",
         disponivel,
         precoVarejo: retailPrice,
         precoClub: retailPrice > 0 ? Number((retailPrice * 0.6).toFixed(2)) : 0
@@ -321,6 +337,9 @@ async function handleApi(req, res, urlPath, searchParams) {
   // Status da integração
   if (req.method === "GET" && urlPath === "/api/tray/status") {
     return sendJson(res, 200, {
+      cartReady: true,
+      storeUrl: trayAuth.storeUrl,
+      storeId: trayAuth.storeId || null,
       configured: Boolean(trayAuth.consumerKey && trayAuth.consumerSecret && trayAuth.apiAddress),
       hasAccessToken: Boolean(trayAuth.accessToken),
       apiAddress: trayAuth.apiAddress || null
@@ -353,9 +372,10 @@ async function handleApi(req, res, urlPath, searchParams) {
         code
       });
       trayAuth.apiAddress = (tokenRes.api_host || apiAddress).replace(/\/$/, "");
+      trayAuth.storeId = tokenRes.store_id ? String(tokenRes.store_id) : trayAuth.storeId;
       trayAuth.accessToken = tokenRes.access_token;
       trayAuth.refreshToken = tokenRes.refresh_token;
-      trayAuth.expiresAt = Date.now() + 2.8 * 60 * 60 * 1000;
+      trayAuth.expiresAt = parseTrayExpiration(tokenRes.date_expiration_access_token);
       saveTokens();
 
       res.writeHead(302, { Location: "/pedidos.html?tray=connected" });
@@ -372,9 +392,13 @@ async function handleApi(req, res, urlPath, searchParams) {
         catalogCache.updatedAt = 0;
       }
       const products = await fetchPublicFloractiveCatalog();
+      let sourceHost = "floractiveshop.com.br";
+      try {
+        sourceHost = new URL(trayAuth.storeUrl).hostname;
+      } catch (_) {}
       const payload = Buffer.from(
         JSON.stringify({
-          source: "floractiveshop.com.br",
+          source: sourceHost,
           total: products.length,
           products
         }),
@@ -390,36 +414,46 @@ async function handleApi(req, res, urlPath, searchParams) {
   if (req.method === "POST" && urlPath === "/api/tray/gerar-pedido") {
     try {
       const body = await readRequestBody(req);
-      const token = await ensureValidAccessToken();
       const items = Array.isArray(body.items) ? body.items : [];
       if (items.length === 0) {
         return sendJson(res, 400, { error: "Nenhum item informado no pedido." });
       }
 
       if (body.mode === "cart") {
+        const cartApiBase = (trayAuth.apiAddress || `${trayAuth.storeUrl}/web_api`).replace(/\/$/, "");
         const sessionId = crypto.randomBytes(12).toString("hex");
+        let cartUrl = "";
         for (const item of items) {
-          await requestTray(
+          const cartRes = await requestTray(
             "POST",
-            `${trayAuth.apiAddress}/cart?access_token=${encodeURIComponent(token)}`,
+            `${cartApiBase}/cart/`,
             {
               Cart: {
                 session_id: sessionId,
                 product_id: String(item.trayProductId),
+                variant_id: String(item.variantId || "0"),
                 quantity: String(item.quantity)
               }
             }
           );
+          if (cartRes && cartRes.cart_url) {
+            cartUrl = String(cartRes.cart_url);
+          }
         }
+        const checkoutUrl = cartUrl
+          ? cartUrl.replace(/^http:\/\//i, "https://")
+          : `${trayAuth.storeUrl}/checkout/cart?session_id=${sessionId}`;
         return sendJson(res, 200, {
           orderId: "CART-" + sessionId.slice(0, 8).toUpperCase(),
           status: "CARRINHO CRIADO NA TRAY",
-          paymentUrl: `${trayAuth.storeUrl}/cart?session_id=${sessionId}`,
-          message: "Itens enviados ao carrinho da Tray. Redirecione o cliente para finalizar o pagamento e emitir a NF-e."
+          sessionId,
+          paymentUrl: checkoutUrl,
+          message: "Itens enviados ao carrinho oficial da Tray. Clique em 'Abrir Pagamento Tray' para concluir o checkout."
         });
       }
 
-      // Modo padrão: POST /orders
+      // Modo padrão: POST /orders (requer OAuth autenticado)
+      const token = await ensureValidAccessToken();
       const customerId = await findOrCreateTrayCustomer(body.customer || {}, token);
       const partialTotal = items.reduce((acc, i) => acc + Number(i.unitPrice) * Number(i.quantity), 0);
       const shipmentVal = partialTotal >= 350 ? 0 : 24.9;
@@ -435,12 +469,18 @@ async function handleApi(req, res, urlPath, searchParams) {
           partial_total: partialTotal.toFixed(2),
           total: total.toFixed(2),
           store_note: "Pedido gerado pela Plataforma Floractive Club",
-          products_sold: items.map((i) => ({
-            product_id: String(i.trayProductId),
-            quantity: String(i.quantity),
-            price: Number(i.unitPrice).toFixed(2),
-            name: i.name
-          }))
+          products_sold: items.map((i) => {
+            const sold = {
+              product_id: String(i.trayProductId),
+              quantity: String(i.quantity),
+              price: Number(i.unitPrice).toFixed(2),
+              name: i.name
+            };
+            if (i.variantId && String(i.variantId) !== "0") {
+              sold.variant_id = String(i.variantId);
+            }
+            return sold;
+          })
         }
       };
 
