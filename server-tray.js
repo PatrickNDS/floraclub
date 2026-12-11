@@ -629,7 +629,7 @@ const server = http.createServer((req, res) => {
     const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
     const lastModified = stats.mtime.toUTCString();
     const cacheControl =
-      ext === ".html"
+      ext === ".html" || ext === ".css" || ext === ".js"
         ? "public, max-age=0, must-revalidate"
         : "public, max-age=86400, stale-while-revalidate=604800";
 
