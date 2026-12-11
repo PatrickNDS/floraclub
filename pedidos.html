@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedidos Floractive Club • Catálogo Oficial &amp; Tray NF-e</title>
-  <meta name="description" content="Catálogo oficial Floractive Shop integrado à plataforma de pedidos do Floractive Club com envio para Tray, pagamento e emissão de NF-e." />
+  <title>Pedidos Floractive Club • Catálogo Oficial Floractive Shop</title>
+  <meta name="description" content="Monte seu pedido com condições exclusivas do Floractive Club e finalize no checkout oficial da Floractive Shop." />
+  <link rel="icon" type="image/png" href="./logo-floraclub-dark.png" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./variables.css" />
   <link rel="stylesheet" href="./pedidos.css" />
 </head>
 <body>
   <header class="pd-topbar">
     <div class="pd-topbar__left">
-      <a href="./index.html" title="Floractive Club">
-        <img src="./logo-floraclub-brown.png" alt="Floractive Club" class="pd-logo" />
+      <a href="./index.html" title="Voltar ao Floractive Club">
+        <img src="./logo-floraclub-brown.png" alt="Floractive Club" class="pd-logo" decoding="async" />
       </a>
       <nav class="pd-nav-links" aria-label="Navegação principal">
         <a href="./index.html">Floractive Club</a>
@@ -23,11 +25,11 @@
     </div>
 
     <div class="pd-topbar__right">
-      <div class="pd-status-pill" id="pdTrayStatusPill" title="Status da API Tray">
+      <div class="pd-status-pill" id="pdTrayStatusPill" title="Status do Checkout Oficial">
         <span class="pd-status-dot"></span>
-        <span id="pdTrayStatusText">Verificando Tray...</span>
+        <span id="pdTrayStatusText">Verificando loja...</span>
       </div>
-      <button type="button" class="pd-bag-trigger" id="pdOpenBagBtn">
+      <button type="button" class="pd-bag-trigger" id="pdOpenBagBtn" aria-label="Abrir sacola">
         <span>Sacola</span>
         <span class="pd-bag-badge" id="pdBagBadge">0</span>
       </button>
@@ -37,15 +39,15 @@
   <main class="pd-container">
     <section class="pd-hero">
       <div>
-        <p class="pd-hero__eyebrow">Catálogo Sincronizado • Floractive Shop → Tray</p>
-        <h1 class="pd-hero__title">Selecione seus produtos e gere o pedido.</h1>
+        <p class="pd-hero__eyebrow">Floractive Club • Direto da Fábrica</p>
+        <h1 class="pd-hero__title">Monte seu pedido e finalize no checkout oficial.</h1>
         <p class="pd-hero__subtitle">
-          Produtos importados diretamente da loja oficial Floractive Shop com IDs reais da Tray para gerar o pagamento e emitir a Nota Fiscal (NF-e).
+          Condições exclusivas para membros Club, pagamento seguro via Pix, Cartão ou Boleto e emissão automática de NF-e na Floractive Shop.
         </p>
       </div>
       <div class="pd-hero__meta">
         <button type="button" class="pd-btn-outline pd-btn-sm" id="pdSyncTrayBtn">
-          Atualizar catálogo da loja
+          Atualizar catálogo
         </button>
         <span class="pd-count-label" id="pdCatalogInfo">Carregando catálogo oficial...</span>
       </div>
@@ -53,15 +55,35 @@
 
     <div class="pd-cadastro-bar" id="pdCadastroBanner" style="display: none;">
       <span id="pdCadastroBannerText"></span>
-      <button type="button" class="pd-btn-outline pd-btn-sm" id="pdClearCadastroBtn">Limpar cadastro salvo</button>
+      <button type="button" class="pd-btn-outline pd-btn-sm" id="pdClearCadastroBtn">Ocultar aviso</button>
     </div>
 
-    <section class="pd-toolbar">
+    <section class="pd-toolbar" aria-label="Busca e filtros">
       <div class="pd-search-wrap">
-        <input type="search" id="pdSearchInput" class="pd-search-input" placeholder="Buscar produto, linha ou tratamento..." />
+        <span class="pd-search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="pdSearchInput"
+          class="pd-search-input"
+          placeholder="Buscar produto, linha ou tratamento..."
+          autocomplete="off"
+        />
+        <button type="button" id="pdSearchClearBtn" class="pd-search-clear" aria-label="Limpar busca" hidden>&times;</button>
       </div>
+
       <div class="pd-toolbar__right">
         <span class="pd-count-label" id="pdFilterCount"></span>
+        <select id="pdSortSelect" class="pd-sort-select" aria-label="Ordenar produtos">
+          <option value="default">Disponíveis primeiro</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+          <option value="name-asc">Nome (A–Z)</option>
+        </select>
         <div class="pd-price-toggle" role="group" aria-label="Tabela de preços">
           <button type="button" class="is-active" data-price-mode="club">Club (40% OFF)</button>
           <button type="button" data-price-mode="varejo">Varejo</button>
@@ -73,102 +95,83 @@
       <button type="button" class="pd-cat-pill is-active" data-category="Todos">Todos</button>
     </nav>
 
-    <section class="pd-product-grid" id="pdProductGrid"></section>
+    <section class="pd-product-grid" id="pdProductGrid" aria-live="polite"></section>
   </main>
+
+  <!-- Floating Bottom Bag Bar -->
+  <div class="pd-floating-bag" id="pdFloatingBag" aria-live="polite" hidden>
+    <div class="pd-floating-bag__inner">
+      <div class="pd-floating-bag__info">
+        <span class="pd-floating-bag__count" id="pdFloatCount">0 itens</span>
+        <span class="pd-floating-bag__total" id="pdFloatTotal">R$ 0,00</span>
+        <span class="pd-savings-pill" id="pdFloatSavings" hidden>Você economiza R$ 0,00</span>
+      </div>
+      <button type="button" class="pd-btn-primary pd-floating-bag__cta" id="pdFloatOpenBtn">
+        Ver sacola →
+      </button>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Feedback -->
+  <div class="pd-toast" id="pdToast" role="status" aria-live="polite"></div>
 
   <!-- Backdrop & Slide-over Checkout Drawer -->
   <div class="pd-drawer-backdrop" id="pdDrawerBackdrop"></div>
-  <aside class="pd-drawer" id="pdCheckoutDrawer" aria-label="Sacola e Envio para Tray">
+  <aside class="pd-drawer" id="pdCheckoutDrawer" aria-label="Sua Sacola" role="dialog" aria-modal="true">
     <div class="pd-drawer__header">
       <div>
-        <h2 class="pd-drawer__title">Finalizar Pedido</h2>
-        <span style="font-size: 12px; color: var(--pd-muted);" id="pdDrawerSubtitle">0 itens selecionados</span>
+        <h2 class="pd-drawer__title">Sua Sacola</h2>
+        <span class="pd-drawer__subtitle" id="pdDrawerSubtitle">0 itens selecionados</span>
       </div>
       <button type="button" class="pd-drawer__close" id="pdCloseBagBtn" aria-label="Fechar sacola">&times;</button>
     </div>
 
     <div class="pd-drawer__body">
-      <!-- 1. Itens -->
-      <div>
-        <p class="pd-section-label">01 · Itens do Pedido</p>
-        <div id="pdCartContainer">
-          <p style="font-size: 13px; color: var(--pd-muted);">Sua sacola está vazia.</p>
+      <!-- Barra de Frete Grátis + Economia Club -->
+      <div class="pd-shipping-bar" id="pdShippingProgress">
+        <div class="pd-shipping-bar__top">
+          <span id="pdShippingText">Faltam <strong>R$ 350,00</strong> para frete grátis estimado</span>
+          <span class="pd-savings-pill" id="pdSavingsBanner" hidden>Economia Club: R$ 0,00</span>
+        </div>
+        <div class="pd-shipping-track">
+          <div class="pd-shipping-fill" id="pdShippingFill" style="width: 0%;"></div>
         </div>
       </div>
 
-      <!-- 2. Dados Fiscais -->
+      <!-- 01. Itens -->
       <div>
-        <p class="pd-section-label">02 · Dados do Cliente &amp; NF-e</p>
-        <form id="pdOrderForm" class="pd-form-grid">
-          <div class="pd-field is-full">
-            <label for="pdNome">Nome completo / Razão Social *</label>
-            <input type="text" id="pdNome" class="pd-input" placeholder="Ex.: Juliana Costa" required />
-          </div>
-          <div class="pd-field">
-            <label for="pdDocumento">CPF ou CNPJ *</label>
-            <input type="text" id="pdDocumento" class="pd-input" placeholder="000.000.000-00" required />
-          </div>
-          <div class="pd-field">
-            <label for="pdWhatsapp">WhatsApp *</label>
-            <input type="tel" id="pdWhatsapp" class="pd-input" placeholder="(11) 99999-9999" required />
-          </div>
-          <div class="pd-field is-full">
-            <label for="pdEmail">E-mail para NF-e *</label>
-            <input type="email" id="pdEmail" class="pd-input" placeholder="voce@salao.com.br" required />
-          </div>
-          <div class="pd-field">
-            <label for="pdCep">CEP *</label>
-            <input type="text" id="pdCep" class="pd-input" placeholder="00000-000" required />
-          </div>
-          <div class="pd-field">
-            <label for="pdCidadeUf">Cidade / UF *</label>
-            <input type="text" id="pdCidadeUf" class="pd-input" placeholder="São Paulo / SP" required />
-          </div>
-          <div class="pd-field is-full">
-            <label for="pdEndereco">Endereço completo (Rua, Nº, Bairro) *</label>
-            <input type="text" id="pdEndereco" class="pd-input" placeholder="Av. Paulista, 1000 - Bela Vista" required />
-          </div>
-        </form>
-      </div>
-
-      <!-- 3. Pagamento e Integração Tray -->
-      <div>
-        <p class="pd-section-label">03 · Pagamento &amp; Envio para Tray</p>
-        <div class="pd-form-grid">
-          <div class="pd-field is-full">
-            <label for="pdPaymentMethod">Forma de Pagamento</label>
-            <select id="pdPaymentMethod" class="pd-select">
-              <option value="pix">Pix (Aprovação imediata → NF-e automática)</option>
-              <option value="cartao">Cartão de Crédito</option>
-              <option value="boleto">Boleto Bancário</option>
-            </select>
-          </div>
-          <div class="pd-field is-full">
-            <label for="pdTrayMode">Fluxo na Tray</label>
-            <select id="pdTrayMode" class="pd-select">
-              <option value="cart">Enviar Carrinho (POST /cart) → Checkout Oficial Tray</option>
-              <option value="orders">Criar Pedido via API (POST /orders) + Link Pagamento</option>
-            </select>
-          </div>
+        <div class="pd-section-header">
+          <p class="pd-section-label">01 · Itens selecionados</p>
+          <button type="button" class="pd-link-btn" id="pdClearCartBtn" hidden>Limpar sacola</button>
         </div>
+        <div id="pdCartContainer"></div>
       </div>
 
-      <!-- 4. Retorno da Tray -->
-      <div class="pd-result" id="pdResultBox">
-        <span class="pd-result__badge" id="pdResultBadge">Pedido enviado</span>
-        <h3 style="font-size: 16px; font-weight: 400; margin-bottom: 4px;" id="pdResultTitle">Pedido #—</h3>
-        <p style="font-size: 12px; color: var(--pd-espresso); margin-bottom: 10px;" id="pdResultDesc"></p>
+      <!-- 02. Segurança & Checkout -->
+      <div class="pd-trust-box" id="pdCheckoutInfo">
+        <div class="pd-trust-box__title">Checkout oficial Floractive Shop</div>
+        <p class="pd-trust-box__desc">
+          Ao continuar, seus itens são enviados para o ambiente seguro da nossa loja oficial. Lá você informa seu CEP, escolhe o frete, paga via Pix, Cartão ou Boleto e recebe sua NF-e automaticamente.
+        </p>
+      </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <!-- 03. Retorno Sucesso / Erro -->
+      <div class="pd-result" id="pdResultBox" hidden>
+        <span class="pd-result__badge" id="pdResultBadge">Checkout Pronto</span>
+        <h3 class="pd-result__title" id="pdResultTitle">Sacola enviada para a Floractive Shop</h3>
+        <p class="pd-result__desc" id="pdResultDesc"></p>
+
+        <div class="pd-result__actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="pd-btn-primary pd-btn-sm" id="pdPaymentLinkBtn" style="display: none;">
-            Abrir Pagamento Tray ↗
+            Ir para Checkout Oficial ↗
           </a>
-          <button type="button" class="pd-btn-outline pd-btn-sm" id="pdCheckNfeBtn">
-            Consultar NF-e
+          <button type="button" class="pd-btn-outline pd-btn-sm" id="pdContinueShoppingBtn">
+            Continuar comprando
+          </button>
+          <button type="button" class="pd-btn-outline pd-btn-sm" id="pdClearAfterCheckoutBtn" style="display: none;">
+            Limpar sacola
           </button>
         </div>
-
-        <pre class="pd-result__pre" id="pdResultPre"></pre>
       </div>
     </div>
 
@@ -178,21 +181,21 @@
           <span>Subtotal</span>
           <span id="pdSubtotal">R$ 0,00</span>
         </div>
-        <div class="pd-total-row">
-          <span>Frete estimado</span>
-          <span id="pdFrete">R$ 0,00</span>
+        <div class="pd-total-row pd-total-row--savings" id="pdSavingsRow" hidden>
+          <span>Desconto Floractive Club</span>
+          <span id="pdSavingsTotal">- R$ 0,00</span>
         </div>
         <div class="pd-total-row is-grand">
-          <span>Total</span>
+          <span>Total estimado</span>
           <span id="pdTotal">R$ 0,00</span>
         </div>
       </div>
-      <button type="button" class="pd-btn-primary" id="pdSubmitOrderBtn" style="width: 100%;" disabled>
-        Gerar Pedido &amp; Enviar para Tray
+      <button type="button" class="pd-btn-primary pd-submit-btn" id="pdSubmitOrderBtn" disabled>
+        Finalizar no Checkout Oficial →
       </button>
     </div>
   </aside>
 
-  <script src="./pedidos.js"></script>
+  <script defer src="./pedidos.js"></script>
 </body>
 </html>
