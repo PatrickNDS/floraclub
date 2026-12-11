@@ -346,24 +346,69 @@ async function handleApi(req, res, urlPath, searchParams) {
     });
   }
 
+  const normalizeTrayUrl = (raw, fallback = "") => {
+    const val = String(raw || fallback || "").trim().replace(/\/+$/, "");
+    if (!val) return "";
+    return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+  };
+
   // Etapa 1 OAuth: Redireciona lojista para autorizar o App na Tray
   if (req.method === "GET" && urlPath === "/api/tray/auth") {
     if (!trayAuth.consumerKey) {
       return sendJson(res, 400, { error: "Defina TRAY_CONSUMER_KEY no .env antes de autenticar." });
     }
-    const authUrl = `${trayAuth.storeUrl}/auth.php?response_type=code&consumer_key=${encodeURIComponent(
+    const storeBase = normalizeTrayUrl(searchParams.get("url"), trayAuth.storeUrl);
+    const authUrl = `${storeBase}/auth.php?response_type=code&consumer_key=${encodeURIComponent(
       trayAuth.consumerKey
     )}&callback=${encodeURIComponent(trayAuth.callbackUrl)}`;
     res.writeHead(302, { Location: authUrl });
     return res.end();
   }
 
-  // Etapa 2 e 3 OAuth: Callback da Tray com code + api_address
+  // Etapa 2 e 3 OAuth: Entrada via Meus Aplicativos (sem code) OU retorno com code + api_address
   if (req.method === "GET" && urlPath === "/api/tray/callback") {
     const code = searchParams.get("code");
-    const apiAddress = (searchParams.get("api_address") || trayAuth.apiAddress || "").replace(/\/$/, "");
-    if (!code || !apiAddress) {
-      return sendJson(res, 400, { error: "Parâmetros code ou api_address ausentes no callback." });
+    if (!code) {
+      if (!trayAuth.consumerKey) {
+        return sendJson(res, 400, { error: "Defina TRAY_CONSUMER_KEY no Ambiente antes de autenticar." });
+      }
+      const storeBase = normalizeTrayUrl(searchParams.get("url"), trayAuth.storeUrl);
+      const authUrl = `${storeBase}/auth.php?response_type=code&consumer_key=${encodeURIComponent(
+        trayAuth.consumerKey
+      )}&callback=${encodeURIComponent(trayAuth.callbackUrl)}`;
+      const safeHref = authUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      const html = `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Conectar Floractive Club à Tray</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#f8f5f1; color:#2b1c14; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:24px; }
+    .box { max-width:440px; background:#fff; border:1px solid #e3d6ca; border-radius:12px; padding:28px; text-align:center; }
+    a.btn { display:inline-block; margin-top:16px; padding:12px 20px; border-radius:999px; background:#4B3122; color:#EAD8CA; text-decoration:none; font-weight:600; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin:0 0 8px;font-size:18px;">Autorizar integração Floractive Club</h2>
+    <p style="margin:0;font-size:14px;color:#5c4a3f;">Redirecionando para a autorização oficial na Tray...</p>
+    <a class="btn" target="_top" href="${safeHref}">Autorizar aplicativo na Tray →</a>
+  </div>
+  <script>
+    try { (window.top || window).location.href = ${JSON.stringify(authUrl)}; } catch (_) { window.location.href = ${JSON.stringify(authUrl)}; }
+  </script>
+</body>
+</html>`;
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      return res.end(html);
+    }
+
+    const apiAddress = normalizeTrayUrl(
+      searchParams.get("api_address"),
+      trayAuth.apiAddress || `${trayAuth.storeUrl}/web_api`
+    );
+    if (!apiAddress) {
+      return sendJson(res, 400, { error: "Parâmetro api_address ausente no callback." });
     }
     try {
       const tokenRes = await requestTray("POST", `${apiAddress}/auth`, {
@@ -371,8 +416,10 @@ async function handleApi(req, res, urlPath, searchParams) {
         consumer_secret: trayAuth.consumerSecret,
         code
       });
-      trayAuth.apiAddress = (tokenRes.api_host || apiAddress).replace(/\/$/, "");
-      trayAuth.storeId = tokenRes.store_id ? String(tokenRes.store_id) : trayAuth.storeId;
+      trayAuth.apiAddress = normalizeTrayUrl(tokenRes.api_host, apiAddress);
+      trayAuth.storeId = tokenRes.store_id
+        ? String(tokenRes.store_id)
+        : searchParams.get("store") || trayAuth.storeId;
       trayAuth.accessToken = tokenRes.access_token;
       trayAuth.refreshToken = tokenRes.refresh_token;
       trayAuth.expiresAt = parseTrayExpiration(tokenRes.date_expiration_access_token);
