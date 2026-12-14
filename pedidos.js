@@ -9,6 +9,7 @@
   const STORAGE_KEY_MEMBER = "floraclub_member_session";
   const STORAGE_KEY_CART = "floraclub_pedido_cart";
   const FREE_SHIPPING_THRESHOLD = 350;
+  const CLUB_COUPON_CODE = "CLUB40";
 
   let CATALOGO_PRODUTOS = [];
   let toastTimer = null;
@@ -53,6 +54,9 @@
     savingsRow: document.getElementById("pdSavingsRow"),
     savingsTotal: document.getElementById("pdSavingsTotal"),
     total: document.getElementById("pdTotal"),
+    couponBox: document.getElementById("pdCouponBox"),
+    copyCouponBtn: document.getElementById("pdCopyCouponBtn"),
+    copyCouponResultBtn: document.getElementById("pdCopyCouponResultBtn"),
     submitOrderBtn: document.getElementById("pdSubmitOrderBtn"),
     resultBox: document.getElementById("pdResultBox"),
     resultBadge: document.getElementById("pdResultBadge"),
@@ -104,6 +108,43 @@
     toastTimer = setTimeout(() => {
       els.toast.classList.remove("is-visible");
     }, 2200);
+  }
+
+  function copyClubCoupon(triggerBtn) {
+    const finish = () => {
+      showToast(`Cupom ${CLUB_COUPON_CODE} copiado! Cole no checkout da Floractive Shop.`);
+      if (triggerBtn) {
+        const prev = triggerBtn.textContent;
+        triggerBtn.textContent = "Copiado ✓";
+        setTimeout(() => {
+          triggerBtn.textContent = prev;
+        }, 1800);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CLUB_COUPON_CODE).then(finish).catch(() => {
+        fallbackCopy(CLUB_COUPON_CODE);
+        finish();
+      });
+    } else {
+      fallbackCopy(CLUB_COUPON_CODE);
+      finish();
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (_) {}
   }
 
   function openDrawer() {
@@ -390,6 +431,7 @@
     let retailTotalVal = 0;
 
     if (state.cart.length === 0) {
+      if (els.couponBox) els.couponBox.hidden = state.priceMode !== "club";
       els.cartContainer.innerHTML = `
         <div class="pd-cart-empty">
           Sua sacola está vazia. Escolha os produtos no catálogo para montar seu pedido.
@@ -459,6 +501,10 @@
       els.shippingText.innerHTML = `Faltam <strong>${formatBRL(remaining)}</strong> para frete grátis estimado`;
     }
 
+    if (els.couponBox) {
+      els.couponBox.hidden = state.priceMode !== "club";
+    }
+
     if (savingsVal > 0.01) {
       els.savingsRow.hidden = false;
       els.savingsTotal.textContent = `- ${formatBRL(savingsVal)}`;
@@ -499,6 +545,12 @@
         throw new Error(data.error || "Falha ao carregar catálogo.");
       }
       CATALOGO_PRODUTOS = data.products;
+      const validIds = new Set(CATALOGO_PRODUTOS.map((p) => p.id));
+      const cleanCart = state.cart.filter((item) => validIds.has(item.id));
+      if (cleanCart.length !== state.cart.length) {
+        state.cart = cleanCart;
+        saveCart();
+      }
       state.loading = false;
       if (els.catalogInfo) {
         els.catalogInfo.textContent = `${CATALOGO_PRODUTOS.length} produtos disponíveis`;
@@ -561,9 +613,14 @@
       els.resultBadge.textContent = "Checkout Pronto";
       els.resultTitle.textContent = "Sua sacola foi enviada para a Floractive Shop";
       els.resultDesc.textContent =
-        "Conclua o frete, pagamento (Pix, Cartão ou Boleto) e emissão da NF-e na aba oficial que abrimos para você.";
+        state.priceMode === "club"
+          ? `Na tela do checkout da Floractive Shop, aplique o cupom ${CLUB_COUPON_CODE} para ativar os 40% OFF de membro.`
+          : "Conclua o frete, pagamento (Pix, Cartão ou Boleto) e emissão da NF-e na aba oficial que abrimos para você.";
       els.paymentLinkBtn.href = data.paymentUrl;
       els.paymentLinkBtn.style.display = "inline-flex";
+      if (els.copyCouponResultBtn) {
+        els.copyCouponResultBtn.style.display = state.priceMode === "club" ? "inline-flex" : "none";
+      }
       els.clearAfterCheckoutBtn.style.display = "inline-flex";
 
       // Abre o checkout oficial automaticamente em nova aba (mantendo botão caso navegador bloqueie pop-up)
@@ -575,6 +632,7 @@
       els.resultTitle.textContent = "Não foi possível conectar ao checkout";
       els.resultDesc.textContent = `${err.message || "Tente novamente em instantes."}`;
       els.paymentLinkBtn.style.display = "none";
+      if (els.copyCouponResultBtn) els.copyCouponResultBtn.style.display = "none";
       els.clearAfterCheckoutBtn.style.display = "none";
     } finally {
       els.submitOrderBtn.disabled = state.cart.length === 0;
@@ -678,6 +736,13 @@
       } catch (_) {}
       window.location.href = "./flora-academia.html";
     });
+  }
+
+  if (els.copyCouponBtn) {
+    els.copyCouponBtn.addEventListener("click", () => copyClubCoupon(els.copyCouponBtn));
+  }
+  if (els.copyCouponResultBtn) {
+    els.copyCouponResultBtn.addEventListener("click", () => copyClubCoupon(els.copyCouponResultBtn));
   }
 
   els.submitOrderBtn.addEventListener("click", submitOrderToTray);

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./variables.css" />
-  <link rel="stylesheet" href="./pedidos.css?v=20261211" />
+  <link rel="stylesheet" href="./pedidos.css?v=20261214b" />
   <script>
     (function () {
       try {
@@ -162,7 +162,19 @@
         <div id="pdCartContainer"></div>
       </div>
 
-      <!-- 02. Segurança & Checkout -->
+      <!-- 02. Cupom exclusivo Club -->
+      <div class="pd-coupon-box" id="pdCouponBox">
+        <div class="pd-coupon-box__eyebrow">Cupom exclusivo Floractive Club</div>
+        <div class="pd-coupon-box__row">
+          <code class="pd-coupon-code" id="pdCouponCode">CLUB40</code>
+          <button type="button" class="pd-btn-primary pd-btn-sm" id="pdCopyCouponBtn">Copiar cupom</button>
+        </div>
+        <p class="pd-coupon-box__desc">
+          Use o código <strong>CLUB40</strong> no checkout da Floractive Shop para ativar 40% OFF. Válido exclusivamente para membros aprovados no Club.
+        </p>
+      </div>
+
+      <!-- 03. Segurança & Checkout -->
       <div class="pd-trust-box" id="pdCheckoutInfo">
         <div class="pd-trust-box__title">Checkout oficial Floractive Shop</div>
         <p class="pd-trust-box__desc">
@@ -180,6 +192,9 @@
           <a href="#" target="_blank" rel="noopener noreferrer" class="pd-btn-primary pd-btn-sm" id="pdPaymentLinkBtn" style="display: none;">
             Ir para Checkout Oficial ↗
           </a>
+          <button type="button" class="pd-btn-outline pd-btn-sm" id="pdCopyCouponResultBtn" style="display: none;">
+            Copiar CLUB40
+          </button>
           <button type="button" class="pd-btn-outline pd-btn-sm" id="pdContinueShoppingBtn">
             Continuar comprando
           </button>
@@ -211,6 +226,6 @@
     </div>
   </aside>
 
-  <script defer src="./pedidos.js?v=20261214"></script>
+  <script defer src="./pedidos.js?v=20261214b"></script>
 </body>
 </html>
