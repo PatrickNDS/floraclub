@@ -278,45 +278,7 @@ async function ensureValidAccessToken(forceRefresh = false) {
   return trayAuth.accessToken;
 }
 
-// 3. Buscar ou criar cliente na Tray pelo CPF/CNPJ ou E-mail
-async function findOrCreateTrayCustomer(customer, token) {
-  const docClean = (customer.cpfCnpj || "").replace(/\D/g, "");
-  const queryParam = docClean.length > 11 ? `cnpj=${docClean}` : `cpf=${docClean}`;
-
-  try {
-    const search = await requestTray(
-      "GET",
-      `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}&${queryParam}`
-    );
-    if (search && Array.isArray(search.Customers) && search.Customers.length > 0) {
-      return search.Customers[0].Customer.id;
-    }
-  } catch (_) {}
-
-  const [city = "", state = ""] = (customer.cityState || "").split("/").map((s) => s.trim());
-  const customerPayload = {
-    Customer: {
-      name: customer.name,
-      cpf: docClean.length <= 11 ? docClean : "",
-      cnpj: docClean.length > 11 ? docClean : "",
-      email: customer.email,
-      cellphone: (customer.phone || "").replace(/\D/g, ""),
-      address: customer.address,
-      zip_code: (customer.zipCode || "").replace(/\D/g, ""),
-      city,
-      state
-    }
-  };
-
-  const created = await requestTray(
-    "POST",
-    `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}`,
-    customerPayload
-  );
-  return created.id || (created.Customer && created.Customer.id);
-}
-
-// Cache do catálogo público da Floractive Shop
+// 3. Cache do catálogo público da Floractive Shop
 let catalogCache = {
   updatedAt: 0,
   products: []
@@ -521,7 +483,7 @@ async function handleApi(req, res, urlPath, searchParams) {
     }
   }
 
-  // Gerar Pedido na Tray (POST /orders ou POST /cart)
+  // Gerar Carrinho Oficial na Tray (POST /carts)
   if (req.method === "POST" && urlPath === "/api/tray/gerar-pedido") {
     try {
       const body = await readRequestBody(req);
@@ -530,126 +492,35 @@ async function handleApi(req, res, urlPath, searchParams) {
         return sendJson(res, 400, { error: "Nenhum item informado no pedido." });
       }
 
-      if (body.mode === "cart") {
-        const cartApiBase = (trayAuth.apiAddress || `${trayAuth.storeUrl}/web_api`).replace(/\/$/, "");
-        const sessionId = crypto.randomBytes(12).toString("hex");
-        let cartUrl = "";
-        for (const item of items) {
-          const cartRes = await requestTray(
-            "POST",
-            `${cartApiBase}/cart/`,
-            {
-              Cart: {
-                session_id: sessionId,
-                product_id: String(item.trayProductId),
-                variant_id: String(item.variantId || "0"),
-                quantity: String(item.quantity)
-              }
+      const cartApiBase = (trayAuth.apiAddress || `${trayAuth.storeUrl}/web_api`).replace(/\/$/, "");
+      const sessionId = crypto.randomBytes(12).toString("hex");
+      let cartUrl = "";
+      for (const item of items) {
+        const cartRes = await requestTray(
+          "POST",
+          `${cartApiBase}/carts`,
+          {
+            Cart: {
+              session_id: sessionId,
+              product_id: String(item.trayProductId),
+              variant_id: String(item.variantId || "0"),
+              quantity: String(item.quantity)
             }
-          );
-          if (cartRes && cartRes.cart_url) {
-            cartUrl = String(cartRes.cart_url);
           }
+        );
+        if (cartRes && cartRes.cart_url) {
+          cartUrl = String(cartRes.cart_url);
         }
-        const checkoutUrl = cartUrl
-          ? cartUrl.replace(/^http:\/\//i, "https://")
-          : `${trayAuth.storeUrl}/checkout/cart?session_id=${sessionId}`;
-        return sendJson(res, 200, {
-          orderId: "CART-" + sessionId.slice(0, 8).toUpperCase(),
-          status: "CARRINHO CRIADO NA TRAY",
-          sessionId,
-          paymentUrl: checkoutUrl,
-          message: "Itens enviados ao carrinho oficial da Tray. Clique em 'Abrir Pagamento Tray' para concluir o checkout."
-        });
       }
-
-      // Modo padrão: POST /orders (requer OAuth autenticado)
-      const token = await ensureValidAccessToken();
-      const customerId = await findOrCreateTrayCustomer(body.customer || {}, token);
-      const partialTotal = items.reduce((acc, i) => acc + Number(i.unitPrice) * Number(i.quantity), 0);
-      const shipmentVal = partialTotal >= 350 ? 0 : 24.9;
-      const total = partialTotal + shipmentVal;
-
-      const orderPayload = {
-        Order: {
-          customer_id: String(customerId),
-          status: "1",
-          payment_method_id: body.paymentMethod === "cartao" ? "3" : body.paymentMethod === "boleto" ? "2" : "1",
-          shipment: "Correios / Transportadora",
-          shipment_value: shipmentVal.toFixed(2),
-          partial_total: partialTotal.toFixed(2),
-          total: total.toFixed(2),
-          store_note: "Pedido gerado pela Plataforma Floractive Club",
-          products_sold: items.map((i) => {
-            const sold = {
-              product_id: String(i.trayProductId),
-              quantity: String(i.quantity),
-              price: Number(i.unitPrice).toFixed(2),
-              name: i.name
-            };
-            if (i.variantId && String(i.variantId) !== "0") {
-              sold.variant_id = String(i.variantId);
-            }
-            return sold;
-          })
-        }
-      };
-
-      const createdOrder = await requestTray(
-        "POST",
-        `${trayAuth.apiAddress}/orders?access_token=${encodeURIComponent(token)}`,
-        orderPayload
-      );
-      const orderId = createdOrder.id || (createdOrder.Order && createdOrder.Order.id);
-
-      let paymentUrl = null;
-      let orderStatus = "AGUARDANDO PAGAMENTO";
-      if (orderId) {
-        try {
-          const fullOrder = await requestTray(
-            "GET",
-            `${trayAuth.apiAddress}/orders/${orderId}/complete?access_token=${encodeURIComponent(token)}`
-          );
-          if (fullOrder.Order) orderStatus = fullOrder.Order.status || orderStatus;
-          if (Array.isArray(fullOrder.OrderTransactions) && fullOrder.OrderTransactions[0]) {
-            paymentUrl = fullOrder.OrderTransactions[0].url_payment || null;
-          }
-        } catch (_) {}
-      }
-
+      const checkoutUrl = cartUrl
+        ? cartUrl.replace(/^http:\/\//i, "https://")
+        : `${trayAuth.storeUrl}/checkout/cart?session_id=${sessionId}`;
       return sendJson(res, 200, {
-        orderId: String(orderId),
-        status: orderStatus,
-        paymentUrl,
-        message: "Pedido criado na Tray com sucesso."
-      });
-    } catch (err) {
-      return sendJson(res, 503, { error: err.message });
-    }
-  }
-
-  // Consultar Status & Notas Fiscais (NF-e) do pedido na Tray
-  const nfeMatch = urlPath.match(/^\/api\/tray\/nota-fiscal\/([^/]+)$/);
-  if (req.method === "GET" && nfeMatch) {
-    const orderId = decodeURIComponent(nfeMatch[1]);
-    if (orderId.startsWith("SIM-")) {
-      return sendJson(res, 200, {
-        simulated: true,
-        orderId,
-        status: "AGUARDANDO CONFIGURAÇÃO REAL DA TRAY",
-        invoices: [],
-        hint: "Preencha o arquivo .env com suas credenciais da Tray para consultar notas reais."
-      });
-    }
-    try {
-      const token = await ensureValidAccessToken();
-      const invoicesData = await requestTray(
-        "GET",
-        `${trayAuth.apiAddress}/orders/${encodeURIComponent(orderId)}/invoices?access_token=${encodeURIComponent(token)}`
-      );
-      return sendJson(res, 200, {
-        orderId,
-        invoices: invoicesData.OrderInvoices || invoicesData.Invoices || []
+        orderId: "CART-" + sessionId.slice(0, 8).toUpperCase(),
+        status: "CARRINHO CRIADO NA TRAY",
+        sessionId,
+        paymentUrl: checkoutUrl,
+        message: "Itens enviados ao carrinho oficial da Tray. Clique em 'Ir para Checkout Oficial' para concluir o pedido."
       });
     } catch (err) {
       return sendJson(res, 503, { error: err.message });
