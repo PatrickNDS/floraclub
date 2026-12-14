@@ -257,7 +257,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      3. LOGIN FLOW
      ------------------------------------------------------------------------ */
-  const performLogin = (emailOrName) => {
+  const MEMBER_SESSION_KEY = 'floraclub_member_session';
+
+  const performLogin = (emailOrName, options = {}) => {
     const raw = (emailOrName || 'Parceiro Floraclub').trim();
     const displayName = raw.includes('@')
       ? raw
@@ -271,6 +273,24 @@ document.addEventListener('DOMContentLoaded', () => {
       .join('')
       .slice(0, 2)
       .toUpperCase() || 'PF';
+
+    try {
+      localStorage.setItem(
+        MEMBER_SESSION_KEY,
+        JSON.stringify({
+          active: true,
+          identifier: raw,
+          displayName,
+          initials,
+          loggedAt: new Date().toISOString()
+        })
+      );
+    } catch (_) {}
+
+    if (!options.skipRedirect && new URLSearchParams(window.location.search).get('next') === 'pedidos') {
+      window.location.replace('./pedidos.html');
+      return;
+    }
 
     if (userDisplayName) userDisplayName.textContent = displayName;
     if (userAvatarInitials) userAvatarInitials.textContent = initials;
@@ -302,13 +322,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(MEMBER_SESSION_KEY);
+      } catch (_) {}
       stopLessonMedia();
       if (loginScreen) loginScreen.classList.remove('is-hidden');
     });
   }
 
+  const nextTarget = new URLSearchParams(window.location.search).get('next');
+  let restoredMember = null;
+  try {
+    const savedSession = JSON.parse(localStorage.getItem(MEMBER_SESSION_KEY) || 'null');
+    if (savedSession && savedSession.active) restoredMember = savedSession;
+  } catch (_) {}
+
   if (window.location.search.includes('demo=1')) {
     performLogin('Juliana Costa');
+  } else if (restoredMember) {
+    if (nextTarget === 'pedidos') {
+      window.location.replace('./pedidos.html');
+    } else {
+      performLogin(restoredMember.identifier || restoredMember.displayName, { skipRedirect: true });
+    }
+  } else if (nextTarget === 'pedidos') {
+    const loginSub = document.querySelector('.fa-login-card__subtitle');
+    if (loginSub) {
+      loginSub.textContent =
+        'Faça login com sua conta de membro do Floractive Club para acessar a Plataforma de Pedidos (até 40% OFF).';
+    }
   }
 
   /* ------------------------------------------------------------------------

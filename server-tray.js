@@ -673,7 +673,12 @@ const server = http.createServer((req, res) => {
     return res.end("Método não permitido");
   }
 
-  const targetPath = urlPath === "/" ? "/index.html" : urlPath;
+  const targetPath =
+    urlPath === "/"
+      ? "/index.html"
+      : urlPath === "/pedidos"
+      ? "/pedidos.html"
+      : urlPath;
   const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, "");
   const filePath = path.join(ROOT_DIR, safePath);
 

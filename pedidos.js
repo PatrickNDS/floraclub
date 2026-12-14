@@ -6,6 +6,7 @@
   "use strict";
 
   const STORAGE_KEY_CADASTRO = "floraclub_cadastro";
+  const STORAGE_KEY_MEMBER = "floraclub_member_session";
   const STORAGE_KEY_CART = "floraclub_pedido_cart";
   const FREE_SHIPPING_THRESHOLD = 350;
 
@@ -37,6 +38,7 @@
     categoriesWrap: document.getElementById("pdCategories"),
     productGrid: document.getElementById("pdProductGrid"),
     openBagBtn: document.getElementById("pdOpenBagBtn"),
+    logoutBtn: document.getElementById("pdLogoutBtn"),
     closeBagBtn: document.getElementById("pdCloseBagBtn"),
     drawerBackdrop: document.getElementById("pdDrawerBackdrop"),
     checkoutDrawer: document.getElementById("pdCheckoutDrawer"),
@@ -118,16 +120,17 @@
 
   function loadSavedCadastro() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_CADASTRO);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-      if (els.cadastroBanner && els.cadastroBannerText) {
-        const nome = escapeHtml(data.nome || "Profissional");
-        const salao = data.salao ? ` (${escapeHtml(data.salao)})` : "";
-        els.cadastroBannerText.innerHTML =
-          `Bem-vindo(a), <strong>${nome}</strong>${salao}. Tabela <strong>Floractive Club</strong> aplicada.`;
-        els.cadastroBanner.style.display = "flex";
-      }
+      const memberRaw = localStorage.getItem(STORAGE_KEY_MEMBER);
+      const member = memberRaw ? JSON.parse(memberRaw) : null;
+      const cadRaw = localStorage.getItem(STORAGE_KEY_CADASTRO);
+      const cad = cadRaw ? JSON.parse(cadRaw) : null;
+
+      const nome = (member && member.displayName) || (cad && cad.nome);
+      if (!nome || !els.cadastroBanner || !els.cadastroBannerText) return;
+      const salao = cad && cad.salao ? ` (${escapeHtml(cad.salao)})` : "";
+      els.cadastroBannerText.innerHTML =
+        `Bem-vindo(a), <strong>${escapeHtml(nome)}</strong>${salao}. Tabela <strong>Floractive Club</strong> aplicada.`;
+      els.cadastroBanner.style.display = "flex";
     } catch (_) {}
   }
 
@@ -665,6 +668,15 @@
   if (els.clearCadastroBtn) {
     els.clearCadastroBtn.addEventListener("click", () => {
       els.cadastroBanner.style.display = "none";
+    });
+  }
+
+  if (els.logoutBtn) {
+    els.logoutBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY_MEMBER);
+      } catch (_) {}
+      window.location.href = "./flora-academia.html";
     });
   }
 

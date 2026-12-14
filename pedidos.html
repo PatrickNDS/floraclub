@@ -10,6 +10,20 @@
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./variables.css" />
   <link rel="stylesheet" href="./pedidos.css?v=20261211" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("tray") === "connected") return;
+        var session = JSON.parse(localStorage.getItem("floraclub_member_session") || "null");
+        if (!session || !session.active) {
+          window.location.replace("./flora-academia.html?next=pedidos");
+        }
+      } catch (_) {
+        window.location.replace("./flora-academia.html?next=pedidos");
+      }
+    })();
+  </script>
 </head>
 <body>
   <header class="pd-topbar">
@@ -33,6 +47,7 @@
         <span>Sacola</span>
         <span class="pd-bag-badge" id="pdBagBadge">0</span>
       </button>
+      <button type="button" class="pd-btn-outline pd-btn-sm" id="pdLogoutBtn">Sair</button>
     </div>
   </header>
 
@@ -196,6 +211,6 @@
     </div>
   </aside>
 
-  <script defer src="./pedidos.js?v=20261211"></script>
+  <script defer src="./pedidos.js?v=20261214"></script>
 </body>
 </html>
