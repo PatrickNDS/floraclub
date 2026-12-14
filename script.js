@@ -764,23 +764,191 @@ document.addEventListener("DOMContentLoaded", () => {
      12. Explainer Video Interaction & Overlay Handling
      ========================================================================== */
   if (explainerWrap && videoOverlay && explainerWrap.dataset.youtubeId) {
-    videoOverlay.addEventListener("click", () => {
-      if (explainerWrap.querySelector("iframe")) return;
-      const ytId = explainerWrap.dataset.youtubeId;
-      const iframe = document.createElement("iframe");
-      iframe.className = "video-player_element";
-      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
-      iframe.title = "Apresentação Floractive Club";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    const ytId = explainerWrap.dataset.youtubeId;
+    const ytShield = document.getElementById("floraclub-yt-shield");
+    const ytControls = document.getElementById("floraclub-yt-controls");
+    const playPauseBtn = document.getElementById("ytPlayPauseBtn");
+    const seekBar = document.getElementById("ytSeekBar");
+    const timeLabel = document.getElementById("ytTimeLabel");
+    const muteBtn = document.getElementById("ytMuteBtn");
+    const fullscreenBtn = document.getElementById("ytFullscreenBtn");
 
-      const poster = document.getElementById("floraclub-explainer-poster");
-      if (poster) poster.remove();
-      explainerWrap.insertBefore(iframe, videoOverlay);
-      videoOverlay.classList.add("is-playing");
-      explainerPlaying = true;
-      syncHeroPlayback();
+    let ytPlayer = null;
+    let ytInitializing = false;
+    let progressTimer = null;
+    let isSeeking = false;
+
+    const PLAY_ICON =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>';
+    const PAUSE_ICON =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+    const SOUND_ON_ICON =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+    const SOUND_OFF_ICON =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+
+    const formatClock = (sec) => {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${rem < 10 ? "0" : ""}${rem}`;
+    };
+
+    const updateProgressUI = () => {
+      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || isSeeking) return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      if (timeLabel) timeLabel.textContent = `${formatClock(cur)} / ${formatClock(dur)}`;
+      if (seekBar && dur > 0) {
+        seekBar.value = String(Math.round((cur / dur) * 1000));
+      }
+    };
+
+    const startProgressTimer = () => {
+      if (progressTimer) clearInterval(progressTimer);
+      progressTimer = setInterval(updateProgressUI, 250);
+    };
+
+    const loadYouTubeApi = () =>
+      new Promise((resolve) => {
+        if (window.YT && window.YT.Player) return resolve(window.YT);
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          resolve(window.YT);
+        };
+        if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          tag.async = true;
+          document.head.appendChild(tag);
+        }
+      });
+
+    const togglePlayPause = () => {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") return;
+      const st = ytPlayer.getPlayerState();
+      if (st === window.YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    };
+
+    const toggleFullscreen = () => {
+      if (!document.fullscreenElement) {
+        if (explainerWrap.requestFullscreen) explainerWrap.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    explainerWrap.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    if (ytShield) {
+      ytShield.addEventListener("click", togglePlayPause);
+      ytShield.addEventListener("dblclick", toggleFullscreen);
+    }
+    if (playPauseBtn) playPauseBtn.addEventListener("click", togglePlayPause);
+    if (fullscreenBtn) fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        if (!ytPlayer || typeof ytPlayer.isMuted !== "function") return;
+        if (ytPlayer.isMuted()) {
+          ytPlayer.unMute();
+          muteBtn.innerHTML = SOUND_ON_ICON;
+          muteBtn.setAttribute("aria-label", "Silenciar");
+        } else {
+          ytPlayer.mute();
+          muteBtn.innerHTML = SOUND_OFF_ICON;
+          muteBtn.setAttribute("aria-label", "Ativar som");
+        }
+      });
+    }
+
+    if (seekBar) {
+      seekBar.addEventListener("input", () => {
+        isSeeking = true;
+      });
+      seekBar.addEventListener("change", () => {
+        isSeeking = false;
+        if (!ytPlayer || typeof ytPlayer.getDuration !== "function") return;
+        const dur = ytPlayer.getDuration() || 0;
+        if (dur > 0) {
+          ytPlayer.seekTo((Number(seekBar.value) / 1000) * dur, true);
+        }
+      });
+    }
+
+    videoOverlay.addEventListener("click", async () => {
+      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+        videoOverlay.classList.add("is-playing");
+        if (ytPlayer.getPlayerState() === window.YT.PlayerState.ENDED) {
+          ytPlayer.seekTo(0, true);
+        }
+        ytPlayer.playVideo();
+        return;
+      }
+      if (ytInitializing) return;
+      ytInitializing = true;
+
+      const YT = await loadYouTubeApi();
+      ytPlayer = new YT.Player("floraclub-yt-mount", {
+        videoId: ytId,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          rel: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: (event) => {
+            const poster = document.getElementById("floraclub-explainer-poster");
+            if (poster) poster.remove();
+            videoOverlay.classList.add("is-playing");
+            if (ytShield) ytShield.hidden = false;
+            if (ytControls) ytControls.hidden = false;
+            event.target.playVideo();
+            explainerPlaying = true;
+            syncHeroPlayback();
+            startProgressTimer();
+          },
+          onStateChange: (event) => {
+            const PS = YT.PlayerState;
+            if (event.data === PS.PLAYING) {
+              videoOverlay.classList.add("is-playing");
+              if (playPauseBtn) {
+                playPauseBtn.innerHTML = PAUSE_ICON;
+                playPauseBtn.setAttribute("aria-label", "Pausar vídeo");
+              }
+              explainerPlaying = true;
+              syncHeroPlayback();
+            } else if (event.data === PS.PAUSED) {
+              if (playPauseBtn) {
+                playPauseBtn.innerHTML = PLAY_ICON;
+                playPauseBtn.setAttribute("aria-label", "Reproduzir vídeo");
+              }
+              explainerPlaying = false;
+              syncHeroPlayback();
+            } else if (event.data === PS.ENDED) {
+              videoOverlay.classList.remove("is-playing");
+              if (playPauseBtn) {
+                playPauseBtn.innerHTML = PLAY_ICON;
+                playPauseBtn.setAttribute("aria-label", "Reproduzir vídeo");
+              }
+              explainerPlaying = false;
+              syncHeroPlayback();
+            }
+          }
+        }
+      });
     });
   } else if (explainerVideo && videoOverlay) {
     videoOverlay.addEventListener("click", () => {

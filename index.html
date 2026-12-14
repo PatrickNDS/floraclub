@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
   <link rel="stylesheet" href="./variables.css" />
   <link rel="stylesheet" href="./webflow-base.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261214" />
 </head>
 <body>
   <div class="page-wrapper">
@@ -376,6 +376,34 @@
                       decoding="async"
                       class="video-player_element"
                     />
+
+                    <div id="floraclub-yt-mount" class="video-player_yt-mount" aria-hidden="true"></div>
+                    <div id="floraclub-yt-shield" class="video-player_shield" hidden title="Pausar / Reproduzir"></div>
+
+                    <div id="floraclub-yt-controls" class="video-player_controls" hidden>
+                      <button type="button" id="ytPlayPauseBtn" class="vp-ctrl-btn" aria-label="Pausar vídeo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <rect x="6" y="4" width="4" height="16"></rect>
+                          <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                      </button>
+                      <span id="ytTimeLabel" class="vp-time">0:00 / 0:00</span>
+                      <input type="range" id="ytSeekBar" class="vp-seek" min="0" max="1000" value="0" aria-label="Progresso do vídeo" />
+                      <button type="button" id="ytMuteBtn" class="vp-ctrl-btn" aria-label="Silenciar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                      </button>
+                      <button type="button" id="ytFullscreenBtn" class="vp-ctrl-btn" aria-label="Tela cheia">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <polyline points="15 3 21 3 21 9"></polyline>
+                          <polyline points="9 21 3 21 3 15"></polyline>
+                          <line x1="21" y1="3" x2="14" y2="10"></line>
+                          <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                      </button>
+                    </div>
 
                     <!-- Overlay com botão de Play estilizado -->
                     <div class="video-player_overlay" id="videoOverlay">
@@ -1522,6 +1550,6 @@
   <script defer src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.23/bundled/lenis.min.js"></script>
   <script defer src="https://unpkg.com/split-type"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
-  <script defer src="./script.js"></script>
+  <script defer src="./script.js?v=20261214"></script>
 </body>
 </html>
