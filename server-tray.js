@@ -156,7 +156,35 @@ function readRequestBody(req) {
   });
 }
 
-function requestTray(method, fullUrl, bodyObj = null) {
+const TRAY_MAX_REQUESTS_PER_MINUTE = 180;
+const TRAY_RATE_WINDOW_MS = 60_000;
+const trayRequestTimestamps = [];
+let trayRateQueue = Promise.resolve();
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function acquireTrayRateLimitSlot() {
+  const job = trayRateQueue.then(async () => {
+    while (true) {
+      const now = Date.now();
+      while (trayRequestTimestamps.length > 0 && now - trayRequestTimestamps[0] >= TRAY_RATE_WINDOW_MS) {
+        trayRequestTimestamps.shift();
+      }
+      if (trayRequestTimestamps.length < TRAY_MAX_REQUESTS_PER_MINUTE) {
+        trayRequestTimestamps.push(now);
+        return;
+      }
+      const waitMs = Math.max(25, trayRequestTimestamps[0] + TRAY_RATE_WINDOW_MS - now + 25);
+      await sleep(waitMs);
+    }
+  });
+  trayRateQueue = job.catch(() => {});
+  return job;
+}
+
+function sendTrayHttpsRequest(method, fullUrl, bodyObj = null) {
   return new Promise((resolve, reject) => {
     const urlObj = new URL(fullUrl);
     const bodyStr = bodyObj ? JSON.stringify(bodyObj) : null;
@@ -186,7 +214,10 @@ function requestTray(method, fullUrl, bodyObj = null) {
           resolve(parsed);
         } else {
           const msg = (parsed && (parsed.message || parsed.error)) || `HTTP ${res.statusCode}`;
-          reject(new Error(`Tray API (${res.statusCode}): ${msg}`));
+          const err = new Error(`Tray API (${res.statusCode}): ${msg}`);
+          err.statusCode = res.statusCode;
+          err.retryAfter = res.headers["retry-after"];
+          reject(err);
         }
       });
     });
@@ -196,20 +227,53 @@ function requestTray(method, fullUrl, bodyObj = null) {
   });
 }
 
-async function ensureValidAccessToken() {
+async function requestTray(method, fullUrl, bodyObj = null, attempt = 0) {
+  await acquireTrayRateLimitSlot();
+  try {
+    return await sendTrayHttpsRequest(method, fullUrl, bodyObj);
+  } catch (err) {
+    if (err && err.statusCode === 429 && attempt < 2) {
+      const retrySec = Number(err.retryAfter);
+      const delayMs = !Number.isNaN(retrySec) && retrySec > 0 ? retrySec * 1000 : 1500 * (attempt + 1);
+      await sleep(delayMs);
+      return requestTray(method, fullUrl, bodyObj, attempt + 1);
+    }
+    throw err;
+  }
+}
+
+let refreshTokenPromise = null;
+
+async function refreshTrayAccessToken() {
+  if (!trayAuth.apiAddress || !trayAuth.refreshToken) {
+    throw new Error("Refresh token da Tray indisponível.");
+  }
+  if (!refreshTokenPromise) {
+    refreshTokenPromise = (async () => {
+      const refreshed = await requestTray(
+        "GET",
+        `${trayAuth.apiAddress}/auth?refresh_token=${encodeURIComponent(trayAuth.refreshToken)}`
+      );
+      trayAuth.accessToken = refreshed.access_token;
+      trayAuth.refreshToken = refreshed.refresh_token || trayAuth.refreshToken;
+      trayAuth.storeId = refreshed.store_id ? String(refreshed.store_id) : trayAuth.storeId;
+      trayAuth.expiresAt = parseTrayExpiration(refreshed.date_expiration_access_token);
+      saveTokens();
+      return trayAuth.accessToken;
+    })().finally(() => {
+      refreshTokenPromise = null;
+    });
+  }
+  return refreshTokenPromise;
+}
+
+async function ensureValidAccessToken(forceRefresh = false) {
   if (!trayAuth.apiAddress || !trayAuth.accessToken) {
     throw new Error("Tray não autenticada. Configure o .env e acesse /api/tray/auth.");
   }
-  if (trayAuth.expiresAt && Date.now() > trayAuth.expiresAt - 120000 && trayAuth.refreshToken) {
-    const refreshed = await requestTray(
-      "GET",
-      `${trayAuth.apiAddress}/auth?refresh_token=${encodeURIComponent(trayAuth.refreshToken)}`
-    );
-    trayAuth.accessToken = refreshed.access_token;
-    trayAuth.refreshToken = refreshed.refresh_token || trayAuth.refreshToken;
-    trayAuth.storeId = refreshed.store_id ? String(refreshed.store_id) : trayAuth.storeId;
-    trayAuth.expiresAt = parseTrayExpiration(refreshed.date_expiration_access_token);
-    saveTokens();
+  const nearExpiry = trayAuth.expiresAt && Date.now() > trayAuth.expiresAt - 120_000;
+  if ((forceRefresh || nearExpiry) && trayAuth.refreshToken) {
+    return refreshTrayAccessToken();
   }
   return trayAuth.accessToken;
 }
