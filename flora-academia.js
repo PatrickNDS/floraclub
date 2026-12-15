@@ -215,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginScreen = document.getElementById('faLoginScreen');
   const loginForm = document.getElementById('faLoginForm');
   const loginEmailInput = document.getElementById('faLoginEmail');
+  const loginPasswordInput = document.getElementById('faLoginPassword');
   const quickDemoBtn = document.getElementById('faQuickDemoBtn');
   const forgotLink = document.getElementById('faForgotLink');
   const logoutBtn = document.getElementById('faLogoutBtn');
@@ -260,8 +261,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const MEMBER_SESSION_KEY = 'floraclub_member_session';
 
   const performLogin = (emailOrName, options = {}) => {
-    const raw = (emailOrName || 'Parceiro Floraclub').trim();
-    const displayName = raw.includes('@')
+    const raw = (options.identifier || emailOrName || 'Parceiro Floraclub').trim();
+    const displayName = options.displayName
+      ? options.displayName
+      : raw.includes('@')
       ? raw
           .split('@')[0]
           .replace(/[._-]/g, ' ')
@@ -300,16 +303,57 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSidebar('');
   };
 
+  const showLoginError = (msg) => {
+    if (!loginForm) return;
+    let errEl = document.getElementById('faLoginError');
+    if (!errEl) {
+      errEl = document.createElement('div');
+      errEl.id = 'faLoginError';
+      errEl.style.cssText =
+        'padding:10px 12px;border-radius:8px;background:rgba(185,28,28,0.14);border:1px solid rgba(185,28,28,0.45);color:#fca5a5;font-size:12px;line-height:1.45;';
+      loginForm.insertBefore(errEl, loginForm.querySelector('button[type="submit"]'));
+    }
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  };
+
   if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      performLogin(loginEmailInput?.value || 'Parceiro Floraclub');
+      const prevErr = document.getElementById('faLoginError');
+      if (prevErr) prevErr.style.display = 'none';
+
+      const identifier = (loginEmailInput?.value || '').trim();
+      const password = (loginPasswordInput?.value || '').trim();
+      const submitBtn = loginForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/club/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showLoginError(data.error || 'E-mail/CPF ou senha inválidos.');
+          return;
+        }
+        performLogin(data.member.displayName, {
+          displayName: data.member.displayName,
+          identifier: data.member.email || identifier
+        });
+      } catch (_) {
+        showLoginError('Não foi possível validar o acesso no momento. Tente novamente.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
   if (quickDemoBtn) {
     quickDemoBtn.addEventListener('click', () => {
-      performLogin('Juliana Costa');
+      performLogin('Juliana Costa', { displayName: 'Juliana Costa', identifier: 'demo@floraclub.com.br' });
     });
   }
 

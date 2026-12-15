@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Floractive Club • Aprovação &amp; Cadastro Automático Tray</title>
+  <link rel="icon" type="image/png" href="./logo-floraclub-dark.png" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EAD8CA;
+      --paper: #fffef7;
+      --surface: #f7f0e8;
+      --ink: #000000;
+      --espresso: #4B3122;
+      --espresso-hover: #352116;
+      --muted: #6f5546;
+      --line: rgba(75, 49, 34, 0.16);
+      --line-strong: rgba(75, 49, 34, 0.36);
+      --ok: #15803d;
+      --ok-bg: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.12);
+      --err: #b91c1c;
+      --err-bg: rgba(185, 28, 28, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Switzer', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    button, input, select { font-family: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(234, 216, 202, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar__left { display: flex; align-items: center; gap: 14px; }
+    .topbar__logo { height: 28px; }
+    .topbar__title { font-size: 14px; font-weight: 500; color: var(--espresso); }
+    .topbar__right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--espresso);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+    .pill.is-ok .dot { background: var(--ok); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--espresso); color: var(--paper); }
+    .btn-primary:hover:not(:disabled) { background: var(--espresso-hover); }
+    .btn-outline { background: var(--paper); color: var(--espresso); border-color: var(--line-strong); }
+    .btn-outline:hover:not(:disabled) { background: #fff; border-color: var(--espresso); }
+    .btn-danger { background: var(--err-bg); color: var(--err); border-color: rgba(185, 28, 28, 0.3); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; }
+    .auth-card {
+      max-width: 440px;
+      margin: 64px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .auth-card h1 { font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+    .auth-card p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .input, .select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--espresso); background: #fff; }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .alert.is-err { background: var(--err-bg); color: var(--err); border: 1px solid rgba(185, 28, 28, 0.3); }
+    .alert.is-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(21, 128, 61, 0.3); }
+    .alert.is-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(180, 83, 9, 0.3); }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-box__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .stat-box__val { font-size: 28px; font-weight: 300; margin-top: 4px; color: var(--ink); }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .panel__title { font-size: 15px; font-weight: 500; color: var(--espresso); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--espresso);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tab-btn.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .members-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .member-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: 16px;
+      align-items: start;
+    }
+    .member-card__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .member-card__name { font-size: 16px; font-weight: 500; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .badge.is-pendente { background: var(--warn-bg); color: var(--warn); }
+    .badge.is-aprovado { background: var(--ok-bg); color: var(--ok); }
+    .badge.is-recusado { background: var(--err-bg); color: var(--err); }
+    .badge.is-tray { background: var(--surface); color: var(--espresso); border: 1px solid var(--line); }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .meta-grid strong { color: var(--espresso); font-weight: 500; }
+    .member-actions { display: flex; flex-direction: column; gap: 8px; min-width: 210px; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.is-visible { opacity: 1; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .member-card { grid-template-columns: 1fr; }
+      .member-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__left">
+      <img src="./logo-floraclub-brown.png" alt="Floractive Club" class="topbar__logo" />
+      <span class="topbar__title">Administração · Aprovação &amp; Cadastro Tray</span>
+    </div>
+    <div class="topbar__right">
+      <div class="pill" id="trayStatusPill">
+        <span class="dot"></span>
+        <span id="trayStatusLabel">Verificando Tray...</span>
+      </div>
+      <a href="./pedidos.html" class="btn btn-outline">Ir para Pedidos</a>
+      <button type="button" class="btn btn-outline" id="adminLogoutBtn" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login Admin -->
+    <section class="auth-card" id="adminAuthCard">
+      <h1>Acesso Administrativo</h1>
+      <p>Informe a senha <code>CLUB_ADMIN_KEY</code> configurada no EasyPanel para gerenciar inscrições e enviar membros aprovados para a Tray.</p>
+      <div class="alert is-warn" id="adminNotConfiguredBox" hidden>
+        A variável <strong>CLUB_ADMIN_KEY</strong> ainda não foi definida na aba <strong>Ambiente</strong> do EasyPanel. Adicione-a e faça Deploy para liberar este painel.
+      </div>
+      <div class="alert is-err" id="adminAuthErr" hidden></div>
+      <form id="adminAuthForm" class="row" style="flex-direction: column; align-items: stretch;">
+        <input type="password" id="adminKeyInput" class="input" placeholder="Digite sua CLUB_ADMIN_KEY" required />
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Entrar no Painel Admin</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="adminDashboard" hidden>
+      <div class="grid-stats">
+        <div class="stat-box">
+          <div class="stat-box__label">Pendentes</div>
+          <div class="stat-box__val" id="statPending">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__label">Aprovados</div>
+          <div class="stat-box__val" id="statApproved">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__label">Na Tray</div>
+          <div class="stat-box__val" id="statTray">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__label">Recusados</div>
+          <div class="stat-box__val" id="statRejected">0</div>
+        </div>
+      </div>
+
+      <!-- Configuração do Grupo Floractive Club na Tray -->
+      <div class="panel">
+        <div class="panel__head">
+          <div>
+            <div class="panel__title">Grupo / Perfil "Floractive Club" na Tray</div>
+            <div style="font-size: 12px; color: var(--muted);">Ao aprovar um membro, ele é criado/atualizado na Tray já vinculado a este perfil (para validar o cupom <strong>CLUB40</strong>).</div>
+          </div>
+          <button type="button" class="btn btn-outline" id="loadProfilesBtn">Buscar grupos na Tray</button>
+        </div>
+        <div class="row">
+          <input type="text" id="profileIdInput" class="input" style="max-width: 220px;" placeholder="ID do perfil (ex.: 2)" />
+          <select id="profilesSelect" class="select" style="max-width: 280px;" hidden></select>
+          <button type="button" class="btn btn-primary" id="saveProfileBtn">Salvar grupo</button>
+        </div>
+      </div>
+
+      <!-- Barra de filtros + Novo membro manual -->
+      <div class="panel">
+        <div class="panel__head" style="margin-bottom: 0;">
+          <div class="tabs" id="statusTabs">
+            <button type="button" class="tab-btn is-active" data-filter="all">Todos</button>
+            <button type="button" class="tab-btn" data-filter="pendente">Pendentes</button>
+            <button type="button" class="tab-btn" data-filter="aprovado">Aprovados</button>
+            <button type="button" class="tab-btn" data-filter="recusado">Recusados</button>
+          </div>
+          <div class="row">
+            <input type="search" id="searchMembersInput" class="input" style="width: 240px;" placeholder="Buscar nome, e-mail ou CPF..." />
+            <button type="button" class="btn btn-outline" id="toggleNewMemberBtn">+ Novo membro</button>
+            <button type="button" class="btn btn-outline" id="refreshMembersBtn">Atualizar</button>
+          </div>
+        </div>
+
+        <form id="newMemberForm" class="form-grid" hidden>
+          <input type="text" id="nmNome" class="input" placeholder="Nome completo *" required />
+          <input type="text" id="nmSalao" class="input" placeholder="Nome do salão / Razão social" />
+          <input type="text" id="nmDoc" class="input" placeholder="CPF ou CNPJ *" required />
+          <input type="email" id="nmEmail" class="input" placeholder="E-mail *" required />
+          <input type="tel" id="nmWhats" class="input" placeholder="WhatsApp com DDD" />
+          <input type="text" id="nmCidade" class="input" placeholder="Cidade / UF (ex.: São Paulo / SP)" />
+          <div class="row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">Adicionar à fila</button>
+            <button type="button" class="btn btn-outline" id="cancelNewMemberBtn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="members-list" id="membersList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="adminToast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const ADMIN_KEY_STORAGE = "floraclub_admin_key";
+      let adminKey = sessionStorage.getItem(ADMIN_KEY_STORAGE) || "";
+      let members = [];
+      let filterStatus = "all";
+      let searchText = "";
+
+      const els = {
+        authCard: document.getElementById("adminAuthCard"),
+        notConfiguredBox: document.getElementById("adminNotConfiguredBox"),
+        authErr: document.getElementById("adminAuthErr"),
+        authForm: document.getElementById("adminAuthForm"),
+        keyInput: document.getElementById("adminKeyInput"),
+        dashboard: document.getElementById("adminDashboard"),
+        logoutBtn: document.getElementById("adminLogoutBtn"),
+        trayPill: document.getElementById("trayStatusPill"),
+        trayLabel: document.getElementById("trayStatusLabel"),
+        statPending: document.getElementById("statPending"),
+        statApproved: document.getElementById("statApproved"),
+        statTray: document.getElementById("statTray"),
+        statRejected: document.getElementById("statRejected"),
+        profileIdInput: document.getElementById("profileIdInput"),
+        profilesSelect: document.getElementById("profilesSelect"),
+        loadProfilesBtn: document.getElementById("loadProfilesBtn"),
+        saveProfileBtn: document.getElementById("saveProfileBtn"),
+        statusTabs: document.getElementById("statusTabs"),
+        searchInput: document.getElementById("searchMembersInput"),
+        toggleNewMemberBtn: document.getElementById("toggleNewMemberBtn"),
+        newMemberForm: document.getElementById("newMemberForm"),
+        cancelNewMemberBtn: document.getElementById("cancelNewMemberBtn"),
+        refreshMembersBtn: document.getElementById("refreshMembersBtn"),
+        membersList: document.getElementById("membersList"),
+        toast: document.getElementById("adminToast")
+      };
+
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      let toastTimer = null;
+      function toast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("is-visible"), 2500);
+      }
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: {
+            "Content-Type": "application/json",
+            ...(adminKey ? { "X-Admin-Key": adminKey } : {}),
+            ...(opts.headers || {})
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      function setTrayStatus(connected) {
+        els.trayPill.classList.toggle("is-ok", Boolean(connected));
+        els.trayLabel.textContent = connected ? "Tray Conectada" : "Tray Não Autenticada";
+      }
+
+      async function checkStatusAndBoot() {
+        try {
+          const st = await api("/api/admin/status");
+          setTrayStatus(st.trayConnected);
+          if (!st.adminConfigured) {
+            els.notConfiguredBox.hidden = false;
+          }
+          if (st.authorized) {
+            els.authCard.hidden = true;
+            els.dashboard.hidden = false;
+            els.logoutBtn.hidden = false;
+            els.profileIdInput.value = st.trayClubProfileId || "";
+            await loadMembers();
+            return;
+          }
+        } catch (_) {}
+        els.authCard.hidden = false;
+        els.dashboard.hidden = true;
+        els.logoutBtn.hidden = true;
+      }
+
+      async function loadMembers() {
+        const data = await api("/api/admin/inscricoes");
+        members = data.members || [];
+        setTrayStatus(data.trayConnected);
+        if (data.settings && data.settings.trayClubProfileId !== undefined) {
+          els.profileIdInput.value = data.settings.trayClubProfileId;
+        }
+        renderStats();
+        renderMembers();
+      }
+
+      function renderStats() {
+        els.statPending.textContent = members.filter((m) => m.status === "pendente").length;
+        els.statApproved.textContent = members.filter((m) => m.status === "aprovado").length;
+        els.statTray.textContent = members.filter((m) => Boolean(m.trayCustomerId)).length;
+        els.statRejected.textContent = members.filter((m) => m.status === "recusado").length;
+      }
+
+      function renderMembers() {
+        const q = searchText.trim().toLowerCase();
+        const filtered = members.filter((m) => {
+          const okStatus = filterStatus === "all" || m.status === filterStatus;
+          const okSearch =
+            !q ||
+            (m.nome || "").toLowerCase().includes(q) ||
+            (m.email || "").toLowerCase().includes(q) ||
+            (m.documento || "").toLowerCase().includes(q) ||
+            (m.salao || "").toLowerCase().includes(q);
+          return okStatus && okSearch;
+        });
+
+        if (filtered.length === 0) {
+          els.membersList.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">Nenhum cadastro encontrado neste filtro.</div>`;
+          return;
+        }
+
+        els.membersList.innerHTML = filtered.map((m) => {
+          const trayBadge = m.trayCustomerId
+            ? `<span class="badge is-tray">Tray #${esc(m.trayCustomerId)} (${m.trayAction === "updated" ? "atualizado" : "criado"}${m.trayProfileId ? " · grupo " + esc(m.trayProfileId) : ""})</span>`
+            : m.trayError
+            ? `<span class="badge is-recusado" title="${esc(m.trayError)}">Erro Tray</span>`
+            : "";
+
+          const approveLabel = m.status !== "aprovado"
+            ? "Aprovar &amp; Cadastrar na Tray"
+            : m.trayCustomerId
+            ? "Re-sincronizar Tray"
+            : "Enviar para Tray";
+
+          return `
+            <article class="member-card">
+              <div>
+                <div class="member-card__top">
+                  <span class="member-card__name">${esc(m.nome)}</span>
+                  <span class="badge is-${esc(m.status)}">${esc(m.status.toUpperCase())}</span>
+                  ${trayBadge}
+                </div>
+                <div class="meta-grid">
+                  <span><strong>Salão:</strong> ${esc(m.salao || "—")}</span>
+                  <span><strong>CPF/CNPJ:</strong> ${esc(m.documento || "—")}</span>
+                  <span><strong>E-mail:</strong> ${esc(m.email || "—")}</span>
+                  <span><strong>WhatsApp:</strong> ${esc(m.whatsapp || "—")}</span>
+                  <span><strong>Cidade:</strong> ${esc(m.cidade_uf || "—")}</span>
+                  ${m.instagram ? `<span><strong>Instagram:</strong> ${esc(m.instagram)}</span>` : ""}
+                  ${m.accessCode ? `<span><strong>Senha Club:</strong> <code>${esc(m.accessCode)}</code></span>` : ""}
+                </div>
+                ${m.trayError ? `<div class="alert is-err" style="margin-top:8px;margin-bottom:0;"><strong>Retorno Tray:</strong> ${esc(m.trayError)}</div>` : ""}
+              </div>
+              <div class="member-actions">
+                <button type="button" class="btn btn-primary" data-approve="${esc(m.id)}">${approveLabel}</button>
+                ${m.status === "aprovado" ? `<button type="button" class="btn btn-outline" data-copy-whats="${esc(m.id)}">Copiar Boas-vindas</button>` : ""}
+                ${m.status !== "recusado" ? `<button type="button" class="btn btn-danger" data-reject="${esc(m.id)}">Recusar</button>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function buildWelcomeMessage(m) {
+        const origin = window.location.origin;
+        return [
+          `Olá, ${m.nome}! Seu cadastro no *Floractive Club* foi aprovado! 🎉`,
+          ``,
+          `*Acesse a Área de Membros (Academy + Pedidos):*`,
+          `${origin}/flora-academia.html`,
+          `• *Login:* ${m.email}`,
+          `• *Senha:* ${m.accessCode}`,
+          ``,
+          `*Para comprar com 40% OFF:*`,
+          `1. Entre na Área de Membros e clique em *"Fazer Pedido (40% OFF)"*`,
+          `2. Monte sua sacola e clique em *"Finalizar no Checkout Oficial"*`,
+          `3. No checkout da Floractive Shop, use o *mesmo e-mail/CPF* deste cadastro e aplique o cupom *CLUB40*!`
+        ].join("\n");
+      }
+
+      els.authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        els.authErr.hidden = true;
+        adminKey = els.keyInput.value.trim();
+        try {
+          const st = await api("/api/admin/status");
+          if (!st.authorized) throw new Error("Senha administrativa incorreta.");
+          sessionStorage.setItem(ADMIN_KEY_STORAGE, adminKey);
+          await checkStatusAndBoot();
+        } catch (err) {
+          adminKey = "";
+          els.authErr.textContent = err.message;
+          els.authErr.hidden = false;
+        }
+      });
+
+      els.logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+        adminKey = "";
+        els.keyInput.value = "";
+        checkStatusAndBoot();
+      });
+
+      els.loadProfilesBtn.addEventListener("click", async () => {
+        els.loadProfilesBtn.disabled = true;
+        try {
+          const data = await api("/api/admin/tray-profiles");
+          const profiles = data.profiles || [];
+          if (profiles.length === 0) {
+            toast("Nenhum grupo encontrado na Tray.");
+            return;
+          }
+          els.profilesSelect.innerHTML =
+            `<option value="">Selecione um grupo da Tray...</option>` +
+            profiles.map((p) => `<option value="${esc(p.id)}">#${esc(p.id)} — ${esc(p.name)}</option>`).join("");
+          els.profilesSelect.hidden = false;
+          const clubMatch = profiles.find((p) => p.name.toLowerCase().includes("club"));
+          if (clubMatch) {
+            els.profilesSelect.value = clubMatch.id;
+            els.profileIdInput.value = clubMatch.id;
+          }
+          toast(`${profiles.length} grupos carregados da Tray.`);
+        } catch (err) {
+          toast(err.message);
+        } finally {
+          els.loadProfilesBtn.disabled = false;
+        }
+      });
+
+      els.profilesSelect.addEventListener("change", () => {
+        if (els.profilesSelect.value) {
+          els.profileIdInput.value = els.profilesSelect.value;
+        }
+      });
+
+      els.saveProfileBtn.addEventListener("click", async () => {
+        try {
+          await api("/api/admin/settings", {
+            method: "POST",
+            body: JSON.stringify({ trayClubProfileId: els.profileIdInput.value.trim() })
+          });
+          toast("Grupo da Tray salvo!");
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      els.statusTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        filterStatus = btn.getAttribute("data-filter");
+        els.statusTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderMembers();
+      });
+
+      els.searchInput.addEventListener("input", (e) => {
+        searchText = e.target.value;
+        renderMembers();
+      });
+
+      els.toggleNewMemberBtn.addEventListener("click", () => {
+        els.newMemberForm.hidden = !els.newMemberForm.hidden;
+      });
+      els.cancelNewMemberBtn.addEventListener("click", () => {
+        els.newMemberForm.hidden = true;
+      });
+
+      els.newMemberForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await api("/api/admin/inscricoes", {
+            method: "POST",
+            body: JSON.stringify({
+              nome: document.getElementById("nmNome").value,
+              salao: document.getElementById("nmSalao").value,
+              documento: document.getElementById("nmDoc").value,
+              email: document.getElementById("nmEmail").value,
+              whatsapp: document.getElementById("nmWhats").value,
+              cidade_uf: document.getElementById("nmCidade").value
+            })
+          });
+          els.newMemberForm.reset();
+          els.newMemberForm.hidden = true;
+          toast("Membro adicionado à fila!");
+          await loadMembers();
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      els.refreshMembersBtn.addEventListener("click", loadMembers);
+
+      els.membersList.addEventListener("click", async (e) => {
+        const approveBtn = e.target.closest("[data-approve]");
+        if (approveBtn) {
+          const id = approveBtn.getAttribute("data-approve");
+          approveBtn.disabled = true;
+          approveBtn.textContent = "Enviando para Tray...";
+          try {
+            const res = await api(`/api/admin/inscricoes/${encodeURIComponent(id)}/aprovar`, {
+              method: "POST",
+              body: JSON.stringify({ profileId: els.profileIdInput.value.trim() })
+            });
+            if (res.member && res.member.trayError) {
+              toast("Aprovado no Club, mas a Tray retornou erro (veja o card).");
+            } else {
+              toast("Aprovado e cadastrado na Tray com sucesso!");
+            }
+            await loadMembers();
+          } catch (err) {
+            toast(err.message);
+            approveBtn.disabled = false;
+          }
+          return;
+        }
+
+        const rejectBtn = e.target.closest("[data-reject]");
+        if (rejectBtn) {
+          const id = rejectBtn.getAttribute("data-reject");
+          try {
+            await api(`/api/admin/inscricoes/${encodeURIComponent(id)}/recusar`, { method: "POST" });
+            toast("Cadastro recusado.");
+            await loadMembers();
+          } catch (err) {
+            toast(err.message);
+          }
+          return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-whats]");
+        if (copyBtn) {
+          const id = copyBtn.getAttribute("data-copy-whats");
+          const m = members.find((x) => x.id === id);
+          if (!m) return;
+          const text = buildWelcomeMessage(m);
+          navigator.clipboard?.writeText(text).then(() => toast("Mensagem de boas-vindas copiada!"));
+        }
+      });
+
+      checkStatusAndBoot();
+    })();
+  </script>
+</body>
+</html>

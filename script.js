@@ -680,7 +680,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const floraclubForm = document.getElementById("floraclub-form");
   const formSuccessBanner = document.getElementById("formSuccessBanner");
   if (floraclubForm) {
-    floraclubForm.addEventListener("submit", (e) => {
+    floraclubForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nome = (document.getElementById("First-Name-2") || {}).value || "Profissional";
       const salao = (document.getElementById("Last-Name-2") || {}).value || "seu salão";
@@ -689,8 +689,43 @@ document.addEventListener("DOMContentLoaded", () => {
       const whatsapp = (document.getElementById("Phone-number-2") || {}).value || "";
       const email = (document.getElementById("Email-2") || {}).value || "";
       const instagram = (document.getElementById("Instagram-Handle") || {}).value || "";
+      const tempo_atuacao = (document.getElementById("Experience-Time") || {}).value || "";
+      const usa_floractive = (document.getElementById("Uses-Floractive") || {}).value || "";
       const compromisso = (document.getElementById("Content-Commitment") || {}).value || "";
-      const protocolo = "FLC-" + Math.floor(100000 + Math.random() * 900000);
+      const detalhes = (document.getElementById("Project-Details") || {}).value || "";
+      const interesses = Array.from(floraclubForm.querySelectorAll('input[name="interesse"]:checked')).map(
+        (el) => el.value
+      );
+      let protocolo = "FLC-" + Math.floor(100000 + Math.random() * 900000);
+
+      const submitBtn = floraclubForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/club/inscricoes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nome,
+            salao,
+            documento,
+            cidade_uf,
+            whatsapp,
+            email,
+            instagram,
+            tempo_atuacao,
+            usa_floractive,
+            compromisso_conteudo: compromisso,
+            interesses,
+            detalhes,
+            protocolo
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.protocolo) {
+          protocolo = data.protocolo;
+        }
+      } catch (_) {}
 
       try {
         localStorage.setItem("floraclub_cadastro", JSON.stringify({
@@ -721,6 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formSuccessBanner.classList.add("is-visible");
       }
       floraclubForm.reset();
+      if (submitBtn) submitBtn.disabled = false;
     });
   }
 

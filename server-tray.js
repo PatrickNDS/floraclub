@@ -33,6 +33,62 @@ function loadEnvFile() {
 loadEnvFile();
 
 const PORT = Number(process.env.PORT || 8080);
+const CLUB_DATA_FILE = process.env.CLUB_DATA_FILE
+  ? path.resolve(process.env.CLUB_DATA_FILE)
+  : path.join(path.dirname(TOKENS_FILE), "club-membros.json");
+const CLUB_ADMIN_KEY = (process.env.CLUB_ADMIN_KEY || "").trim();
+const DEFAULT_TRAY_CLUB_PROFILE_ID = (process.env.TRAY_CLUB_PROFILE_ID || "").trim();
+
+function createDefaultClubData() {
+  return {
+    settings: {
+      trayClubProfileId: DEFAULT_TRAY_CLUB_PROFILE_ID
+    },
+    members: []
+  };
+}
+
+function loadClubData() {
+  try {
+    if (fs.existsSync(CLUB_DATA_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(CLUB_DATA_FILE, "utf8"));
+      return {
+        settings: {
+          trayClubProfileId:
+            (parsed && parsed.settings && parsed.settings.trayClubProfileId) ||
+            DEFAULT_TRAY_CLUB_PROFILE_ID
+        },
+        members: Array.isArray(parsed && parsed.members) ? parsed.members : []
+      };
+    }
+  } catch (_) {}
+  return createDefaultClubData();
+}
+
+let clubData = loadClubData();
+
+function saveClubData() {
+  try {
+    fs.mkdirSync(path.dirname(CLUB_DATA_FILE), { recursive: true });
+    fs.writeFileSync(CLUB_DATA_FILE, JSON.stringify(clubData, null, 2));
+  } catch (_) {}
+}
+
+function isAdminAuthorized(req) {
+  if (!CLUB_ADMIN_KEY) return false;
+  const headerKey = String(req.headers["x-admin-key"] || "").trim();
+  const a = Buffer.from(headerKey, "utf8");
+  const b = Buffer.from(CLUB_ADMIN_KEY, "utf8");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function cleanDigits(val) {
+  return String(val || "").replace(/\D/g, "");
+}
+
+function generateAccessCode() {
+  return "FLC-" + crypto.randomBytes(2).toString("hex").toUpperCase();
+}
 
 // Estado dos tokens OAuth da Tray
 let trayAuth = {
@@ -276,6 +332,137 @@ async function ensureValidAccessToken(forceRefresh = false) {
     return refreshTrayAccessToken();
   }
   return trayAuth.accessToken;
+}
+
+async function requestTrayAuthed(method, buildPathFn, bodyObj = null) {
+  let token = await ensureValidAccessToken(false);
+  try {
+    return await requestTray(method, buildPathFn(token), bodyObj);
+  } catch (err) {
+    if (err && err.statusCode === 401 && trayAuth.refreshToken) {
+      token = await ensureValidAccessToken(true);
+      return requestTray(method, buildPathFn(token), bodyObj);
+    }
+    throw err;
+  }
+}
+
+async function listTrayCustomerProfiles() {
+  const data = await requestTrayAuthed(
+    "GET",
+    (token) => `${trayAuth.apiAddress}/customers/profiles?access_token=${encodeURIComponent(token)}`
+  );
+  const rawList = [];
+  if (Array.isArray(data && data.CustomerProfiles)) {
+    rawList.push(...data.CustomerProfiles);
+  } else if (Array.isArray(data && data.CustomerProfile)) {
+    rawList.push(...data.CustomerProfile);
+  } else if (data && data.CustomerProfile && typeof data.CustomerProfile === "object") {
+    rawList.push(data.CustomerProfile);
+  } else if (Array.isArray(data)) {
+    rawList.push(...data);
+  }
+  return rawList
+    .map((entry) => {
+      const p = (entry && entry.CustomerProfile) || entry;
+      if (!p || !p.id) return null;
+      return {
+        id: String(p.id),
+        name: String(p.name || `Grupo #${p.id}`),
+        status: String(p.status || "1")
+      };
+    })
+    .filter(Boolean);
+}
+
+function extractTrayCustomerId(resData) {
+  if (!resData) return "";
+  if (resData.id) return String(resData.id);
+  if (resData.Customer && resData.Customer.id) return String(resData.Customer.id);
+  if (Array.isArray(resData.Customers) && resData.Customers[0]) {
+    const c = resData.Customers[0].Customer || resData.Customers[0];
+    if (c && c.id) return String(c.id);
+  }
+  return "";
+}
+
+async function syncMemberToTray(member, profileId) {
+  const docClean = cleanDigits(member.documento);
+  const emailTrim = String(member.email || "").trim().toLowerCase();
+  const isPj = docClean.length > 11;
+
+  let existingId = "";
+  if (docClean) {
+    const docParam = isPj ? `cnpj=${encodeURIComponent(docClean)}` : `cpf=${encodeURIComponent(docClean)}`;
+    try {
+      const byDoc = await requestTrayAuthed(
+        "GET",
+        (token) => `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}&${docParam}`
+      );
+      existingId = extractTrayCustomerId(byDoc);
+    } catch (_) {}
+  }
+
+  if (!existingId && emailTrim) {
+    try {
+      const byEmail = await requestTrayAuthed(
+        "GET",
+        (token) =>
+          `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}&email=${encodeURIComponent(emailTrim)}`
+      );
+      existingId = extractTrayCustomerId(byEmail);
+    } catch (_) {}
+  }
+
+  const [city = "", stateRaw = ""] = String(member.cidade_uf || "")
+    .split("/")
+    .map((s) => s.trim());
+  const state = stateRaw.slice(0, 2).toUpperCase();
+  const cellphone = cleanDigits(member.whatsapp);
+  const cleanProfileId = String(profileId || "").trim();
+
+  const customerFields = {
+    name: String(member.nome || "").trim(),
+    email: emailTrim,
+    type: isPj ? "1" : "0"
+  };
+  if (cellphone) customerFields.cellphone = cellphone;
+  if (city) customerFields.city = city;
+  if (state) customerFields.state = state;
+  if (isPj) {
+    customerFields.cnpj = docClean;
+    customerFields.company_name = String(member.salao || member.nome || "").trim();
+  } else if (docClean) {
+    customerFields.cpf = docClean;
+  }
+  if (cleanProfileId) {
+    customerFields.profile_id = cleanProfileId;
+  }
+
+  if (existingId) {
+    await requestTrayAuthed(
+      "PUT",
+      (token) =>
+        `${trayAuth.apiAddress}/customers/${encodeURIComponent(existingId)}?access_token=${encodeURIComponent(token)}`,
+      { Customer: customerFields }
+    );
+    return {
+      action: "updated",
+      trayCustomerId: existingId,
+      profileId: cleanProfileId
+    };
+  }
+
+  const created = await requestTrayAuthed(
+    "POST",
+    (token) => `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}`,
+    { Customer: customerFields }
+  );
+  return {
+    action: "created",
+    trayCustomerId: extractTrayCustomerId(created),
+    profileId: cleanProfileId
+  };
 }
 
 // 3. Cache do catálogo público da Floractive Shop
@@ -527,6 +714,285 @@ async function handleApi(req, res, urlPath, searchParams) {
     }
   }
 
+  // ------------------------------------------------------------------------
+  // Rotas do Floractive Club (Inscrição pública, Login de Membros & Admin)
+  // ------------------------------------------------------------------------
+  if (req.method === "POST" && urlPath === "/api/club/inscricoes") {
+    try {
+      const body = await readRequestBody(req);
+      const nome = String(body.nome || "").trim();
+      const email = String(body.email || "").trim().toLowerCase();
+      const documento = String(body.documento || "").trim();
+      if (!nome || !email || !documento) {
+        return sendJson(res, 400, { error: "Informe nome, e-mail e CPF/CNPJ." });
+      }
+
+      const docClean = cleanDigits(documento);
+      const existing = clubData.members.find(
+        (m) =>
+          (email && m.email && m.email.toLowerCase() === email) ||
+          (docClean && cleanDigits(m.documento) === docClean)
+      );
+
+      if (existing) {
+        existing.nome = nome;
+        existing.salao = String(body.salao || existing.salao || "").trim();
+        existing.documento = documento;
+        existing.cidade_uf = String(body.cidade_uf || existing.cidade_uf || "").trim();
+        existing.whatsapp = String(body.whatsapp || existing.whatsapp || "").trim();
+        existing.email = email;
+        existing.instagram = String(body.instagram || existing.instagram || "").trim();
+        existing.tempo_atuacao = String(body.tempo_atuacao || existing.tempo_atuacao || "").trim();
+        existing.usa_floractive = String(body.usa_floractive || existing.usa_floractive || "").trim();
+        existing.compromisso_conteudo = String(
+          body.compromisso_conteudo || existing.compromisso_conteudo || ""
+        ).trim();
+        existing.interesses = Array.isArray(body.interesses) ? body.interesses : existing.interesses || [];
+        existing.detalhes = String(body.detalhes || existing.detalhes || "").trim();
+        existing.updatedAt = new Date().toISOString();
+        saveClubData();
+        return sendJson(res, 200, { ok: true, id: existing.id, protocolo: existing.protocolo, status: existing.status });
+      }
+
+      const protocolo = String(body.protocolo || `FLC-${Math.floor(100000 + Math.random() * 900000)}`).trim();
+      const record = {
+        id: crypto.randomBytes(6).toString("hex"),
+        protocolo,
+        nome,
+        salao: String(body.salao || "").trim(),
+        documento,
+        cidade_uf: String(body.cidade_uf || "").trim(),
+        whatsapp: String(body.whatsapp || "").trim(),
+        email,
+        instagram: String(body.instagram || "").trim(),
+        tempo_atuacao: String(body.tempo_atuacao || "").trim(),
+        usa_floractive: String(body.usa_floractive || "").trim(),
+        compromisso_conteudo: String(body.compromisso_conteudo || "").trim(),
+        interesses: Array.isArray(body.interesses) ? body.interesses : [],
+        detalhes: String(body.detalhes || "").trim(),
+        status: "pendente",
+        accessCode: "",
+        trayCustomerId: "",
+        trayAction: "",
+        trayProfileId: "",
+        traySyncedAt: null,
+        trayError: "",
+        createdAt: new Date().toISOString()
+      };
+      clubData.members.unshift(record);
+      saveClubData();
+      return sendJson(res, 201, { ok: true, id: record.id, protocolo: record.protocolo, status: record.status });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (req.method === "POST" && urlPath === "/api/club/login") {
+    try {
+      const body = await readRequestBody(req);
+      const allowDemo = process.env.ALLOW_DEMO_LOGIN !== "false";
+      const identifier = String(body.identifier || "").trim();
+      const password = String(body.password || "").trim();
+
+      if (
+        allowDemo &&
+        (body.demo === true ||
+          (identifier.toLowerCase() === "parceiro@floraclub.com.br" && password === "floraclub2026"))
+      ) {
+        return sendJson(res, 200, {
+          ok: true,
+          member: {
+            id: "demo",
+            displayName: body.demo ? "Juliana Costa" : "Parceiro Floraclub",
+            email: "parceiro@floraclub.com.br",
+            salao: "Studio Demonstração",
+            isDemo: true
+          }
+        });
+      }
+
+      if (!identifier || !password) {
+        return sendJson(res, 400, { error: "Informe seu e-mail ou CPF/CNPJ e sua senha de acesso." });
+      }
+
+      const idLower = identifier.toLowerCase();
+      const idDigits = cleanDigits(identifier);
+      const match = clubData.members.find(
+        (m) =>
+          (m.email && m.email.toLowerCase() === idLower) ||
+          (idDigits && cleanDigits(m.documento) === idDigits)
+      );
+
+      if (!match) {
+        return sendJson(res, 401, { error: "Cadastro não encontrado. Solicite sua inscrição no Floractive Club." });
+      }
+      if (match.status === "pendente") {
+        return sendJson(res, 401, {
+          error: "Seu cadastro ainda está em análise pelas equipes da Floractive. Aguarde a aprovação."
+        });
+      }
+      if (match.status !== "aprovado") {
+        return sendJson(res, 401, { error: "Este cadastro não está ativo no Floractive Club." });
+      }
+      if (String(match.accessCode || "").toUpperCase() !== password.toUpperCase()) {
+        return sendJson(res, 401, { error: "Senha de acesso inválida." });
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        member: {
+          id: match.id,
+          displayName: match.nome,
+          email: match.email,
+          salao: match.salao,
+          documento: match.documento,
+          isDemo: false
+        }
+      });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (req.method === "GET" && urlPath === "/api/admin/status") {
+    return sendJson(res, 200, {
+      adminConfigured: Boolean(CLUB_ADMIN_KEY),
+      authorized: isAdminAuthorized(req),
+      trayConnected: Boolean(trayAuth.accessToken),
+      trayClubProfileId: clubData.settings.trayClubProfileId || DEFAULT_TRAY_CLUB_PROFILE_ID || ""
+    });
+  }
+
+  if (urlPath.startsWith("/api/admin/")) {
+    if (!CLUB_ADMIN_KEY) {
+      return sendJson(res, 503, { error: "Defina CLUB_ADMIN_KEY nas variáveis de ambiente para ativar o painel admin." });
+    }
+    if (!isAdminAuthorized(req)) {
+      return sendJson(res, 401, { error: "Chave de administrador inválida ou ausente." });
+    }
+
+    if (req.method === "GET" && urlPath === "/api/admin/inscricoes") {
+      return sendJson(res, 200, {
+        settings: clubData.settings,
+        trayConnected: Boolean(trayAuth.accessToken),
+        members: clubData.members
+      });
+    }
+
+    if (req.method === "POST" && urlPath === "/api/admin/inscricoes") {
+      try {
+        const body = await readRequestBody(req);
+        const nome = String(body.nome || "").trim();
+        const email = String(body.email || "").trim().toLowerCase();
+        const documento = String(body.documento || "").trim();
+        if (!nome || !email || !documento) {
+          return sendJson(res, 400, { error: "Nome, e-mail e CPF/CNPJ são obrigatórios." });
+        }
+        const record = {
+          id: crypto.randomBytes(6).toString("hex"),
+          protocolo: `FLC-${Math.floor(100000 + Math.random() * 900000)}`,
+          nome,
+          salao: String(body.salao || "").trim(),
+          documento,
+          cidade_uf: String(body.cidade_uf || "").trim(),
+          whatsapp: String(body.whatsapp || "").trim(),
+          email,
+          instagram: String(body.instagram || "").trim(),
+          tempo_atuacao: String(body.tempo_atuacao || "").trim(),
+          usa_floractive: String(body.usa_floractive || "").trim(),
+          compromisso_conteudo: String(body.compromisso_conteudo || "").trim(),
+          interesses: [],
+          detalhes: String(body.detalhes || "").trim(),
+          status: "pendente",
+          accessCode: "",
+          trayCustomerId: "",
+          trayAction: "",
+          trayProfileId: "",
+          traySyncedAt: null,
+          trayError: "",
+          createdAt: new Date().toISOString()
+        };
+        clubData.members.unshift(record);
+        saveClubData();
+        return sendJson(res, 201, { ok: true, member: record });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "POST" && urlPath === "/api/admin/settings") {
+      try {
+        const body = await readRequestBody(req);
+        clubData.settings.trayClubProfileId = String(body.trayClubProfileId || "").trim();
+        saveClubData();
+        return sendJson(res, 200, { ok: true, settings: clubData.settings });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (req.method === "GET" && urlPath === "/api/admin/tray-profiles") {
+      try {
+        const profiles = await listTrayCustomerProfiles();
+        return sendJson(res, 200, { profiles });
+      } catch (err) {
+        return sendJson(res, 503, { error: err.message });
+      }
+    }
+
+    const approveMatch = urlPath.match(/^\/api\/admin\/inscricoes\/([^/]+)\/aprovar$/);
+    if (req.method === "POST" && approveMatch) {
+      const id = decodeURIComponent(approveMatch[1]);
+      const member = clubData.members.find((m) => m.id === id);
+      if (!member) return sendJson(res, 404, { error: "Cadastro não encontrado." });
+
+      let body = {};
+      try {
+        body = await readRequestBody(req);
+      } catch (_) {}
+
+      const customCode = String(body.accessCode || "").trim();
+      if (customCode) member.accessCode = customCode;
+      if (!member.accessCode) member.accessCode = generateAccessCode();
+
+      member.status = "aprovado";
+      member.approvedAt = member.approvedAt || new Date().toISOString();
+
+      const activeProfileId =
+        String(body.profileId || "").trim() ||
+        clubData.settings.trayClubProfileId ||
+        DEFAULT_TRAY_CLUB_PROFILE_ID;
+
+      try {
+        const syncRes = await syncMemberToTray(member, activeProfileId);
+        member.trayCustomerId = syncRes.trayCustomerId;
+        member.trayAction = syncRes.action;
+        member.trayProfileId = syncRes.profileId;
+        member.traySyncedAt = new Date().toISOString();
+        member.trayError = "";
+      } catch (err) {
+        member.trayError = err.message || "Erro ao sincronizar com a Tray.";
+      }
+
+      saveClubData();
+      return sendJson(res, 200, { ok: true, member });
+    }
+
+    const rejectMatch = urlPath.match(/^\/api\/admin\/inscricoes\/([^/]+)\/recusar$/);
+    if (req.method === "POST" && rejectMatch) {
+      const id = decodeURIComponent(rejectMatch[1]);
+      const member = clubData.members.find((m) => m.id === id);
+      if (!member) return sendJson(res, 404, { error: "Cadastro não encontrado." });
+
+      member.status = "recusado";
+      member.rejectedAt = new Date().toISOString();
+      saveClubData();
+      return sendJson(res, 200, { ok: true, member });
+    }
+
+    return sendJson(res, 404, { error: "Endpoint admin não encontrado." });
+  }
+
   return sendJson(res, 404, { error: "Endpoint da API não encontrado." });
 }
 
@@ -549,6 +1015,8 @@ const server = http.createServer((req, res) => {
       ? "/index.html"
       : urlPath === "/pedidos"
       ? "/pedidos.html"
+      : urlPath === "/admin" || urlPath === "/admin-club"
+      ? "/admin-club.html"
       : urlPath;
   const safePath = path.normalize(targetPath).replace(/^(\.\.[/\\])+/, "");
   const filePath = path.join(ROOT_DIR, safePath);
