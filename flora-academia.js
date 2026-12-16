@@ -183,26 +183,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  const cloneModules = (modules) => JSON.parse(JSON.stringify(modules));
+  const PROGRESS_STORAGE_KEY = 'fa_member_progress_v1';
+  const ADMIN_KEY_SESSION = 'floraclub_admin_key';
 
-  const loadCurriculum = () => {
+  const getStoredAdminKey = () => {
     try {
-      const saved = localStorage.getItem(CURRICULUM_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      return sessionStorage.getItem(ADMIN_KEY_SESSION) || '';
+    } catch (_) {
+      return '';
+    }
+  };
+
+  const setStoredAdminKey = (key) => {
+    try {
+      if (key) {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, key);
+      } else {
+        sessionStorage.removeItem(ADMIN_KEY_SESSION);
       }
     } catch (_) {}
-    return cloneModules(defaultCurriculumModules);
   };
 
-  let curriculumModules = loadCurriculum();
+  let memberProgress = { completed: {}, ratings: {} };
+  try {
+    const savedProg = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
+    if (savedProg && typeof savedProg === 'object') {
+      memberProgress = {
+        completed: savedProg.completed && typeof savedProg.completed === 'object' ? savedProg.completed : {},
+        ratings: savedProg.ratings && typeof savedProg.ratings === 'object' ? savedProg.ratings : {}
+      };
+    }
+  } catch (_) {}
 
-  const saveCurriculum = () => {
+  const saveMemberProgress = () => {
     try {
-      localStorage.setItem(CURRICULUM_STORAGE_KEY, JSON.stringify(curriculumModules));
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(memberProgress));
     } catch (_) {}
   };
+
+  const applyMemberProgress = (modules) => {
+    modules.forEach((mod) => {
+      (mod.lessons || []).forEach((lesson) => {
+        if (Object.prototype.hasOwnProperty.call(memberProgress.completed, lesson.id)) {
+          lesson.completed = Boolean(memberProgress.completed[lesson.id]);
+        }
+        if (Object.prototype.hasOwnProperty.call(memberProgress.ratings, lesson.id)) {
+          lesson.rating = Number(memberProgress.ratings[lesson.id]) || 5;
+        }
+      });
+    });
+    return modules;
+  };
+
+  const cloneModules = (modules) => JSON.parse(JSON.stringify(modules));
+
+  const serializeCurriculumForServer = () =>
+    curriculumModules.map((mod) => ({
+      id: mod.id,
+      title: mod.title,
+      lessons: (mod.lessons || []).map((lesson) => ({
+        id: lesson.id,
+        moduleId: lesson.moduleId,
+        moduleName: lesson.moduleName,
+        title: lesson.title,
+        duration: lesson.duration || '10:00',
+        thumb: lesson.thumb || './hero-poster.jpg',
+        youtubeUrl: lesson.youtubeUrl || '',
+        videoTime: lesson.videoTime || 0,
+        completed: false,
+        rating: 5,
+        description: lesson.description || '<p>Aula técnica oficial da Floractive Academy.</p>'
+      }))
+    }));
+
+  let curriculumModules = applyMemberProgress(cloneModules(defaultCurriculumModules));
 
   const getAllLessons = () => curriculumModules.flatMap((m) => m.lessons);
   let activeLessonId = getAllLessons()[0]?.id || 'l-101';
@@ -244,7 +298,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const stageModuleEyebrow = document.getElementById('faStageModuleEyebrow');
   const stageLessonTitle = document.getElementById('faStageLessonTitle');
   const stageLessonDesc = document.getElementById('faStageLessonDesc');
-  const lessonYoutube = document.getElementById('faLessonYoutube');
+  const videoWrapper = document.getElementById('faVideoWrapper');
+  const ytMount = document.getElementById('faYoutubeMount');
+  const ytShield = document.getElementById('faYoutubeShield');
+  const ytControls = document.getElementById('faYoutubeControls');
+  const ytPlayBtn = document.getElementById('faYtPlayBtn');
+  const ytTime = document.getElementById('faYtTime');
+  const ytSeek = document.getElementById('faYtSeek');
+  const ytMuteBtn = document.getElementById('faYtMuteBtn');
+  const ytFullscreenBtn = document.getElementById('faYtFullscreenBtn');
+  const ytEndOverlay = document.getElementById('faYoutubeEndOverlay');
+  const ytReplayBtn = document.getElementById('faYtReplayBtn');
+  const ytNextBtn = document.getElementById('faYtNextBtn');
   const lessonVideo = document.getElementById('faLessonVideo');
   const videoUnmutePill = document.getElementById('faVideoUnmutePill');
   const markCompleteBtn = document.getElementById('faMarkCompleteBtn');
@@ -454,9 +519,142 @@ document.addEventListener('DOMContentLoaded', () => {
     return match ? match[1] : '';
   };
 
+  const formatYtTime = (sec) => {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  };
+
+  let ytPlayer = null;
+  let ytPlayerReady = false;
+  let ytInitializing = false;
+  let pendingYoutubeId = '';
+  let ytProgressTimer = null;
+  let ytIsSeeking = false;
+
+  const stopYtProgressTimer = () => {
+    if (ytProgressTimer) {
+      window.clearInterval(ytProgressTimer);
+      ytProgressTimer = null;
+    }
+  };
+
+  const updateYtProgressUI = () => {
+    if (!ytPlayer || !ytPlayerReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+    const dur = ytPlayer.getDuration() || 0;
+    const cur = ytPlayer.getCurrentTime() || 0;
+    if (ytTime) ytTime.textContent = `${formatYtTime(cur)} / ${formatYtTime(dur)}`;
+    if (ytSeek && !ytIsSeeking && dur > 0) {
+      ytSeek.value = String(Math.round((cur / dur) * 1000));
+    }
+  };
+
+  const startYtProgressTimer = () => {
+    stopYtProgressTimer();
+    updateYtProgressUI();
+    ytProgressTimer = window.setInterval(updateYtProgressUI, 250);
+  };
+
+  const loadYouTubeApi = () =>
+    new Promise((resolve) => {
+      if (window.YT && window.YT.Player) return resolve(window.YT);
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevReady === 'function') prevReady();
+        resolve(window.YT);
+      };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    });
+
+  const toggleYtPlayPause = () => {
+    if (!ytPlayer || !ytPlayerReady || typeof ytPlayer.getPlayerState !== 'function') return;
+    const st = ytPlayer.getPlayerState();
+    if (window.YT && st === window.YT.PlayerState.PLAYING) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytEndOverlay?.classList.add('is-hidden');
+      ytPlayer.playVideo();
+    }
+  };
+
+  const toggleYtFullscreen = () => {
+    if (!videoWrapper) return;
+    if (!document.fullscreenElement) {
+      if (videoWrapper.requestFullscreen) videoWrapper.requestFullscreen().catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  };
+
+  if (videoWrapper) {
+    videoWrapper.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+  if (ytShield) {
+    ytShield.addEventListener('click', toggleYtPlayPause);
+    ytShield.addEventListener('dblclick', toggleYtFullscreen);
+  }
+  if (ytPlayBtn) ytPlayBtn.addEventListener('click', toggleYtPlayPause);
+  if (ytFullscreenBtn) ytFullscreenBtn.addEventListener('click', toggleYtFullscreen);
+  if (ytMuteBtn) {
+    ytMuteBtn.addEventListener('click', () => {
+      if (!ytPlayer || !ytPlayerReady || typeof ytPlayer.isMuted !== 'function') return;
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        ytMuteBtn.textContent = '🔊';
+        ytMuteBtn.setAttribute('aria-label', 'Silenciar');
+      } else {
+        ytPlayer.mute();
+        ytMuteBtn.textContent = '🔇';
+        ytMuteBtn.setAttribute('aria-label', 'Ativar som');
+      }
+    });
+  }
+  if (ytSeek) {
+    ytSeek.addEventListener('input', () => {
+      ytIsSeeking = true;
+    });
+    ytSeek.addEventListener('change', () => {
+      ytIsSeeking = false;
+      if (!ytPlayer || !ytPlayerReady || typeof ytPlayer.getDuration !== 'function') return;
+      const dur = ytPlayer.getDuration() || 0;
+      if (dur > 0) {
+        ytPlayer.seekTo((Number(ytSeek.value) / 1000) * dur, true);
+      }
+    });
+  }
+  if (ytReplayBtn) {
+    ytReplayBtn.addEventListener('click', () => {
+      ytEndOverlay?.classList.add('is-hidden');
+      if (ytPlayer && ytPlayerReady) {
+        ytPlayer.seekTo(0, true);
+        ytPlayer.playVideo();
+      }
+    });
+  }
+  if (ytNextBtn) {
+    ytNextBtn.addEventListener('click', () => {
+      const allLessons = getAllLessons();
+      const idx = allLessons.findIndex((l) => l.id === activeLessonId);
+      if (idx >= 0 && idx < allLessons.length - 1) openLessonPlayer(allLessons[idx + 1].id);
+    });
+  }
+
   const stopLessonMedia = () => {
     if (lessonVideo) lessonVideo.pause();
-    if (lessonYoutube && lessonYoutube.src) lessonYoutube.src = '';
+    stopYtProgressTimer();
+    pendingYoutubeId = '';
+    ytEndOverlay?.classList.add('is-hidden');
+    if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
+      try {
+        ytPlayer.pauseVideo();
+      } catch (_) {}
+    }
   };
 
   const showOverviewView = () => {
@@ -469,7 +667,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openLessonPlayer = (lessonId) => {
     const allLessons = getAllLessons();
-    const targetLesson = allLessons.find((l) => l.id === lessonId) || allLessons[0];
+    const currentIdx = allLessons.findIndex((l) => l.id === lessonId);
+    const targetLesson = currentIdx >= 0 ? allLessons[currentIdx] : allLessons[0];
     if (!targetLesson) return;
 
     activeLessonId = targetLesson.id;
@@ -485,9 +684,12 @@ document.addEventListener('DOMContentLoaded', () => {
     syncCompletionButtonUI(targetLesson.completed);
     syncStarRatingUI(targetLesson.rating || 5);
 
+    const hasNext = allLessons.findIndex((l) => l.id === targetLesson.id) < allLessons.length - 1;
+    if (ytNextBtn) ytNextBtn.classList.toggle('is-hidden', !hasNext);
+
     const youtubeId = extractYouTubeId(targetLesson.youtubeUrl);
 
-    if (youtubeId && lessonYoutube) {
+    if (youtubeId && ytMount) {
       if (lessonVideo) {
         lessonVideo.pause();
         lessonVideo.classList.add('is-hidden');
@@ -495,13 +697,88 @@ document.addEventListener('DOMContentLoaded', () => {
       if (videoUnmutePill) {
         videoUnmutePill.classList.add('is-hidden');
       }
-      lessonYoutube.classList.remove('is-hidden');
-      lessonYoutube.src = `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`;
-    } else {
-      if (lessonYoutube) {
-        lessonYoutube.src = '';
-        lessonYoutube.classList.add('is-hidden');
+      ytMount.classList.remove('is-hidden');
+      ytShield?.classList.remove('is-hidden');
+      ytControls?.classList.remove('is-hidden');
+      ytEndOverlay?.classList.add('is-hidden');
+      if (ytTime) ytTime.textContent = '0:00 / 0:00';
+      if (ytSeek) ytSeek.value = '0';
+
+      pendingYoutubeId = youtubeId;
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById(youtubeId);
+        startYtProgressTimer();
+      } else if (!ytInitializing) {
+        ytInitializing = true;
+        loadYouTubeApi().then((YT) => {
+          ytPlayer = new YT.Player('faYoutubeMount', {
+            videoId: pendingYoutubeId || youtubeId,
+            host: 'https://www.youtube-nocookie.com',
+            playerVars: {
+              autoplay: 1,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              rel: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              playsinline: 1,
+              origin: window.location.origin
+            },
+            events: {
+              onReady: (event) => {
+                ytPlayerReady = true;
+                ytInitializing = false;
+                if (!pendingYoutubeId) {
+                  event.target.pauseVideo();
+                  return;
+                }
+                if (typeof event.target.loadVideoById === 'function' && pendingYoutubeId !== youtubeId) {
+                  event.target.loadVideoById(pendingYoutubeId);
+                } else {
+                  event.target.playVideo();
+                }
+                startYtProgressTimer();
+              },
+              onStateChange: (event) => {
+                const PS = YT.PlayerState;
+                if (event.data === PS.PLAYING) {
+                  ytEndOverlay?.classList.add('is-hidden');
+                  if (ytPlayBtn) {
+                    ytPlayBtn.textContent = '❚❚';
+                    ytPlayBtn.setAttribute('aria-label', 'Pausar aula');
+                  }
+                  startYtProgressTimer();
+                } else if (event.data === PS.PAUSED) {
+                  if (ytPlayBtn) {
+                    ytPlayBtn.textContent = '▶';
+                    ytPlayBtn.setAttribute('aria-label', 'Reproduzir aula');
+                  }
+                } else if (event.data === PS.ENDED) {
+                  stopYtProgressTimer();
+                  if (ytPlayBtn) {
+                    ytPlayBtn.textContent = '▶';
+                    ytPlayBtn.setAttribute('aria-label', 'Reproduzir aula');
+                  }
+                  ytEndOverlay?.classList.remove('is-hidden');
+                }
+              }
+            }
+          });
+        });
       }
+    } else {
+      stopYtProgressTimer();
+      pendingYoutubeId = '';
+      if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (_) {}
+      }
+      ytMount?.classList.add('is-hidden');
+      ytShield?.classList.add('is-hidden');
+      ytControls?.classList.add('is-hidden');
+      ytEndOverlay?.classList.add('is-hidden');
       if (lessonVideo) {
         lessonVideo.classList.remove('is-hidden');
         lessonVideo.poster = targetLesson.thumb;
@@ -602,7 +879,8 @@ document.addEventListener('DOMContentLoaded', () => {
           if (checkTarget) {
             e.stopPropagation();
             lesson.completed = !lesson.completed;
-            saveCurriculum();
+            memberProgress.completed[lesson.id] = lesson.completed;
+            saveMemberProgress();
             if (lesson.id === activeLessonId) {
               syncCompletionButtonUI(lesson.completed);
             }
@@ -652,7 +930,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = allLessons.find((l) => l.id === activeLessonId);
       if (!current) return;
       current.completed = !current.completed;
-      saveCurriculum();
+      memberProgress.completed[current.id] = current.completed;
+      saveMemberProgress();
       syncCompletionButtonUI(current.completed);
       updateAllProgressIndicators();
       renderSidebar(sidebarSearchInput?.value || '');
@@ -666,7 +945,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = allLessons.find((l) => l.id === activeLessonId);
       if (current) {
         current.rating = val;
-        saveCurriculum();
+        memberProgress.ratings[current.id] = val;
+        saveMemberProgress();
       }
       syncStarRatingUI(val);
     });
@@ -857,6 +1137,112 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminLessonsList = document.getElementById('faAdminLessonsList');
   const adminExportBtn = document.getElementById('faAdminExportBtn');
   const adminResetBtn = document.getElementById('faAdminResetBtn');
+  const adminTabBtn = document.getElementById('faAdminTabBtn');
+  const adminKeyBar = document.getElementById('faAdminKeyBar');
+  const adminKeyStatus = document.getElementById('faAdminKeyStatus');
+  const adminKeyControls = document.getElementById('faAdminKeyControls');
+  const adminKeyInput = document.getElementById('faAdminKeyInput');
+  const adminUnlockBtn = document.getElementById('faAdminUnlockBtn');
+
+  const syncAdminKeyBarUI = (unlocked) => {
+    if (!adminKeyBar) return;
+    adminKeyBar.classList.toggle('is-unlocked', unlocked);
+    adminKeyControls?.classList.toggle('is-hidden', unlocked);
+    if (adminKeyStatus) {
+      adminKeyStatus.textContent = unlocked
+        ? 'Publicação global liberada · alterações salvas para todos os membros'
+        : 'Publicação global bloqueada · informe sua CLUB_ADMIN_KEY';
+    }
+  };
+
+  const verifyAdminKey = async (key) => {
+    const cleanKey = String(key || '').trim();
+    if (!cleanKey) {
+      syncAdminKeyBarUI(false);
+      return false;
+    }
+    try {
+      const res = await fetch('/api/admin/status', {
+        headers: { 'X-Admin-Key': cleanKey },
+        cache: 'no-store'
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.authorized) {
+        setStoredAdminKey(cleanKey);
+        syncAdminKeyBarUI(true);
+        adminTabBtn?.classList.remove('is-hidden');
+        return true;
+      }
+    } catch (_) {}
+    syncAdminKeyBarUI(false);
+    return false;
+  };
+
+  const syncCurriculumToServer = async (successMsg) => {
+    const adminKey = getStoredAdminKey();
+    if (!adminKey) {
+      showAdminFeedback('Informe e libere sua CLUB_ADMIN_KEY acima para publicar para todos os membros.', true);
+      return false;
+    }
+    try {
+      const res = await fetch('/api/admin/academy/aulas', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Key': adminKey
+        },
+        body: JSON.stringify({ modules: serializeCurriculumForServer() })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401) {
+          setStoredAdminKey('');
+          syncAdminKeyBarUI(false);
+        }
+        showAdminFeedback(data.error || 'Não foi possível salvar no servidor.', true);
+        return false;
+      }
+      showAdminFeedback(successMsg || 'Aulas salvas no servidor para todos os membros.');
+      return true;
+    } catch (_) {
+      showAdminFeedback('Erro de conexão ao salvar aulas no servidor.', true);
+      return false;
+    }
+  };
+
+  if (adminUnlockBtn && adminKeyInput) {
+    adminUnlockBtn.addEventListener('click', async () => {
+      const ok = await verifyAdminKey(adminKeyInput.value);
+      if (ok) {
+        adminKeyInput.value = '';
+        showAdminFeedback('Chave admin validada! Suas publicações agora valem para todos os membros.');
+      } else {
+        showAdminFeedback('CLUB_ADMIN_KEY inválida.', true);
+      }
+    });
+  }
+
+  const isAdminQuery = new URLSearchParams(window.location.search).get('admin') === '1';
+  if (isAdminQuery || getStoredAdminKey()) {
+    adminTabBtn?.classList.remove('is-hidden');
+  }
+  const storedKey = getStoredAdminKey();
+  if (storedKey) {
+    verifyAdminKey(storedKey).then((ok) => {
+      if (ok && isAdminQuery) {
+        if (!restoredMember) {
+          performLogin('Admin Floractive', {
+            displayName: 'Admin Floractive',
+            identifier: 'admin@floraclub',
+            skipRedirect: true
+          });
+        }
+        adminTabBtn?.click();
+      }
+    });
+  } else if (isAdminQuery && restoredMember) {
+    adminTabBtn?.click();
+  }
 
   const escapeHtml = (str) =>
     String(str || '')
@@ -997,7 +1383,7 @@ document.addEventListener('DOMContentLoaded', () => {
       row.querySelector('[data-admin-edit]')?.addEventListener('click', () => {
         startEditLesson(lesson.id);
       });
-      row.querySelector('[data-admin-delete]')?.addEventListener('click', () => {
+      row.querySelector('[data-admin-delete]')?.addEventListener('click', async () => {
         if (!window.confirm(`Remover a aula "${lesson.title}"?`)) return;
         const mod = curriculumModules.find((m) => m.id === lesson.moduleId);
         if (mod) {
@@ -1005,12 +1391,11 @@ document.addEventListener('DOMContentLoaded', () => {
           if (activeLessonId === lesson.id) {
             activeLessonId = getAllLessons()[0]?.id || '';
           }
-          saveCurriculum();
           updateAllProgressIndicators();
           renderSidebar(sidebarSearchInput?.value || '');
           renderAdminLessonsList();
           if (adminLessonIdInput?.value === lesson.id) resetAdminForm();
-          showAdminFeedback('Aula removida do catálogo.');
+          await syncCurriculumToServer('Aula removida do catálogo.');
         }
       });
 
@@ -1031,7 +1416,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (adminForm) {
-    adminForm.addEventListener('submit', (e) => {
+    adminForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const editingId = adminLessonIdInput?.value.trim() || '';
       const targetModuleId = parseInt(adminModuleSelect?.value || '1', 10);
@@ -1087,7 +1472,7 @@ document.addEventListener('DOMContentLoaded', () => {
             targetModule.lessons.push(existingLesson);
           }
         }
-        showAdminFeedback('Alterações salvas com sucesso.');
+        showAdminFeedback('Alterações salvas localmente...');
       } else {
         const newLesson = {
           id: `l-${Date.now()}`,
@@ -1104,14 +1489,15 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         targetModule.lessons.push(newLesson);
         openModuleIds.add(targetModule.id);
-        showAdminFeedback('Aula publicada na Floractive Academy.');
       }
 
-      saveCurriculum();
       updateAllProgressIndicators();
       renderSidebar(sidebarSearchInput?.value || '');
       renderAdminLessonsList();
       resetAdminForm();
+      await syncCurriculumToServer(
+        editingId ? 'Alterações salvas e publicadas para todos os membros.' : 'Aula publicada na Floractive Academy para todos os membros.'
+      );
     });
   }
 
@@ -1135,20 +1521,37 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (adminResetBtn) {
-    adminResetBtn.addEventListener('click', () => {
+    adminResetBtn.addEventListener('click', async () => {
       if (!window.confirm('Restaurar todas as aulas para o catálogo padrão original?')) return;
-      curriculumModules = cloneModules(defaultCurriculumModules);
-      saveCurriculum();
+      curriculumModules = applyMemberProgress(cloneModules(defaultCurriculumModules));
       activeLessonId = getAllLessons()[0]?.id || 'l-101';
       updateAllProgressIndicators();
       renderSidebar(sidebarSearchInput?.value || '');
       renderAdminLessonsList();
       resetAdminForm();
-      showAdminFeedback('Catálogo padrão restaurado.');
+      await syncCurriculumToServer('Catálogo padrão restaurado para todos os membros.');
     });
   }
+
+  const loadCurriculumFromServer = async () => {
+    try {
+      const res = await fetch('/api/academy/aulas', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.modules) && data.modules.length > 0) {
+        curriculumModules = applyMemberProgress(cloneModules(data.modules));
+        if (!getAllLessons().some((l) => l.id === activeLessonId)) {
+          activeLessonId = getAllLessons()[0]?.id || 'l-101';
+        }
+        updateAllProgressIndicators();
+        renderSidebar(sidebarSearchInput?.value || '');
+        renderAdminLessonsList();
+      }
+    } catch (_) {}
+  };
 
   updateAllProgressIndicators();
   renderSidebar('');
   renderAdminLessonsList();
+  loadCurriculumFromServer();
 });

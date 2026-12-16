@@ -38,6 +38,33 @@ const CLUB_DATA_FILE = process.env.CLUB_DATA_FILE
   : path.join(path.dirname(TOKENS_FILE), "club-membros.json");
 const CLUB_ADMIN_KEY = (process.env.CLUB_ADMIN_KEY || "").trim();
 const DEFAULT_TRAY_CLUB_PROFILE_ID = (process.env.TRAY_CLUB_PROFILE_ID || "").trim();
+const ACADEMY_DATA_FILE = process.env.ACADEMY_DATA_FILE
+  ? path.resolve(process.env.ACADEMY_DATA_FILE)
+  : path.join(path.dirname(TOKENS_FILE), "academy-aulas.json");
+
+function loadAcademyData() {
+  try {
+    if (fs.existsSync(ACADEMY_DATA_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(ACADEMY_DATA_FILE, "utf8"));
+      if (parsed && Array.isArray(parsed.modules) && parsed.modules.length > 0) {
+        return {
+          modules: parsed.modules,
+          updatedAt: parsed.updatedAt || null
+        };
+      }
+    }
+  } catch (_) {}
+  return { modules: null, updatedAt: null };
+}
+
+let academyData = loadAcademyData();
+
+function saveAcademyData() {
+  try {
+    fs.mkdirSync(path.dirname(ACADEMY_DATA_FILE), { recursive: true });
+    fs.writeFileSync(ACADEMY_DATA_FILE, JSON.stringify(academyData, null, 2));
+  } catch (_) {}
+}
 
 function createDefaultClubData() {
   return {
@@ -854,6 +881,13 @@ async function handleApi(req, res, urlPath, searchParams) {
     }
   }
 
+  if (req.method === "GET" && urlPath === "/api/academy/aulas") {
+    return sendJson(res, 200, {
+      modules: academyData.modules,
+      updatedAt: academyData.updatedAt
+    });
+  }
+
   if (req.method === "GET" && urlPath === "/api/admin/status") {
     return sendJson(res, 200, {
       adminConfigured: Boolean(CLUB_ADMIN_KEY),
@@ -988,6 +1022,33 @@ async function handleApi(req, res, urlPath, searchParams) {
       member.rejectedAt = new Date().toISOString();
       saveClubData();
       return sendJson(res, 200, { ok: true, member });
+    }
+
+    if (req.method === "PUT" && urlPath === "/api/admin/academy/aulas") {
+      try {
+        const body = await readRequestBody(req);
+        const modules = body && body.modules;
+        if (!Array.isArray(modules) || modules.length === 0) {
+          return sendJson(res, 400, { error: "Lista de módulos inválida." });
+        }
+        academyData = {
+          modules,
+          updatedAt: new Date().toISOString()
+        };
+        saveAcademyData();
+        const totalLessons = modules.reduce(
+          (acc, m) => acc + (Array.isArray(m && m.lessons) ? m.lessons.length : 0),
+          0
+        );
+        return sendJson(res, 200, {
+          ok: true,
+          modulesCount: modules.length,
+          totalLessons,
+          updatedAt: academyData.updatedAt
+        });
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message });
+      }
     }
 
     return sendJson(res, 404, { error: "Endpoint admin não encontrado." });

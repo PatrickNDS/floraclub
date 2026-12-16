@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./variables.css" />
-  <link rel="stylesheet" href="./flora-academia.css" />
+  <link rel="stylesheet" href="./flora-academia.css?v=20261216" />
 </head>
 
 <body>
@@ -249,7 +249,7 @@
         <button type="button" class="fa-tab-btn is-active" data-fa-tab="conteudos">Conteúdos</button>
         <button type="button" class="fa-tab-btn" data-fa-tab="ciclo">Ciclo Mensal &amp; Avisos WhatsApp</button>
         <button type="button" class="fa-tab-btn" data-fa-tab="sobre">Sobre</button>
-        <button type="button" class="fa-tab-btn" data-fa-tab="admin">Painel Admin · Vídeos</button>
+        <button type="button" class="fa-tab-btn is-hidden" id="faAdminTabBtn" data-fa-tab="admin">Painel Admin · Vídeos</button>
       </div>
 
       <!-- TAB 1: CONTEÚDOS -->
@@ -465,6 +465,14 @@
             Cole o link <strong>Não Listado</strong> do YouTube para publicar ou atualizar qualquer aula da Floractive Academy.
           </p>
 
+          <div class="fa-admin-key-bar" id="faAdminKeyBar">
+            <span class="fa-admin-key-bar__status" id="faAdminKeyStatus">Publicação global bloqueada · informe sua CLUB_ADMIN_KEY</span>
+            <div class="fa-admin-key-bar__controls" id="faAdminKeyControls">
+              <input type="password" id="faAdminKeyInput" placeholder="CLUB_ADMIN_KEY" autocomplete="off" />
+              <button type="button" class="fa-btn-secondary" id="faAdminUnlockBtn">Liberar publicação</button>
+            </div>
+          </div>
+
           <form class="fa-admin-form" id="faAdminLessonForm">
             <input type="hidden" id="faAdminLessonId" value="" />
 
@@ -606,10 +614,26 @@
         <div class="fa-lesson-eyebrow" id="faStageModuleEyebrow">Introdução</div>
         <h1 class="fa-lesson-title" id="faStageLessonTitle">Sobre o Evento</h1>
 
-        <div class="fa-video-wrapper">
-          <iframe id="faLessonYoutube" class="fa-video-iframe is-hidden" title="Player da aula Floractive Academy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="fa-video-wrapper" id="faVideoWrapper">
+          <div id="faYoutubeMount" class="fa-yt-mount is-hidden"></div>
+          <div id="faYoutubeShield" class="fa-yt-shield is-hidden" aria-label="Reproduzir ou pausar aula"></div>
+
+          <div class="fa-yt-controls is-hidden" id="faYoutubeControls">
+            <button type="button" class="fa-yt-btn" id="faYtPlayBtn" aria-label="Pausar aula">❚❚</button>
+            <span class="fa-yt-time" id="faYtTime">0:00 / 0:00</span>
+            <input type="range" class="fa-yt-seek" id="faYtSeek" min="0" max="1000" value="0" aria-label="Linha do tempo" />
+            <button type="button" class="fa-yt-btn" id="faYtMuteBtn" aria-label="Silenciar">🔊</button>
+            <button type="button" class="fa-yt-btn" id="faYtFullscreenBtn" aria-label="Tela cheia">⛶</button>
+          </div>
+
+          <div class="fa-yt-end-overlay is-hidden" id="faYoutubeEndOverlay">
+            <img src="./logo-floractive-academy-white.png" alt="Floractive Academy" class="fa-yt-end-overlay__logo" />
+            <p class="fa-yt-end-overlay__title">Aula concluída</p>
+            <div class="fa-yt-end-overlay__actions">
+              <button type="button" class="fa-btn-secondary" id="faYtReplayBtn">Assistir novamente</button>
+              <button type="button" class="fa-btn-primary" id="faYtNextBtn">Próxima aula →</button>
+            </div>
+          </div>
 
           <video id="faLessonVideo" controls playsinline preload="none" poster="./hero-poster.jpg">
             <source src="./hero-video.mp4" type="video/mp4" />
@@ -693,7 +717,7 @@
     </aside>
   </div>
 
-  <script src="./flora-academia.js?v=20261215"></script>
+  <script src="./flora-academia.js?v=20261216"></script>
 </body>
 
 </html>
