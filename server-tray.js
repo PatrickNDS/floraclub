@@ -217,7 +217,10 @@ function sendCompressed(req, res, status, headers, buffer) {
 }
 
 function sendJson(res, status, data) {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  });
   res.end(JSON.stringify(data));
 }
 

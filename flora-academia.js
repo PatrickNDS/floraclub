@@ -219,8 +219,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (userAvatarInitials) userAvatarInitials.textContent = initials;
 
     if (loginScreen) loginScreen.classList.add('is-hidden');
-    updateAllProgressIndicators();
-    renderSidebar('');
+    if (typeof renderModulesGrid === 'function') renderModulesGrid(overviewSearchInput?.value || '');
+    if (typeof updateAllProgressIndicators === 'function') updateAllProgressIndicators();
+    if (typeof renderSidebar === 'function') renderSidebar('');
+    if (typeof loadCurriculumFromServer === 'function') loadCurriculumFromServer();
   };
 
   const showLoginError = (msg) => {
@@ -294,20 +296,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedSession = JSON.parse(localStorage.getItem(MEMBER_SESSION_KEY) || 'null');
     if (savedSession && savedSession.active) restoredMember = savedSession;
   } catch (_) {}
-
-  if (restoredMember) {
-    if (nextTarget === 'pedidos') {
-      window.location.replace('./pedidos.html');
-    } else {
-      performLogin(restoredMember.identifier || restoredMember.displayName, { skipRedirect: true });
-    }
-  } else if (nextTarget === 'pedidos') {
-    const loginSub = document.querySelector('.fa-login-card__subtitle');
-    if (loginSub) {
-      loginSub.textContent =
-        'Faça login com sua conta de membro do Floractive Club para acessar a Plataforma de Pedidos (até 40% OFF).';
-    }
-  }
 
   /* ------------------------------------------------------------------------
      4. PROGRESS CALCULATION & DYNAMIC MODULES GRID
@@ -1530,7 +1518,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadCurriculumFromServer = async () => {
     try {
-      const res = await fetch('/api/academy/aulas', { cache: 'no-store' });
+      const res = await fetch('/api/academy/aulas?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       if (data && Array.isArray(data.modules)) {
@@ -1553,5 +1541,21 @@ document.addEventListener('DOMContentLoaded', () => {
   updateAllProgressIndicators();
   renderSidebar('');
   renderAdminLessonsList();
-  loadCurriculumFromServer();
+
+  if (restoredMember) {
+    if (nextTarget === 'pedidos') {
+      window.location.replace('./pedidos.html');
+    } else {
+      performLogin(restoredMember.identifier || restoredMember.displayName, { skipRedirect: true });
+    }
+  } else {
+    if (nextTarget === 'pedidos') {
+      const loginSub = document.querySelector('.fa-login-card__subtitle');
+      if (loginSub) {
+        loginSub.textContent =
+          'Faça login com sua conta de membro do Floractive Club para acessar a Plataforma de Pedidos (até 40% OFF).';
+      }
+    }
+    loadCurriculumFromServer();
+  }
 });
