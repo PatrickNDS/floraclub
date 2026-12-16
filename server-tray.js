@@ -823,16 +823,6 @@ async function handleApi(req, res, urlPath, searchParams) {
 
       if (allowDemo) {
         const testAccounts = {
-          "parceiro@floraclub.com.br": {
-            password: "floraclub2026",
-            member: {
-              id: "demo",
-              displayName: "Parceiro Floraclub",
-              email: "parceiro@floraclub.com.br",
-              salao: "Studio Demonstração",
-              isDemo: true
-            }
-          },
           "teste1@floraclub.com.br": {
             password: "floraclub1",
             member: {
@@ -856,18 +846,6 @@ async function handleApi(req, res, urlPath, searchParams) {
         };
 
         const testAccount = testAccounts[identifier.toLowerCase()];
-        if (body.demo === true) {
-          return sendJson(res, 200, {
-            ok: true,
-            member: {
-              id: "demo",
-              displayName: "Juliana Costa",
-              email: "parceiro@floraclub.com.br",
-              salao: "Studio Demonstração",
-              isDemo: true
-            }
-          });
-        }
         if (testAccount && password === testAccount.password) {
           return sendJson(res, 200, {
             ok: true,

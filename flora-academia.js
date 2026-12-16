@@ -125,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('faLoginForm');
   const loginEmailInput = document.getElementById('faLoginEmail');
   const loginPasswordInput = document.getElementById('faLoginPassword');
-  const quickDemoBtn = document.getElementById('faQuickDemoBtn');
   const forgotLink = document.getElementById('faForgotLink');
   const logoutBtn = document.getElementById('faLogoutBtn');
   const userAvatarInitials = document.getElementById('faUserAvatarInitials');
@@ -272,12 +271,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (quickDemoBtn) {
-    quickDemoBtn.addEventListener('click', () => {
-      performLogin('Juliana Costa', { displayName: 'Juliana Costa', identifier: 'demo@floraclub.com.br' });
-    });
-  }
-
   if (forgotLink) {
     forgotLink.addEventListener('click', (e) => {
       e.preventDefault();
@@ -302,9 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedSession && savedSession.active) restoredMember = savedSession;
   } catch (_) {}
 
-  if (window.location.search.includes('demo=1')) {
-    performLogin('Juliana Costa');
-  } else if (restoredMember) {
+  if (restoredMember) {
     if (nextTarget === 'pedidos') {
       window.location.replace('./pedidos.html');
     } else {
