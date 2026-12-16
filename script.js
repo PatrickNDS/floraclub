@@ -752,7 +752,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `Olá, <strong>${nome}</strong> (${salao}${instagram ? " • " + instagram : ""}). ` +
           `Seu perfil foi encaminhado para análise conjunta das equipes de <strong>Marketing, Comercial e Técnica da Floractive</strong>.<br/>` +
           `<span style="display:inline-block;margin-top:0.45rem;font-size:0.85rem;"><strong>Status Preliminar:</strong> ${statusNivel}. Retornaremos pelo seu WhatsApp e e-mail cadastrados.</span>` +
-          `<div style="margin-top:0.75rem;font-size:0.85rem;color:#4B3122;">Após a aprovação do seu perfil, enviaremos seu acesso de membro para a <strong>Floractive Academy</strong> e para a <strong>Plataforma de Pedidos (até 40% OFF)</strong>.</div>`;
+          `<div style="margin-top:0.75rem;font-size:0.85rem;color:#4B3122;">Após a pré-aprovação, você receberá acesso à <strong>Plataforma de Pedidos (até 40% OFF)</strong> para realizar sua 1ª compra. Assim que o pagamento for confirmado, a <strong>Floractive Academy</strong> será ativada para você.</div>`;
         formSuccessBanner.classList.add("is-visible");
       }
       floraclubForm.reset();

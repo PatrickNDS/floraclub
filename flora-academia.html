@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./variables.css" />
-  <link rel="stylesheet" href="./flora-academia.css?v=20261216c" />
+  <link rel="stylesheet" href="./flora-academia.css?v=20261216f" />
 </head>
 
 <body>
@@ -117,6 +117,29 @@
 
       <div class="fa-login-footer">
         Ainda não faz parte do Floraclub? <a href="./index.html#inscricao">Cadastre-se no Floractive Club →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gate de Ativação: Liberar Academy após 1ª compra confirmada -->
+  <section class="fa-activation-gate is-hidden" id="faActivationGate" aria-label="Ativação do Floractive Club">
+    <div class="fa-activation-card">
+      <div class="fa-activation-card__brand">
+        <img src="./logo-floractive-academy-white.png" alt="Floractive Academy" class="fa-login-card__logo fa-login-card__logo--dark" />
+        <img src="./logo-floractive-academy-black.png" alt="Floractive Academy" class="fa-login-card__logo fa-login-card__logo--light" />
+      </div>
+      <span class="fa-login-card__eyebrow">Pré-cadastro aprovado · Falta 1 passo</span>
+      <h1 class="fa-activation-card__title">Olá, <span id="faGateMemberName">Parceiro</span>! Falta só a sua 1ª compra para ativar a Floractive Academy</h1>
+      <p class="fa-activation-card__desc">
+        Seu acesso à <strong>Plataforma de Pedidos direto da fábrica (40% OFF)</strong> já está liberado. Assim que o pagamento do seu 1º pedido for confirmado, o conteúdo completo da Floractive Academy será liberado automaticamente aqui.
+      </p>
+      <div class="fa-activation-card__actions">
+        <a href="./pedidos.html" class="fa-btn-primary">Fazer minha 1ª compra (40% OFF) →</a>
+        <button type="button" class="fa-btn-outline" id="faCheckPurchaseBtn">Já paguei · Verificar liberação</button>
+      </div>
+      <div class="fa-gate-feedback is-hidden" id="faGateFeedback" role="status"></div>
+      <div class="fa-activation-card__footer">
+        <button type="button" class="fa-back-link" id="faGateLogoutBtn">Sair da conta</button>
       </div>
     </div>
   </section>
@@ -235,13 +258,12 @@
       </div>
     </section>
 
-    <!-- Lower Content Area: Tabs (`Conteúdos` | `Ciclo Mensal & Avisos WhatsApp` | `Sobre` | `Painel Admin · Vídeos`) -->
+    <!-- Lower Content Area: Tabs (`Conteúdos` | `Ciclo Mensal & Avisos WhatsApp` | `Sobre`) -->
     <section class="fa-overview-body">
       <div class="fa-tabs-bar">
         <button type="button" class="fa-tab-btn is-active" data-fa-tab="conteudos">Conteúdos</button>
         <button type="button" class="fa-tab-btn" data-fa-tab="ciclo">Ciclo Mensal &amp; Avisos WhatsApp</button>
         <button type="button" class="fa-tab-btn" data-fa-tab="sobre">Sobre</button>
-        <button type="button" class="fa-tab-btn is-hidden" id="faAdminTabBtn" data-fa-tab="admin">Painel Admin · Vídeos</button>
       </div>
 
       <!-- TAB 1: CONTEÚDOS -->
@@ -358,130 +380,6 @@
           Todo o progresso de aulas, publicações mensais e histórico de compras é acompanhado pelas equipes de Marketing, Comercial e Técnica para evolução entre os níveis Inicial, Intermediário e Avançado.
         </p>
       </div>
-
-      <!-- TAB 4: PAINEL ADMIN — GERENCIAR AULAS & VÍDEOS YOUTUBE -->
-      <div class="fa-admin-panel" id="faTabAdmin">
-        <div class="fa-minimal-box">
-          <div class="fa-minimal-box__label">Administração de Conteúdo</div>
-          <h3 class="fa-minimal-box__title" id="faAdminFormHeading">Adicionar nova aula</h3>
-          <p class="fa-minimal-box__desc">
-            Cole o link <strong>Não Listado</strong> do YouTube para publicar ou atualizar qualquer aula da Floractive Academy.
-          </p>
-
-          <div class="fa-admin-key-bar" id="faAdminKeyBar">
-            <span class="fa-admin-key-bar__status" id="faAdminKeyStatus">Publicação global bloqueada · informe sua CLUB_ADMIN_KEY</span>
-            <div class="fa-admin-key-bar__controls" id="faAdminKeyControls">
-              <input type="password" id="faAdminKeyInput" placeholder="CLUB_ADMIN_KEY" autocomplete="off" />
-              <button type="button" class="fa-btn-secondary" id="faAdminUnlockBtn">Liberar publicação</button>
-            </div>
-          </div>
-
-          <form class="fa-admin-form" id="faAdminLessonForm">
-            <input type="hidden" id="faAdminLessonId" value="" />
-
-            <div class="fa-field">
-              <label for="faAdminModuleSelect">Módulo de destino</label>
-              <select id="faAdminModuleSelect" class="fa-input" required>
-                <option value="__new__">+ Criar novo módulo / curso</option>
-              </select>
-            </div>
-
-            <div class="fa-field" id="faAdminNewModuleField">
-              <label for="faAdminNewModuleInput">Nome do módulo / curso</label>
-              <input type="text" id="faAdminNewModuleInput" class="fa-input" placeholder="Ex.: Boas-vindas, W One, Colorimetria..." />
-            </div>
-
-            <div class="fa-field">
-              <label for="faAdminTitleInput">Título da aula</label>
-              <input type="text" id="faAdminTitleInput" class="fa-input"
-                placeholder="Ex.: Aula 01 - Boas-vindas ao Floraclub" required />
-            </div>
-
-            <div class="fa-field">
-              <label for="faAdminYoutubeInput">Link do YouTube (Não Listado)</label>
-              <input type="url" id="faAdminYoutubeInput" class="fa-input" placeholder="https://youtu.be/..." />
-            </div>
-
-            <div class="fa-admin-preview is-hidden" id="faAdminYtPreview">
-              <img id="faAdminYtThumb" src="" alt="Prévia do vídeo" />
-              <div class="fa-admin-preview__info">
-                <span class="fa-admin-badge is-youtube">YouTube detectado</span>
-                <div id="faAdminYtIdText">ID: —</div>
-              </div>
-            </div>
-
-            <div class="fa-admin-row-2">
-              <div class="fa-field">
-                <label for="faAdminDurationInput">Duração</label>
-                <input type="text" id="faAdminDurationInput" class="fa-input" placeholder="12:40" value="10:00"
-                  required />
-              </div>
-
-              <div class="fa-field">
-                <label for="faAdminThumbSelect">Capa da aula</label>
-                <select id="faAdminThumbSelect" class="fa-input">
-                  <option value="auto-youtube">Capa automática do YouTube</option>
-                  <option value="./hero-poster.jpg">Capa W One (Padrão)</option>
-                  <option value="./derik.jpg">Educador Derik Cirilco</option>
-                  <option value="./severo.jpg">Embaixador Severo Muniz</option>
-                  <option value="./DSC00035.jpg.jpeg">Loiros Saudáveis</option>
-                  <option value="./CampanhaBrasilProtein-394.jpg.jpeg">Brasil Protein</option>
-                  <option value="./EnsaioRitualDosAnjos-912.jpg.jpeg">Ritual dos Anjos (Cachos)</option>
-                  <option value="./EnsaioRitualDosAnjos-38.jpg.jpeg">Prática em Salão</option>
-                  <option value="./EnsaioRitualDosAnjos-258.jpg.jpeg">Transformação em Salão</option>
-                  <option value="./15.png">Produtos Floractive</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="fa-field">
-              <label for="faAdminDescInput">Descrição da aula</label>
-              <textarea id="faAdminDescInput" class="fa-textarea" rows="3"
-                placeholder="Resumo do protocolo técnico, pontos de atenção e links de apoio..."></textarea>
-            </div>
-
-            <div class="fa-admin-form-actions">
-              <button type="submit" class="fa-btn-primary" id="faAdminSubmitBtn">
-                Publicar aula
-              </button>
-              <button type="button" class="fa-btn-outline is-hidden" id="faAdminCancelEditBtn">
-                Cancelar edição
-              </button>
-            </div>
-
-            <div class="fa-admin-feedback is-hidden" id="faAdminFeedback" role="status"></div>
-            </form>
-          </div>
-
-          <div class="fa-minimal-box">
-            <div class="fa-admin-list-header">
-              <div>
-                <div class="fa-minimal-box__label">Catálogo Publicado</div>
-                <h3 class="fa-minimal-box__title" style="margin-bottom: 0;">Aulas e vídeos cadastrados</h3>
-              </div>
-              <span class="fa-admin-count" id="faAdminCountLabel">0 aulas</span>
-            </div>
-
-            <div class="fa-admin-filter-row">
-              <select id="faAdminFilterModule" class="fa-input" aria-label="Filtrar aulas por módulo">
-                <option value="all">Todos os módulos</option>
-              </select>
-            </div>
-
-            <div class="fa-admin-lessons-list" id="faAdminLessonsList">
-              <!-- Populated by flora-academia.js -->
-            </div>
-
-            <div class="fa-admin-footer-actions">
-              <button type="button" class="fa-btn-outline" id="faAdminExportBtn">
-                Copiar JSON das aulas
-              </button>
-              <button type="button" class="fa-btn-outline" id="faAdminResetBtn">
-                Limpar catálogo
-              </button>
-            </div>
-          </div>
-        </div>
     </section>
   </main>
 
@@ -620,7 +518,7 @@
     </aside>
   </div>
 
-  <script src="./flora-academia.js?v=20261216e"></script>
+  <script src="./flora-academia.js?v=20261216f"></script>
 </body>
 
 </html>

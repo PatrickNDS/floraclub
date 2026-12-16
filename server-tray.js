@@ -69,7 +69,9 @@ function saveAcademyData() {
 function createDefaultClubData() {
   return {
     settings: {
-      trayClubProfileId: DEFAULT_TRAY_CLUB_PROFILE_ID
+      trayClubProfileId: DEFAULT_TRAY_CLUB_PROFILE_ID,
+      minFirstOrderValue: 0,
+      allowTestUsers: process.env.ALLOW_DEMO_LOGIN !== "false"
     },
     members: []
   };
@@ -79,17 +81,29 @@ function loadClubData() {
   try {
     if (fs.existsSync(CLUB_DATA_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(CLUB_DATA_FILE, "utf8"));
+      const parsedSettings = (parsed && parsed.settings) || {};
       return {
         settings: {
-          trayClubProfileId:
-            (parsed && parsed.settings && parsed.settings.trayClubProfileId) ||
-            DEFAULT_TRAY_CLUB_PROFILE_ID
+          trayClubProfileId: parsedSettings.trayClubProfileId || DEFAULT_TRAY_CLUB_PROFILE_ID,
+          minFirstOrderValue: Math.max(0, Number(parsedSettings.minFirstOrderValue) || 0),
+          allowTestUsers:
+            typeof parsedSettings.allowTestUsers === "boolean"
+              ? parsedSettings.allowTestUsers
+              : process.env.ALLOW_DEMO_LOGIN !== "false"
         },
         members: Array.isArray(parsed && parsed.members) ? parsed.members : []
       };
     }
   } catch (_) {}
   return createDefaultClubData();
+}
+
+function isMemberAcademyActive(member) {
+  return Boolean(member && (member.status === "ativo" || member.status === "aprovado"));
+}
+
+function isMemberPedidosAllowed(member) {
+  return Boolean(member && (member.status === "aguardando_compra" || isMemberAcademyActive(member)));
 }
 
 let clubData = loadClubData();
@@ -495,6 +509,98 @@ async function syncMemberToTray(member, profileId) {
   };
 }
 
+async function checkTrayFirstPurchase(member) {
+  let customerId = String(member.trayCustomerId || "").trim();
+  const docClean = cleanDigits(member.documento);
+  const emailTrim = String(member.email || "").trim().toLowerCase();
+  const isPj = docClean.length > 11;
+
+  if (!customerId && docClean) {
+    try {
+      const docParam = isPj ? `cnpj=${encodeURIComponent(docClean)}` : `cpf=${encodeURIComponent(docClean)}`;
+      const byDoc = await requestTrayAuthed(
+        "GET",
+        (token) => `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}&${docParam}`
+      );
+      customerId = extractTrayCustomerId(byDoc);
+    } catch (_) {}
+  }
+
+  if (!customerId && emailTrim) {
+    try {
+      const byEmail = await requestTrayAuthed(
+        "GET",
+        (token) => `${trayAuth.apiAddress}/customers?access_token=${encodeURIComponent(token)}&email=${encodeURIComponent(emailTrim)}`
+      );
+      customerId = extractTrayCustomerId(byEmail);
+    } catch (_) {}
+  }
+
+  const data = await requestTrayAuthed("GET", (token) => {
+    const base = `${trayAuth.apiAddress}/orders?access_token=${encodeURIComponent(token)}&sort=id_desc`;
+    return customerId ? `${base}&customer_id=${encodeURIComponent(customerId)}&limit=20` : `${base}&limit=50`;
+  });
+
+  const rawOrders = [];
+  if (Array.isArray(data && data.Orders)) rawOrders.push(...data.Orders);
+  else if (Array.isArray(data && data.Order)) rawOrders.push(...data.Order);
+  else if (data && data.Order && typeof data.Order === "object") rawOrders.push(data.Order);
+  else if (Array.isArray(data)) rawOrders.push(...data);
+
+  const minVal = Math.max(0, Number(clubData.settings.minFirstOrderValue) || 0);
+  const orders = rawOrders
+    .map((entry) => (entry && entry.Order) || entry)
+    .filter((o) => {
+      if (!o || typeof o !== "object") return false;
+      if (customerId) return true;
+      const cust = o.Customer || o.customer || {};
+      const oEmail = String(cust.email || o.customer_email || "").trim().toLowerCase();
+      const oDoc = cleanDigits(cust.cpf || cust.cnpj || o.cpf || o.cnpj || "");
+      return Boolean((emailTrim && oEmail && oEmail === emailTrim) || (docClean && oDoc && oDoc === docClean));
+    });
+
+  const paidOrder = orders.find((order) => {
+    const statusStr = String(order.status || "").toLowerCase();
+    const isBad = /cancel|recus|estorn|aguard|pendent|aberto/.test(statusStr);
+    if (isBad) return false;
+    const payDate = String(order.payment_date || "").trim();
+    const hasPayDate = Boolean(payDate && !payDate.startsWith("0000-00-00"));
+    const isPaidStatus = /pago|aprov|envi|entreg|fatur|finaliz|conclu/.test(statusStr);
+    const totalNum = Number(String(order.total || 0).replace(",", ".")) || 0;
+    return (hasPayDate || isPaidStatus) && totalNum >= minVal;
+  });
+
+  if (!paidOrder) {
+    return {
+      confirmed: false,
+      message: minVal > 0
+        ? `Nenhum pedido pago a partir de R$ ${minVal.toFixed(2).replace(".", ",")} encontrado na Tray para este cadastro.`
+        : "Nenhum pedido pago encontrado na Tray ainda para este cadastro."
+    };
+  }
+
+  const orderTotal = Number(String(paidOrder.total || 0).replace(",", ".")) || 0;
+  member.status = "ativo";
+  member.firstPurchaseConfirmed = true;
+  member.firstOrderId = String(paidOrder.id || "");
+  member.firstOrderTotal = orderTotal;
+  member.firstOrderStatus = String(paidOrder.status || "Pago");
+  member.firstPurchaseConfirmedAt = new Date().toISOString();
+  if (customerId && !member.trayCustomerId) member.trayCustomerId = customerId;
+  saveClubData();
+
+  return {
+    confirmed: true,
+    message: `Pedido #${member.firstOrderId} confirmado! Floractive Academy liberada.`,
+    order: {
+      id: member.firstOrderId,
+      total: orderTotal,
+      status: member.firstOrderStatus,
+      date: String(paidOrder.payment_date || paidOrder.date || "")
+    }
+  };
+}
+
 // 3. Cache do catálogo público da Floractive Shop
 let catalogCache = {
   updatedAt: 0,
@@ -820,7 +926,7 @@ async function handleApi(req, res, urlPath, searchParams) {
   if (req.method === "POST" && urlPath === "/api/club/login") {
     try {
       const body = await readRequestBody(req);
-      const allowDemo = process.env.ALLOW_DEMO_LOGIN !== "false";
+      const allowDemo = process.env.ALLOW_DEMO_LOGIN !== "false" && clubData.settings.allowTestUsers !== false;
       const identifier = String(body.identifier || "").trim();
       const password = String(body.password || "").trim();
 
@@ -833,6 +939,9 @@ async function handleApi(req, res, urlPath, searchParams) {
               displayName: "Convidado Teste 1",
               email: "teste1@floraclub.com.br",
               salao: "Salão Teste 1",
+              status: "ativo",
+              academyAccess: true,
+              pedidosAccess: true,
               isDemo: true
             }
           },
@@ -843,6 +952,9 @@ async function handleApi(req, res, urlPath, searchParams) {
               displayName: "Convidado Teste 2",
               email: "teste2@floraclub.com.br",
               salao: "Salão Teste 2",
+              status: "ativo",
+              academyAccess: true,
+              pedidosAccess: true,
               isDemo: true
             }
           }
@@ -874,10 +986,10 @@ async function handleApi(req, res, urlPath, searchParams) {
       }
       if (match.status === "pendente") {
         return sendJson(res, 401, {
-          error: "Seu cadastro ainda está em análise pelas equipes da Floractive. Aguarde a aprovação."
+          error: "Seu cadastro ainda está em análise pelas equipes da Floractive. Aguarde a pré-aprovação."
         });
       }
-      if (match.status !== "aprovado") {
+      if (!isMemberPedidosAllowed(match)) {
         return sendJson(res, 401, { error: "Este cadastro não está ativo no Floractive Club." });
       }
       if (String(match.accessCode || "").toUpperCase() !== password.toUpperCase()) {
@@ -892,8 +1004,72 @@ async function handleApi(req, res, urlPath, searchParams) {
           email: match.email,
           salao: match.salao,
           documento: match.documento,
+          status: match.status,
+          academyAccess: isMemberAcademyActive(match),
+          pedidosAccess: true,
+          firstOrderId: match.firstOrderId || "",
           isDemo: false
         }
+      });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (req.method === "POST" && urlPath === "/api/club/status") {
+    try {
+      const body = await readRequestBody(req);
+      const allowDemo = process.env.ALLOW_DEMO_LOGIN !== "false" && clubData.settings.allowTestUsers !== false;
+      const identifier = String(body.identifier || "").trim();
+      const checkTray = Boolean(body.checkTray);
+      const idLower = identifier.toLowerCase();
+
+      if (allowDemo && (idLower === "teste1@floraclub.com.br" || idLower === "teste2@floraclub.com.br")) {
+        return sendJson(res, 200, {
+          ok: true,
+          status: "ativo",
+          academyAccess: true,
+          pedidosAccess: true,
+          firstOrderId: "",
+          trayCheckMessage: ""
+        });
+      }
+
+      const idDigits = cleanDigits(identifier);
+      const match = clubData.members.find(
+        (m) =>
+          (m.email && m.email.toLowerCase() === idLower) ||
+          (idDigits && cleanDigits(m.documento) === idDigits)
+      );
+
+      if (!match || !isMemberPedidosAllowed(match)) {
+        return sendJson(res, 200, {
+          ok: false,
+          status: match ? match.status : "none",
+          academyAccess: false,
+          pedidosAccess: false,
+          firstOrderId: "",
+          trayCheckMessage: ""
+        });
+      }
+
+      let trayCheckMessage = "";
+      if (checkTray && match.status === "aguardando_compra") {
+        try {
+          const checkRes = await checkTrayFirstPurchase(match);
+          trayCheckMessage = checkRes.message || "";
+        } catch (err) {
+          trayCheckMessage = err.message || "Ainda não foi possível validar automaticamente na Tray.";
+        }
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        status: match.status,
+        academyAccess: isMemberAcademyActive(match),
+        pedidosAccess: true,
+        firstOrderId: match.firstOrderId || "",
+        trayCheckMessage
       });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
@@ -908,11 +1084,19 @@ async function handleApi(req, res, urlPath, searchParams) {
   }
 
   if (req.method === "GET" && urlPath === "/api/admin/status") {
+    const modList = Array.isArray(academyData.modules) ? academyData.modules : [];
+    const lessonTotal = modList.reduce(
+      (acc, m) => acc + (Array.isArray(m && m.lessons) ? m.lessons.length : 0),
+      0
+    );
     return sendJson(res, 200, {
       adminConfigured: Boolean(CLUB_ADMIN_KEY),
       authorized: isAdminAuthorized(req),
       trayConnected: Boolean(trayAuth.accessToken),
-      trayClubProfileId: clubData.settings.trayClubProfileId || DEFAULT_TRAY_CLUB_PROFILE_ID || ""
+      trayClubProfileId: clubData.settings.trayClubProfileId || DEFAULT_TRAY_CLUB_PROFILE_ID || "",
+      minFirstOrderValue: Number(clubData.settings.minFirstOrderValue || 0),
+      allowTestUsers: clubData.settings.allowTestUsers !== false,
+      academyCount: { modules: modList.length, lessons: lessonTotal }
     });
   }
 
@@ -976,7 +1160,15 @@ async function handleApi(req, res, urlPath, searchParams) {
     if (req.method === "POST" && urlPath === "/api/admin/settings") {
       try {
         const body = await readRequestBody(req);
-        clubData.settings.trayClubProfileId = String(body.trayClubProfileId || "").trim();
+        if (body.trayClubProfileId !== undefined) {
+          clubData.settings.trayClubProfileId = String(body.trayClubProfileId || "").trim();
+        }
+        if (body.minFirstOrderValue !== undefined) {
+          clubData.settings.minFirstOrderValue = Math.max(0, Number(body.minFirstOrderValue) || 0);
+        }
+        if (body.allowTestUsers !== undefined) {
+          clubData.settings.allowTestUsers = Boolean(body.allowTestUsers);
+        }
         saveClubData();
         return sendJson(res, 200, { ok: true, settings: clubData.settings });
       } catch (err) {
@@ -1008,7 +1200,15 @@ async function handleApi(req, res, urlPath, searchParams) {
       if (customCode) member.accessCode = customCode;
       if (!member.accessCode) member.accessCode = generateAccessCode();
 
-      member.status = "aprovado";
+      const mode = String(body.mode || "aguardando_compra").trim();
+      if (mode === "ativo") {
+        member.status = "ativo";
+        member.firstPurchaseConfirmed = true;
+        if (body.orderId) member.firstOrderId = String(body.orderId).trim();
+        member.firstPurchaseConfirmedAt = member.firstPurchaseConfirmedAt || new Date().toISOString();
+      } else {
+        member.status = "aguardando_compra";
+      }
       member.approvedAt = member.approvedAt || new Date().toISOString();
 
       const activeProfileId =
@@ -1031,6 +1231,55 @@ async function handleApi(req, res, urlPath, searchParams) {
       return sendJson(res, 200, { ok: true, member });
     }
 
+    const confirmOrderMatch = urlPath.match(/^\/api\/admin\/inscricoes\/([^/]+)\/confirmar-compra$/);
+    if (req.method === "POST" && confirmOrderMatch) {
+      const id = decodeURIComponent(confirmOrderMatch[1]);
+      const member = clubData.members.find((m) => m.id === id);
+      if (!member) return sendJson(res, 404, { error: "Cadastro não encontrado." });
+
+      let body = {};
+      try {
+        body = await readRequestBody(req);
+      } catch (_) {}
+
+      if (!member.accessCode) member.accessCode = generateAccessCode();
+      member.status = "ativo";
+      member.approvedAt = member.approvedAt || new Date().toISOString();
+      member.firstPurchaseConfirmed = true;
+      member.firstOrderId = String(body.orderId || member.firstOrderId || "").trim();
+      if (body.orderTotal !== undefined) {
+        member.firstOrderTotal = Math.max(0, Number(body.orderTotal) || 0);
+      }
+      member.firstPurchaseConfirmedAt = new Date().toISOString();
+      saveClubData();
+      return sendJson(res, 200, { ok: true, member });
+    }
+
+    const checkTrayMatch = urlPath.match(/^\/api\/admin\/inscricoes\/([^/]+)\/verificar-tray$/);
+    if (req.method === "POST" && checkTrayMatch) {
+      const id = decodeURIComponent(checkTrayMatch[1]);
+      const member = clubData.members.find((m) => m.id === id);
+      if (!member) return sendJson(res, 404, { error: "Cadastro não encontrado." });
+
+      try {
+        const checkRes = await checkTrayFirstPurchase(member);
+        return sendJson(res, 200, {
+          ok: true,
+          confirmed: Boolean(checkRes.confirmed),
+          message: checkRes.message || "",
+          order: checkRes.order || null,
+          member
+        });
+      } catch (err) {
+        return sendJson(res, 200, {
+          ok: false,
+          confirmed: false,
+          message: err.message || "Erro ao consultar pedidos na Tray.",
+          member
+        });
+      }
+    }
+
     const rejectMatch = urlPath.match(/^\/api\/admin\/inscricoes\/([^/]+)\/recusar$/);
     if (req.method === "POST" && rejectMatch) {
       const id = decodeURIComponent(rejectMatch[1]);
@@ -1041,6 +1290,13 @@ async function handleApi(req, res, urlPath, searchParams) {
       member.rejectedAt = new Date().toISOString();
       saveClubData();
       return sendJson(res, 200, { ok: true, member });
+    }
+
+    if (req.method === "GET" && urlPath === "/api/admin/academy/aulas") {
+      return sendJson(res, 200, {
+        modules: academyData.modules,
+        updatedAt: academyData.updatedAt
+      });
     }
 
     if (req.method === "PUT" && urlPath === "/api/admin/academy/aulas") {
