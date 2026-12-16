@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stageLessonTitle = document.getElementById('faStageLessonTitle');
   const stageLessonDesc = document.getElementById('faStageLessonDesc');
   const videoWrapper = document.getElementById('faVideoWrapper');
-  const ytMount = document.getElementById('faYoutubeMount');
+  const ytStage = document.getElementById('faYoutubeStage');
   const ytShield = document.getElementById('faYoutubeShield');
   const ytControls = document.getElementById('faYoutubeControls');
   const ytPlayBtn = document.getElementById('faYtPlayBtn');
@@ -626,7 +626,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const youtubeId = extractYouTubeId(targetLesson.youtubeUrl);
 
-    if (youtubeId && ytMount) {
+    if (youtubeId && ytStage) {
       if (lessonVideo) {
         lessonVideo.pause();
         lessonVideo.classList.add('is-hidden');
@@ -634,7 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (videoUnmutePill) {
         videoUnmutePill.classList.add('is-hidden');
       }
-      ytMount.classList.remove('is-hidden');
+      ytStage.classList.remove('is-hidden');
       ytShield?.classList.remove('is-hidden');
       ytControls?.classList.remove('is-hidden');
       ytEndOverlay?.classList.add('is-hidden');
@@ -712,7 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ytPlayer.pauseVideo();
         } catch (_) {}
       }
-      ytMount?.classList.add('is-hidden');
+      ytStage?.classList.add('is-hidden');
       ytShield?.classList.add('is-hidden');
       ytControls?.classList.add('is-hidden');
       ytEndOverlay?.classList.add('is-hidden');

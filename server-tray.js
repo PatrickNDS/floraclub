@@ -821,21 +821,59 @@ async function handleApi(req, res, urlPath, searchParams) {
       const identifier = String(body.identifier || "").trim();
       const password = String(body.password || "").trim();
 
-      if (
-        allowDemo &&
-        (body.demo === true ||
-          (identifier.toLowerCase() === "parceiro@floraclub.com.br" && password === "floraclub2026"))
-      ) {
-        return sendJson(res, 200, {
-          ok: true,
-          member: {
-            id: "demo",
-            displayName: body.demo ? "Juliana Costa" : "Parceiro Floraclub",
-            email: "parceiro@floraclub.com.br",
-            salao: "Studio Demonstração",
-            isDemo: true
+      if (allowDemo) {
+        const testAccounts = {
+          "parceiro@floraclub.com.br": {
+            password: "floraclub2026",
+            member: {
+              id: "demo",
+              displayName: "Parceiro Floraclub",
+              email: "parceiro@floraclub.com.br",
+              salao: "Studio Demonstração",
+              isDemo: true
+            }
+          },
+          "teste1@floraclub.com.br": {
+            password: "floraclub1",
+            member: {
+              id: "teste-1",
+              displayName: "Convidado Teste 1",
+              email: "teste1@floraclub.com.br",
+              salao: "Salão Teste 1",
+              isDemo: true
+            }
+          },
+          "teste2@floraclub.com.br": {
+            password: "floraclub2",
+            member: {
+              id: "teste-2",
+              displayName: "Convidado Teste 2",
+              email: "teste2@floraclub.com.br",
+              salao: "Salão Teste 2",
+              isDemo: true
+            }
           }
-        });
+        };
+
+        const testAccount = testAccounts[identifier.toLowerCase()];
+        if (body.demo === true) {
+          return sendJson(res, 200, {
+            ok: true,
+            member: {
+              id: "demo",
+              displayName: "Juliana Costa",
+              email: "parceiro@floraclub.com.br",
+              salao: "Studio Demonstração",
+              isDemo: true
+            }
+          });
+        }
+        if (testAccount && password === testAccount.password) {
+          return sendJson(res, 200, {
+            ok: true,
+            member: testAccount.member
+          });
+        }
       }
 
       if (!identifier || !password) {
