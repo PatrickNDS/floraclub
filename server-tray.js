@@ -46,7 +46,7 @@ function loadAcademyData() {
   try {
     if (fs.existsSync(ACADEMY_DATA_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(ACADEMY_DATA_FILE, "utf8"));
-      if (parsed && Array.isArray(parsed.modules) && parsed.modules.length > 0) {
+      if (parsed && Array.isArray(parsed.modules)) {
         return {
           modules: parsed.modules,
           updatedAt: parsed.updatedAt || null
@@ -54,7 +54,7 @@ function loadAcademyData() {
       }
     }
   } catch (_) {}
-  return { modules: null, updatedAt: null };
+  return { modules: [], updatedAt: null };
 }
 
 let academyData = loadAcademyData();
@@ -1028,7 +1028,7 @@ async function handleApi(req, res, urlPath, searchParams) {
       try {
         const body = await readRequestBody(req);
         const modules = body && body.modules;
-        if (!Array.isArray(modules) || modules.length === 0) {
+        if (!Array.isArray(modules)) {
           return sendJson(res, 400, { error: "Lista de módulos inválida." });
         }
         academyData = {

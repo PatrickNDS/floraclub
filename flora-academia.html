@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin="anonymous" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./variables.css" />
-  <link rel="stylesheet" href="./flora-academia.css?v=20261216" />
+  <link rel="stylesheet" href="./flora-academia.css?v=20261216b" />
 </head>
 
 <body>
@@ -214,15 +214,15 @@
           <button type="button" class="fa-show-more-btn" id="faToggleDescBtn">Mostrar mais</button>
 
           <div class="fa-hero-progress-row">
-            <span id="faOverallProgressText">2/8 conteúdos — 25%</span>
+            <span id="faOverallProgressText">0 conteúdos publicados</span>
             <div class="fa-hero-progress-track">
-              <div class="fa-hero-progress-fill" id="faOverallProgressBar" style="width: 25%;"></div>
+              <div class="fa-hero-progress-fill" id="faOverallProgressBar" style="width: 0%;"></div>
             </div>
           </div>
 
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
-            <button type="button" class="fa-btn-primary" id="faContinueWatchingBtn">
-              <span id="faContinueBtnText">Assistir novamente</span>
+            <button type="button" class="fa-btn-primary is-hidden" id="faContinueWatchingBtn">
+              <span id="faContinueBtnText">Assistir aulas</span>
             </button>
             <a href="./pedidos.html" class="fa-btn-outline">
               Fazer Pedido (40% OFF) →
@@ -289,97 +289,8 @@
           </div>
         </div>
 
-        <!-- 4 Module Cards -->
-        <div class="fa-modules-grid" id="faModulesGrid">
-
-          <!-- Module 1 -->
-          <article class="fa-module-card" data-open-module="1">
-            <div class="fa-module-card__thumb">
-              <img src="./hero-poster.jpg" alt="" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" />
-              <div class="fa-module-card__thumb-veil"></div>
-              <div class="fa-module-card__overlay-text">
-                <span class="fa-module-card__pill">Floractive Academy - Introdução</span>
-                <div class="fa-module-card__banner-title">Comece<br />Aqui</div>
-              </div>
-              <img src="./18.png" alt="Derik" loading="lazy" decoding="async" class="fa-module-card__person" />
-            </div>
-
-            <div class="fa-module-card__status-row" id="faModCardStatus1">
-              <span class="fa-status-complete">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                </svg>
-                Completo
-              </span>
-            </div>
-
-            <h3 class="fa-module-card__title">Introdução</h3>
-          </article>
-
-          <!-- Module 2 -->
-          <article class="fa-module-card" data-open-module="2">
-            <div class="fa-module-card__thumb">
-              <img src="./derik.jpg" alt="Educador Derik Cirilco" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
-              <div class="fa-module-card__thumb-veil"></div>
-              <div class="fa-module-card__overlay-text">
-                <span class="fa-module-card__pill">Educador Derik</span>
-                <div class="fa-module-card__banner-title">Alinhamento<br />&amp; Loiros</div>
-              </div>
-            </div>
-
-            <div class="fa-module-card__status-row" id="faModCardStatus2">
-              <span>0%</span>
-              <div class="fa-module-progress-bar">
-                <div class="fa-module-progress-fill" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <h3 class="fa-module-card__title">Aulas Técnicas · W One &amp; Brasil Protein</h3>
-          </article>
-
-          <!-- Module 3 -->
-          <article class="fa-module-card" data-open-module="3">
-            <div class="fa-module-card__thumb">
-              <img src="./severo.jpg" alt="Embaixador Severo Muniz" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" style="object-position: center 18%;" />
-              <div class="fa-module-card__thumb-veil"></div>
-              <div class="fa-module-card__overlay-text">
-                <span class="fa-module-card__pill">Educador Severo</span>
-                <div class="fa-module-card__banner-title">Curvaturas<br />&amp; Cor</div>
-              </div>
-            </div>
-
-            <div class="fa-module-card__status-row" id="faModCardStatus3">
-              <span>0%</span>
-              <div class="fa-module-progress-bar">
-                <div class="fa-module-progress-fill" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <h3 class="fa-module-card__title">Ritual dos Anjos &amp; Colorimetria</h3>
-          </article>
-
-          <!-- Module 4 -->
-          <article class="fa-module-card" data-open-module="4">
-            <div class="fa-module-card__thumb">
-              <img src="./EnsaioRitualDosAnjos-258.jpg.jpeg" alt="" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" />
-              <div class="fa-module-card__thumb-veil"></div>
-              <div class="fa-module-card__overlay-text">
-                <span class="fa-module-card__pill">Gestão &amp; Posicionamento</span>
-                <div class="fa-module-card__banner-title">Salão &amp;<br />Reels</div>
-              </div>
-            </div>
-
-            <div class="fa-module-card__status-row" id="faModCardStatus4">
-              <span>0%</span>
-              <div class="fa-module-progress-bar">
-                <div class="fa-module-progress-fill" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <h3 class="fa-module-card__title">Gestão de Salões, Reels &amp; Vendas</h3>
-          </article>
-
-        </div>
+        <!-- Modules Grid (populated dynamically from server catalog) -->
+        <div class="fa-modules-grid" id="faModulesGrid"></div>
       </div>
 
       <!-- TAB 2: CICLO MENSAL & AVISOS WHATSAPP (MINIMALISTA) -->
@@ -479,22 +390,24 @@
             <div class="fa-field">
               <label for="faAdminModuleSelect">Módulo de destino</label>
               <select id="faAdminModuleSelect" class="fa-input" required>
-                <option value="1">1. Introdução</option>
-                <option value="2">2. Aulas Técnicas · W One &amp; Brasil Protein</option>
-                <option value="3">3. Ritual dos Anjos &amp; Colorimetria</option>
-                <option value="4">4. Gestão de Salões, Reels &amp; Vendas</option>
+                <option value="__new__">+ Criar novo módulo / curso</option>
               </select>
+            </div>
+
+            <div class="fa-field" id="faAdminNewModuleField">
+              <label for="faAdminNewModuleInput">Nome do módulo / curso</label>
+              <input type="text" id="faAdminNewModuleInput" class="fa-input" placeholder="Ex.: Boas-vindas, W One, Colorimetria..." />
             </div>
 
             <div class="fa-field">
               <label for="faAdminTitleInput">Título da aula</label>
               <input type="text" id="faAdminTitleInput" class="fa-input"
-                placeholder="Ex.: Aula 07 - Alinhamento sem formol passo a passo" required />
+                placeholder="Ex.: Aula 01 - Boas-vindas ao Floraclub" required />
             </div>
 
             <div class="fa-field">
               <label for="faAdminYoutubeInput">Link do YouTube (Não Listado)</label>
-              <input type="url" id="faAdminYoutubeInput" class="fa-input" placeholder="https://youtu.be/-EUdeVnmskE" />
+              <input type="url" id="faAdminYoutubeInput" class="fa-input" placeholder="https://youtu.be/..." />
             </div>
 
             <div class="fa-admin-preview is-hidden" id="faAdminYtPreview">
@@ -554,16 +467,12 @@
                 <div class="fa-minimal-box__label">Catálogo Publicado</div>
                 <h3 class="fa-minimal-box__title" style="margin-bottom: 0;">Aulas e vídeos cadastrados</h3>
               </div>
-              <span class="fa-admin-count" id="faAdminCountLabel">8 aulas</span>
+              <span class="fa-admin-count" id="faAdminCountLabel">0 aulas</span>
             </div>
 
             <div class="fa-admin-filter-row">
               <select id="faAdminFilterModule" class="fa-input" aria-label="Filtrar aulas por módulo">
                 <option value="all">Todos os módulos</option>
-                <option value="1">1. Introdução</option>
-                <option value="2">2. Aulas Técnicas</option>
-                <option value="3">3. Ritual dos Anjos &amp; Colorimetria</option>
-                <option value="4">4. Gestão, Reels &amp; Vendas</option>
               </select>
             </div>
 
@@ -576,7 +485,7 @@
                 Copiar JSON das aulas
               </button>
               <button type="button" class="fa-btn-outline" id="faAdminResetBtn">
-                Restaurar padrão
+                Limpar catálogo
               </button>
             </div>
           </div>
@@ -717,7 +626,7 @@
     </aside>
   </div>
 
-  <script src="./flora-academia.js?v=20261216"></script>
+  <script src="./flora-academia.js?v=20261216b"></script>
 </body>
 
 </html>

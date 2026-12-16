@@ -30,158 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     1. CURRICULUM DATA (PERSISTED IN LOCALSTORAGE + DEFAULT SEED)
+     1. CURRICULUM DATA (SERVER-PERSISTED + PERSONAL MEMBER PROGRESS)
      ------------------------------------------------------------------------ */
-  const CURRICULUM_STORAGE_KEY = 'fa_curriculum_v1';
+  try {
+    localStorage.removeItem('fa_curriculum_v1');
+  } catch (_) {}
 
-  const defaultCurriculumModules = [
-    {
-      id: 1,
-      title: 'Introdução',
-      lessons: [
-        {
-          id: 'l-101',
-          moduleId: 1,
-          moduleName: 'Introdução',
-          title: 'Sobre o Floraclub',
-          duration: '04:19',
-          thumb: './hero-poster.jpg',
-          youtubeUrl: 'https://youtu.be/-EUdeVnmskE',
-          videoTime: 0,
-          completed: true,
-          rating: 5,
-          description: `
-            <p>Apresentação oficial do Floraclub: descontos de até 40% direto da fábrica, acesso à plataforma educacional, descontos nos cursos presenciais e sorteios de eventos nacional e internacional.</p>
-            <p>Grupo do WhatsApp: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">https://floractive.com.br/floraclub-grupo-whatsapp/</a></p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        },
-        {
-          id: 'l-102',
-          moduleId: 1,
-          moduleName: 'Introdução',
-          title: 'Introdução às Regras de Níveis & Pedido Mínimo - Aula Bônus',
-          duration: '08:15',
-          thumb: './CampanhaBrasilProtein-394.jpg.jpeg',
-          youtubeUrl: '',
-          videoTime: 3,
-          completed: true,
-          rating: 5,
-          description: `
-            <p>Como manter seu ciclo mensal em dia comprando direto da fábrica, critérios objetivos para evoluir do Nível Inicial ao Avançado e funcionamento dos avisos no grupo do WhatsApp.</p>
-            <p>Grupo do WhatsApp: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">https://floractive.com.br/floraclub-grupo-whatsapp/</a></p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        }
-      ]
-    },
-    {
-      id: 2,
-      title: 'Aulas',
-      lessons: [
-        {
-          id: 'l-201',
-          moduleId: 2,
-          moduleName: 'Aulas',
-          title: 'Aula 01 - Biotecnologia W One & Brasil Protein (Derik)',
-          duration: '18:45',
-          thumb: './derik.jpg',
-          videoTime: 6,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Diagnóstico da fibra capilar, tempo de pausa por estrutura de fio, enxágue e pranchamento técnico para alinhamento seguro na bancada.</p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        },
-        {
-          id: 'l-202',
-          moduleId: 2,
-          moduleName: 'Aulas',
-          title: 'Aula 02 - Loiros Saudáveis & Compatibilidade Química',
-          duration: '22:10',
-          thumb: './DSC00035.jpg.jpeg',
-          videoTime: 9,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Protocolo de teste de mecha, preservação do córtex capilar e tratamento pós-química em cabelos descoloridos.</p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        }
-      ]
-    },
-    {
-      id: 3,
-      title: 'Ritual dos Anjos & Colorimetria',
-      lessons: [
-        {
-          id: 'l-301',
-          moduleId: 3,
-          moduleName: 'Ritual dos Anjos & Colorimetria',
-          title: 'Aula 03 - Curvaturas 2A a 4C com Ritual dos Anjos (Severo)',
-          duration: '19:30',
-          thumb: './severo.jpg',
-          videoTime: 12,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Passo a passo da linha Ritual dos Anjos para nutrição, definição de cachos e controle de frizz no salão.</p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        },
-        {
-          id: 'l-302',
-          moduleId: 3,
-          moduleName: 'Ritual dos Anjos & Colorimetria',
-          title: 'Aula 04 - Colorimetria & Linha Hibisco (Flower Color Precision)',
-          duration: '24:15',
-          thumb: './15.png',
-          videoTime: 4,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Fundo de clareamento, neutralização e cobertura com Flower Color Precision combinada à linha Hibisco.</p>
-            <p>Suporte: <a href="./index.html#inscricao">https://api.whatsapp.com/send?phone=5511999999999</a></p>
-          `
-        }
-      ]
-    },
-    {
-      id: 4,
-      title: 'Gestão de Salões, Reels & Vendas',
-      lessons: [
-        {
-          id: 'l-401',
-          moduleId: 4,
-          moduleName: 'Gestão de Salões, Reels & Vendas',
-          title: 'Aula 05 - Produção de Reels & Stories de Transformação',
-          duration: '15:40',
-          thumb: './EnsaioRitualDosAnjos-258.jpg.jpeg',
-          videoTime: 7,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Como gravar resultados de antes e depois no salão e registrar suas entregas mensais no painel do Floraclub.</p>
-          `
-        },
-        {
-          id: 'l-402',
-          moduleId: 4,
-          moduleName: 'Gestão de Salões, Reels & Vendas',
-          title: 'Aula 06 - Precificação, Pedido Mínimo e Margem de 40% OFF',
-          duration: '17:20',
-          thumb: './CampanhaBrasilProtein-394.jpg.jpeg',
-          videoTime: 10,
-          completed: false,
-          rating: 5,
-          description: `
-            <p>Cálculo de custo por aplicação com desconto direto de fábrica e organização do estoque mensal do salão.</p>
-          `
-        }
-      ]
-    }
-  ];
+  const defaultCurriculumModules = [];
 
   const PROGRESS_STORAGE_KEY = 'fa_member_progress_v1';
   const ADMIN_KEY_SESSION = 'floraclub_admin_key';
@@ -258,9 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let curriculumModules = applyMemberProgress(cloneModules(defaultCurriculumModules));
 
-  const getAllLessons = () => curriculumModules.flatMap((m) => m.lessons);
-  let activeLessonId = getAllLessons()[0]?.id || 'l-101';
-  let openModuleIds = new Set([1, 2]);
+  const getAllLessons = () => curriculumModules.flatMap((m) => m.lessons || []);
+  let activeLessonId = '';
+  let openModuleIds = new Set();
   let orderConfirmed = false;
 
   /* ------------------------------------------------------------------------
@@ -287,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const overallProgressText = document.getElementById('faOverallProgressText');
   const overallProgressBar = document.getElementById('faOverallProgressBar');
   const continueWatchingBtn = document.getElementById('faContinueWatchingBtn');
+  const continueBtnText = document.getElementById('faContinueBtnText');
   const overviewSearchInput = document.getElementById('faOverviewSearchInput');
   const modulesGrid = document.getElementById('faModulesGrid');
   const viewListBtn = document.getElementById('faViewListBtn');
@@ -463,8 +319,75 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     4. PROGRESS CALCULATION
+     4. PROGRESS CALCULATION & DYNAMIC MODULES GRID
      ------------------------------------------------------------------------ */
+  const renderModulesGrid = (searchQuery = '') => {
+    if (!modulesGrid) return;
+    const q = searchQuery.trim().toLowerCase();
+    const modulesWithLessons = curriculumModules.filter((m) => Array.isArray(m.lessons) && m.lessons.length > 0);
+    const filtered = q
+      ? modulesWithLessons.filter(
+          (m) =>
+            String(m.title || '').toLowerCase().includes(q) ||
+            m.lessons.some((l) => String(l.title || '').toLowerCase().includes(q))
+        )
+      : modulesWithLessons;
+
+    modulesGrid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'fa-empty-state';
+      emptyBox.innerHTML = q
+        ? '<h3 class="fa-empty-state__title">Nenhum conteúdo encontrado</h3><p class="fa-empty-state__desc">Nenhum conteúdo encontrado para essa busca.</p>'
+        : '<h3 class="fa-empty-state__title">Nenhuma aula publicada ainda</h3><p class="fa-empty-state__desc">Em breve novos cursos e protocolos oficiais da Floractive Academy estarão disponíveis aqui.</p>';
+      modulesGrid.appendChild(emptyBox);
+      return;
+    }
+
+    filtered.forEach((mod) => {
+      const modTotal = mod.lessons.length;
+      const modDone = mod.lessons.filter((l) => l.completed).length;
+      const modPct = modTotal > 0 ? Math.round((modDone / modTotal) * 100) : 0;
+      const coverThumb = mod.lessons[0]?.thumb || './hero-poster.jpg';
+
+      const statusHtml =
+        modTotal > 0 && modPct === 100
+          ? `<span class="fa-status-complete">
+               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+               </svg>
+               Completo
+             </span>`
+          : `<span>${modPct}%</span>
+             <div class="fa-module-progress-bar">
+               <div class="fa-module-progress-fill" style="width: ${modPct}%;"></div>
+             </div>`;
+
+      const card = document.createElement('article');
+      card.className = 'fa-module-card';
+      card.setAttribute('data-open-module', String(mod.id));
+      card.innerHTML = `
+        <div class="fa-module-card__thumb">
+          <img src="${escapeHtml(coverThumb)}" alt="${escapeHtml(mod.title)}" loading="lazy" decoding="async" class="fa-module-card__thumb-bg" />
+          <div class="fa-module-card__thumb-veil"></div>
+          <div class="fa-module-card__overlay-text">
+            <span class="fa-module-card__pill">${modTotal} ${modTotal === 1 ? 'aula' : 'aulas'}</span>
+            <div class="fa-module-card__banner-title">${escapeHtml(mod.title)}</div>
+          </div>
+        </div>
+        <div class="fa-module-card__status-row" id="faModCardStatus${mod.id}">
+          ${statusHtml}
+        </div>
+        <h3 class="fa-module-card__title">${escapeHtml(mod.title)}</h3>
+      `;
+      card.addEventListener('click', () => {
+        if (mod.lessons[0]) openLessonPlayer(mod.lessons[0].id);
+      });
+      modulesGrid.appendChild(card);
+    });
+  };
+
   const updateAllProgressIndicators = () => {
     const allLessons = getAllLessons();
     const totalCount = allLessons.length;
@@ -472,10 +395,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const overallPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
     if (overallProgressText) {
-      overallProgressText.textContent = `${completedCount}/${totalCount} conteúdos — ${overallPct}%`;
+      overallProgressText.textContent =
+        totalCount === 0
+          ? '0 conteúdos publicados'
+          : `${completedCount}/${totalCount} conteúdos — ${overallPct}%`;
     }
     if (overallProgressBar) {
       overallProgressBar.style.width = `${overallPct}%`;
+    }
+    if (continueWatchingBtn) {
+      continueWatchingBtn.classList.toggle('is-hidden', totalCount === 0);
+    }
+    if (continueBtnText && totalCount > 0) {
+      continueBtnText.textContent =
+        completedCount === 0
+          ? 'Começar agora'
+          : completedCount === totalCount
+          ? 'Assistir novamente'
+          : 'Continuar assistindo';
     }
 
     curriculumModules.forEach((mod) => {
@@ -486,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const statusContainer = document.getElementById(`faModCardStatus${mod.id}`);
       if (!statusContainer) return;
 
-      if (modPct === 100) {
+      if (modTotal > 0 && modPct === 100) {
         statusContainer.innerHTML = `
           <span class="fa-status-complete">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
@@ -1015,16 +952,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.querySelectorAll('.fa-module-card[data-open-module]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const modId = parseInt(card.getAttribute('data-open-module') || '1', 10);
-      const targetMod = curriculumModules.find((m) => m.id === modId);
-      if (targetMod && targetMod.lessons.length > 0) {
-        openLessonPlayer(targetMod.lessons[0].id);
-      }
-    });
-  });
-
   if (continueWatchingBtn) {
     continueWatchingBtn.addEventListener('click', () => {
       const allLessons = getAllLessons();
@@ -1046,11 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (overviewSearchInput) {
     overviewSearchInput.addEventListener('input', (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll('#faModulesGrid .fa-module-card').forEach((card) => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = !q || text.includes(q) ? 'flex' : 'none';
-      });
+      renderModulesGrid(e.target.value);
     });
   }
 
@@ -1121,6 +1044,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminFormHeading = document.getElementById('faAdminFormHeading');
   const adminLessonIdInput = document.getElementById('faAdminLessonId');
   const adminModuleSelect = document.getElementById('faAdminModuleSelect');
+  const adminNewModuleField = document.getElementById('faAdminNewModuleField');
+  const adminNewModuleInput = document.getElementById('faAdminNewModuleInput');
   const adminTitleInput = document.getElementById('faAdminTitleInput');
   const adminYoutubeInput = document.getElementById('faAdminYoutubeInput');
   const adminYtPreview = document.getElementById('faAdminYtPreview');
@@ -1295,9 +1220,65 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const toggleNewModuleField = () => {
+    if (!adminModuleSelect || !adminNewModuleField) return;
+    const isNew = adminModuleSelect.value === '__new__';
+    adminNewModuleField.classList.toggle('is-hidden', !isNew);
+    if (adminNewModuleInput) {
+      adminNewModuleInput.required = isNew;
+    }
+  };
+
+  const syncAdminModuleSelects = (selectedValue) => {
+    if (adminModuleSelect) {
+      const prev = selectedValue !== undefined ? String(selectedValue) : adminModuleSelect.value;
+      adminModuleSelect.innerHTML = '';
+      curriculumModules.forEach((mod, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(mod.id);
+        opt.textContent = `${idx + 1}. ${mod.title}`;
+        adminModuleSelect.appendChild(opt);
+      });
+      const newOpt = document.createElement('option');
+      newOpt.value = '__new__';
+      newOpt.textContent = '+ Criar novo módulo / curso';
+      adminModuleSelect.appendChild(newOpt);
+
+      if (curriculumModules.length === 0) {
+        adminModuleSelect.value = '__new__';
+      } else if (prev && Array.from(adminModuleSelect.options).some((o) => o.value === prev)) {
+        adminModuleSelect.value = prev;
+      } else {
+        adminModuleSelect.value = String(curriculumModules[0].id);
+      }
+      toggleNewModuleField();
+    }
+
+    if (adminFilterModule) {
+      const prevFilter = adminFilterModule.value || 'all';
+      adminFilterModule.innerHTML = '<option value="all">Todos os módulos</option>';
+      curriculumModules.forEach((mod, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(mod.id);
+        opt.textContent = `${idx + 1}. ${mod.title}`;
+        adminFilterModule.appendChild(opt);
+      });
+      adminFilterModule.value = Array.from(adminFilterModule.options).some((o) => o.value === prevFilter)
+        ? prevFilter
+        : 'all';
+    }
+  };
+
+  if (adminModuleSelect) {
+    adminModuleSelect.addEventListener('change', toggleNewModuleField);
+  }
+
   const resetAdminForm = () => {
+    const keepModuleValue = curriculumModules.length > 0 ? String(curriculumModules[0].id) : '__new__';
     adminForm?.reset();
     if (adminLessonIdInput) adminLessonIdInput.value = '';
+    if (adminNewModuleInput) adminNewModuleInput.value = '';
+    syncAdminModuleSelects(keepModuleValue);
     if (adminDurationInput) adminDurationInput.value = '10:00';
     if (adminFormHeading) adminFormHeading.textContent = 'Adicionar nova aula';
     if (adminSubmitBtn) adminSubmitBtn.textContent = 'Publicar aula';
@@ -1310,7 +1291,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lesson) return;
 
     if (adminLessonIdInput) adminLessonIdInput.value = lesson.id;
-    if (adminModuleSelect) adminModuleSelect.value = String(lesson.moduleId);
+    syncAdminModuleSelects(String(lesson.moduleId));
+    if (adminNewModuleInput) adminNewModuleInput.value = '';
     if (adminTitleInput) adminTitleInput.value = lesson.title;
     if (adminYoutubeInput) adminYoutubeInput.value = lesson.youtubeUrl || '';
     if (adminDurationInput) adminDurationInput.value = lesson.duration || '10:00';
@@ -1388,9 +1370,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const mod = curriculumModules.find((m) => m.id === lesson.moduleId);
         if (mod) {
           mod.lessons = mod.lessons.filter((l) => l.id !== lesson.id);
+          curriculumModules = curriculumModules.filter((m) => Array.isArray(m.lessons) && m.lessons.length > 0);
           if (activeLessonId === lesson.id) {
             activeLessonId = getAllLessons()[0]?.id || '';
           }
+          syncAdminModuleSelects();
+          renderModulesGrid(overviewSearchInput?.value || '');
           updateAllProgressIndicators();
           renderSidebar(sidebarSearchInput?.value || '');
           renderAdminLessonsList();
@@ -1419,7 +1404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     adminForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const editingId = adminLessonIdInput?.value.trim() || '';
-      const targetModuleId = parseInt(adminModuleSelect?.value || '1', 10);
+      const selectedModuleVal = adminModuleSelect?.value || '__new__';
       const title = adminTitleInput?.value.trim() || '';
       const rawYoutube = adminYoutubeInput?.value.trim() || '';
       const ytId = extractYouTubeId(rawYoutube);
@@ -1437,7 +1422,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const targetModule = curriculumModules.find((m) => m.id === targetModuleId);
+      let targetModule = null;
+      if (selectedModuleVal === '__new__') {
+        const newModTitle = adminNewModuleInput?.value.trim() || '';
+        if (!newModTitle) {
+          showAdminFeedback('Informe o nome do módulo / curso.', true);
+          return;
+        }
+        const nextId = curriculumModules.reduce((max, m) => Math.max(max, Number(m.id) || 0), 0) + 1;
+        targetModule = { id: nextId, title: newModTitle, lessons: [] };
+        curriculumModules.push(targetModule);
+      } else {
+        const targetModuleId = parseInt(selectedModuleVal, 10);
+        targetModule = curriculumModules.find((m) => m.id === targetModuleId);
+      }
       if (!targetModule) return;
 
       const resolvedThumb =
@@ -1470,6 +1468,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (oldModule && oldModule.id !== targetModule.id) {
             oldModule.lessons = oldModule.lessons.filter((l) => l.id !== editingId);
             targetModule.lessons.push(existingLesson);
+            curriculumModules = curriculumModules.filter((m) => Array.isArray(m.lessons) && m.lessons.length > 0);
           }
         }
         showAdminFeedback('Alterações salvas localmente...');
@@ -1491,6 +1490,8 @@ document.addEventListener('DOMContentLoaded', () => {
         openModuleIds.add(targetModule.id);
       }
 
+      syncAdminModuleSelects(String(targetModule.id));
+      renderModulesGrid(overviewSearchInput?.value || '');
       updateAllProgressIndicators();
       renderSidebar(sidebarSearchInput?.value || '');
       renderAdminLessonsList();
@@ -1522,14 +1523,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (adminResetBtn) {
     adminResetBtn.addEventListener('click', async () => {
-      if (!window.confirm('Restaurar todas as aulas para o catálogo padrão original?')) return;
-      curriculumModules = applyMemberProgress(cloneModules(defaultCurriculumModules));
-      activeLessonId = getAllLessons()[0]?.id || 'l-101';
+      if (!window.confirm('Remover todos os módulos e aulas cadastrados na Academy?')) return;
+      curriculumModules = [];
+      activeLessonId = '';
+      openModuleIds = new Set();
+      syncAdminModuleSelects();
+      renderModulesGrid(overviewSearchInput?.value || '');
       updateAllProgressIndicators();
       renderSidebar(sidebarSearchInput?.value || '');
       renderAdminLessonsList();
       resetAdminForm();
-      await syncCurriculumToServer('Catálogo padrão restaurado para todos os membros.');
+      await syncCurriculumToServer('Catálogo limpo para todos os membros.');
     });
   }
 
@@ -1538,11 +1542,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/academy/aulas', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
-      if (data && Array.isArray(data.modules) && data.modules.length > 0) {
+      if (data && Array.isArray(data.modules)) {
         curriculumModules = applyMemberProgress(cloneModules(data.modules));
         if (!getAllLessons().some((l) => l.id === activeLessonId)) {
-          activeLessonId = getAllLessons()[0]?.id || 'l-101';
+          activeLessonId = getAllLessons()[0]?.id || '';
         }
+        openModuleIds = new Set(curriculumModules.map((m) => m.id));
+        syncAdminModuleSelects();
+        renderModulesGrid(overviewSearchInput?.value || '');
         updateAllProgressIndicators();
         renderSidebar(sidebarSearchInput?.value || '');
         renderAdminLessonsList();
@@ -1550,6 +1557,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
   };
 
+  syncAdminModuleSelects();
+  renderModulesGrid('');
   updateAllProgressIndicators();
   renderSidebar('');
   renderAdminLessonsList();

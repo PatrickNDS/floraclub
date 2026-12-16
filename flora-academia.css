@@ -2004,3 +2004,30 @@ html[data-theme="light"] .fa-topbar__logo--light {
 .fa-video-wrapper .is-hidden {
   display: none !important;
 }
+
+.fa-btn-primary.is-hidden,
+.fa-field.is-hidden {
+  display: none !important;
+}
+
+.fa-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 10px;
+  border: 1px dashed var(--fa-border-strong);
+  background: var(--fa-surface-2);
+}
+
+.fa-empty-state__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fa-text);
+}
+
+.fa-empty-state__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fa-text-muted);
+}
